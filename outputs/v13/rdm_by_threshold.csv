@@ -1,4 +1,12 @@
 strategy,threshold,regret_median,regret_p90
+Current support schemes,R0,0.21843027262197834,0.34512354950688034
+Current support schemes,R1,0.1185920776533263,0.22670972647645413
+Current support schemes,R2,0.1245497990075067,0.21163816348180894
+Current support schemes,R3,0.09672827397606651,0.18676427903595094
+Statutory definitions and plans,R0,0.20300803599760003,0.31363275632552434
+Statutory definitions and plans,R1,0.10487946558405967,0.21017239118673212
+Statutory definitions and plans,R2,0.13352454362324082,0.2203543154639158
+Statutory definitions and plans,R3,0.1080611538360759,0.1995254969045292
 "all blocks (logit, retrained)",R0,0.0,0.0
 "all blocks (logit, retrained)",R1,0.0,0.0
 "all blocks (logit, retrained)",R2,0.013407837967401734,0.05815891472868217
@@ -6,7 +14,7 @@ strategy,threshold,regret_median,regret_p90
 full model CatBoost (fixed),R0,0.10319472616632862,0.18406522441072004
 full model CatBoost (fixed),R1,0.06638086145485257,0.14407808363644192
 full model CatBoost (fixed),R2,0.0,0.0327928682541582
-full model CatBoost (fixed),R3,0.020342266992802213,0.07344863369076443
+full model CatBoost (fixed),R3,0.020499261079358275,0.07344863369076443
 "income + fuel (logit, retrained)",R0,0.09302714023632475,0.19156797604573236
 "income + fuel (logit, retrained)",R1,0.05255047033630955,0.11718804723754482
 "income + fuel (logit, retrained)",R2,0.05782730485660177,0.1329488197019778

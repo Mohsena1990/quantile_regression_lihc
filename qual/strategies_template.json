@@ -1,7 +1,20 @@
 {
- "note": "FORMAT EXAMPLE ONLY, not a policy. Copy to config/strategies.json and replace with rules coded from the corpus; scripts/v13/10_rdm.py then includes them.",
- "available_variables": ["income_bracket", "income_eur_equiv", "household_size", "children_count", "elderly_count", "pensioner_hh", "children_hh", "single_parent", "rural", "primary_heating_fuel", "H3", "H2", "insulation_count", "hdd_normal"],
+ "version": "1",
+ "note": "FORMAT EXAMPLE ONLY, not real policies. Copy to config/strategies.json and replace with rules coded from the corpus. Format: qual/strategies_schema.md",
  "strategies": {
-  "EXAMPLE country rule": {"source_doc_id": "", "source_excerpt_id": "", "countries": ["Spain"], "conditions": [{"variable": "children_count", "op": ">=", "value": 3, "points": 1}]}
+  "EXAMPLE national rules": {
+   "countries": ["Bulgaria", "Hungary", "Italy", "Poland", "Spain"],
+   "source_doc_id": ["BG01", "HU01", "IT01", "PL01", "ES01"],
+   "source_excerpt_id": ["EXAMPLE"],
+   "conditions": [
+    {"countries": ["Bulgaria"], "variable": "pensioner_hh", "op": "==", "value": 1},
+    {"countries": ["Hungary"], "variable": "primary_heating_fuel", "op": "in", "value": ["wood", "coal_coke"]},
+    {"countries": ["Italy"], "all": [{"variable": "income_bracket", "op": "<=", "value": 3}, {"variable": "children_count", "op": ">=", "value": 4}], "points": 2},
+    {"countries": ["Italy"], "variable": "income_bracket", "op": "<=", "value": 2},
+    {"countries": ["Poland"], "variable": "H2", "op": "<=", "value": 4},
+    {"countries": ["Spain"], "variable": "children_count", "op": ">=", "value": 3}
+   ],
+   "note": "what could not be coded goes here"
+  }
  }
 }

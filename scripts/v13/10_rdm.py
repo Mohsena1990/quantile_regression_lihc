@@ -2,7 +2,7 @@
 
 X  threshold family {R0, R1, R2, R3}; tau in [0.50, 0.90]; income definition {a, b, c}; price multipliers 0.8-2.0 for gas, electricity,
    solid fuels and district heating; carbon price 0-150 EUR/tCO2 on gas, coal and oil burned at home; budget 10-30% of low-income households
-L  targeting strategies of task 8, + country rules from config/strategies.json when the qualitative strand supplies it (absent: skipped)
+L  targeting strategies of task 8, + country rules from config/strategies.json (strategies.py) when the qualitative strand supplies it (absent: skipped)
 R  every scenario re-prices each household's bills, recomputes the threshold and relabels. Logit strategies are RETRAINED in each scenario
    (5-fold, out of fold); the CatBoost model and the depth-3 tree are trained once on the baseline (R2, tau 0.80, 20% high cost, all
    households, out of fold) and used as FIXED SCREENERS
@@ -14,18 +14,18 @@ response. No carbon cost on electricity or district heat (covered upstream; thei
 Emission factors: IPCC 2006 Guidelines, vol. 2, table 2.2 (natural gas 56.1, other bituminous coal 94.6, gas/diesel oil 74.1 kg CO2/GJ)."""
 from common import *
 from models import *
-import json, pickle
+import pickle
 from importlib import import_module
 from joblib import Parallel, delayed
 from sklearn.model_selection import StratifiedKFold
 from lib.identification.lines import expenditure_threshold
 from lib.identification.required_heat import required_heat_kwh
+from strategies import BUILT_IN as STRAT, load as load_strategies, rule_score
 M5, B8 = import_module("05_main_prediction"), import_module("08_benchmarks")
 N = int(os.environ.get("V13_SCENARIOS", "2000"))
 EF = {"H6A3": 56.1 * 3.6 / 1e6, "H6A5": 94.6 * 3.6 / 1e6, "H6A7": 74.1 * 3.6 / 1e6}                # t CO2 per kWh: gas, coal, oil
 SHARE = [f"H6A{i}" for i in range(1, 12)]
 PRICE = {"H6A1": "m_electricity", "H6A10": "m_electricity", "H6A2": "m_district", "H6A3": "m_gas", **{f"H6A{i}": "m_solid" for i in (4, 5, 6, 8, 9)}}
-STRAT = ["random", "income only", "scheme rule (income + type)", "income + type (logit, retrained)", "income + fuel (logit, retrained)", "all blocks (logit, retrained)", "tree, depth 3 (fixed)", "full model CatBoost (fixed)"]
 FAIL = 0.10                                                                                           # regret above 10 points = failure
 
 
@@ -46,23 +46,6 @@ def screeners(e):
     for tr, te in StratifiedKFold(5, shuffle=True, random_state=SEED).split(e, e.country + y.astype(str)):
         out["full"][te] = Model("catboost", *FIXED["catboost"], SEED).fit(e.iloc[tr], y[tr], feats(ORDER)).score(e.iloc[te]); out["tree"][te] = B8.tree().fit(X.iloc[tr], y[tr]).predict_proba(X.iloc[te])[:, 1]
     return out
-
-
-def strategies_file():
-    f = ROOT / "config/strategies.json"
-    if not f.exists():
-        print("config/strategies.json not supplied yet: country-specific policy rules are NOT in the results"); return {}
-    return json.loads(f.read_text())["strategies"]
-
-
-OPS = {"<=": lambda a, b: a <= b, ">=": lambda a, b: a >= b, "==": lambda a, b: a == b, "in": lambda a, b: a.isin(b)}
-
-
-def rule_score(g, spec):
-    """A coded policy rule: points of every condition met, summed; `countries` limits it (other countries fall back to income only)."""
-    s = pd.Series(0.0, g.index)
-    for c in spec["conditions"]: s += c.get("points", 1) * OPS[c["op"]](g[c["variable"]], c["value"]).astype(float)
-    own = g.country.isin(spec.get("countries", COUNTRIES)); return (s * 100 - g.income_bracket).where(own, -g.income_bracket).to_numpy()
 
 
 def scenario(e, LI, scr, rules, x, i):
@@ -126,11 +109,11 @@ def report(D):
     ax[0].boxplot([100 * D[D.strategy == s].regret for s in O], orientation="horizontal", whis=(10, 90), showfliers=False, widths=.55, medianprops=dict(color="#2a78d6", lw=2), boxprops=dict(color="#555"), whiskerprops=dict(color="#555"), capprops=dict(color="#555"))
     ax[0].set_yticks(range(1, len(O) + 1), [s.replace(" (income + type)", "").replace("full model CatBoost", "CatBoost").replace("(logit, retrained)", "(logit)") for s in O]); ax[0].set_xlabel("regret (percentage points)"); ax[0].set_title("Regret: box 25-75%, whiskers 10-90%")
     for r, dy in zip(RSPEC, (-.24, -.08, .08, .24)): ax[1].scatter([100 * D[(D.strategy == s) & (D.threshold == r)].reached.median() for s in O], np.arange(1, len(O) + 1) + dy, color=COL[r], s=16, label=r)
-    ax[1].set_xlabel("energy-poor households reached (%)"); ax[1].set_title("Median reach by threshold"); fig.legend(*ax[1].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False); fig.tight_layout(rect=(0, .07, 1, 1)); save_fig(fig, "fig_rdm"); plt.close(fig)
+    ax[1].set_xlabel("energy poor reached (%)"); ax[1].set_title("Median reach by threshold"); fig.legend(*ax[1].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False); fig.tight_layout(rect=(0, .07, 1, 1)); save_fig(fig, "fig_rdm"); plt.close(fig)
 
 
 if __name__ == "__main__":
-    e = base_frame(load_dev()); LI = {k: low_income(e, k) for k in INCOME_DEFS}; rules = strategies_file()
+    e = base_frame(load_dev()); LI = {k: low_income(e, k) for k in INCOME_DEFS}; rules = load_strategies()
     gas = pd.read_csv(ROOT / "artifacts/reference/gas_prices_household_2016_17.csv").groupby("country").eur_per_kwh.mean(); g = e[(e.H6A3 >= .9) & (e.heating_cost_eur > 0)].groupby("country"); chk = pd.DataFrame({"gas_heated_households": g.size(), "median_heating_bill_eur": g.heating_cost_eur.median(), "median_modelled_need_kwh": g.need_kwh.median()}); chk["gas_price_eur_per_kwh"] = gas; chk["kwh_implied_by_bill"] = chk.median_heating_bill_eur / gas; chk["need_over_bill"] = chk.median_modelled_need_kwh / chk.kwh_implied_by_bill
     show(save(chk.reset_index(), "rdm_need_check.csv"), "modelled heating need against gas bills"); X = sample(N); print(len(X), "scenarios", X[0]); scr = screeners(e)
     if "--report-only" not in sys.argv:

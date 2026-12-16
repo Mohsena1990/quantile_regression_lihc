@@ -538,6 +538,10 @@ The revision lives in `scripts/v13/` and writes to `outputs/v13/`; `scripts/v12/
 | 10 | `make rdm` | `rdm_*` | `fig_rdm` |
 | 11 | `make composition` | `s1_order_check`, `need_line_inputs`, `poland_*` | |
 | 12 | `make freeze`, `make dry-run`, `make final-test` | `config/final_selection_v13.json`, `final_test` | |
+| last | `make lift` (repeat after re-running any step above) | adds `lottery*` and `lift*` columns to `benchmarks`, `main_metrics`, `leave_country_out`, `income_sensitivity`, `fairness`, `rdm_*`, `final_test` | |
+
+Country policy rules: write `config/strategies.json` in the format of `qual/strategies_schema.md`, then run
+`make check-strategies policy rdm lift` (`policy` writes `policy_rules*`).
 
 The locked test partition: `make final-test` runs once, and only after `config/final_selection_v13.json` has been frozen and authorised
 by hand. The same households were already scored once on 2026-09-20 with an earlier design (four countries, another label); the v13

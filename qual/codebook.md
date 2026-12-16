@@ -18,4 +18,4 @@ The *illustrations* below are invented to show the boundary of a code. They are 
 | `MONITORING` | An indicator used to measure energy poverty or a programme | Arrears, inability to keep warm, number reached | Targets with no indicator | "The share of households with arrears is reported yearly." |
 | `SUPPORT_SIZE` | How the amount of support is set | Flat amounts, amounts by household size or zone, percentages | Total programme budget | "Two or more persons receive a higher amount." |
 
-**Link to the model:** the six `B_` codes match the information blocks of the quantitative part (income, household, dwelling, heating system and fuel, region, climate). Excerpts with `ELIGIBILITY` are the source for `config/strategies.json` (format: `qual/strategies_template.json`).
+**Link to the model:** the six `B_` codes match the information blocks of the quantitative part (income, household, dwelling, heating system and fuel, region, climate). Excerpts with `ELIGIBILITY` are the source for `config/strategies.json` (format: `qual/strategies_schema.md`, example: `qual/strategies_template.json`).

@@ -1,0 +1,26 @@
+strategy,country,n_low_income,distinct_ranks,largest_tied_group
+random,Bulgaria,216,1,1.0
+random,Hungary,465,1,1.0
+random,Italy,159,1,1.0
+random,Poland,317,1,1.0
+random,Spain,64,1,1.0
+income,Bulgaria,216,3,0.5092592592592593
+income,Hungary,465,3,0.40860215053763443
+income,Italy,159,3,0.7735849056603774
+income,Poland,317,3,0.5362776025236593
+income,Spain,64,3,0.75
+scheme rule,Bulgaria,216,8,0.35648148148148145
+scheme rule,Hungary,465,10,0.22365591397849463
+scheme rule,Italy,159,8,0.39622641509433965
+scheme rule,Poland,317,9,0.277602523659306
+scheme rule,Spain,64,7,0.34375
+Current support schemes,Bulgaria,216,5,0.25925925925925924
+Current support schemes,Hungary,465,8,0.33763440860215055
+Current support schemes,Italy,159,3,0.7735849056603774
+Current support schemes,Poland,317,11,0.20189274447949526
+Current support schemes,Spain,64,4,0.75
+Statutory definitions and plans,Bulgaria,216,15,0.13425925925925927
+Statutory definitions and plans,Hungary,465,8,0.33763440860215055
+Statutory definitions and plans,Italy,159,3,0.7735849056603774
+Statutory definitions and plans,Poland,317,6,0.4384858044164038
+Statutory definitions and plans,Spain,64,4,0.75

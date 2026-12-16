@@ -1,0 +1,11 @@
+country,period,eur_per_kwh,band,source
+Bulgaria,2016-S2,0.0311,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Bulgaria,2017-S1,0.033,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Spain,2016-S2,0.0857,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Spain,2017-S1,0.0667,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Italy,2016-S2,0.0838,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Italy,2017-S1,0.0704,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Hungary,2016-S2,0.036,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Hungary,2017-S1,0.0352,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Poland,2016-S2,0.0441,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"
+Poland,2017-S1,0.0417,"D2, 20-199 GJ, all taxes included","Eurostat nrg_pc_202, retrieved 2026-12-16"

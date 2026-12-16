@@ -1,0 +1,29 @@
+scope,country,level,regions,min_households,median_households,max_households,regions_lt10,households_in_lt10
+development,Bulgaria,NUTS2 (region predictor),6,83.0,109.0,247.0,0.0,0.0
+development,Bulgaria,climate region (NUTS3; Poland NUTS2),28,7.0,22.0,147.0,2.0,15.0
+development,Hungary,NUTS2 (region predictor),7,73.0,106.0,242.0,0.0,0.0
+development,Hungary,climate region (NUTS3; Poland NUTS2),20,18.0,32.0,150.0,0.0,0.0
+development,Italy,NUTS2 (region predictor),18,5.0,43.5,116.0,2.0,14.0
+development,Italy,climate region (NUTS3; Poland NUTS2),56,1.0,11.5,57.0,19.0,113.0
+development,Poland,NUTS2 (region predictor),17,20.0,47.0,98.0,0.0,0.0
+development,Poland,climate region (NUTS3; Poland NUTS2),17,20.0,47.0,98.0,0.0,0.0
+development,Spain,NUTS2 (region predictor),9,29.0,64.0,139.0,0.0,0.0
+development,Spain,climate region (NUTS3; Poland NUTS2),11,12.0,34.0,127.0,0.0,0.0
+development,All five,NUTS2 (region predictor),57,5.0,56.0,247.0,2.0,14.0
+development,All five,climate region (NUTS3; Poland NUTS2),132,1.0,22.5,150.0,21.0,128.0
+"analysis sample (2,278)",Bulgaria,NUTS2 (region predictor),6,66.0,75.5,185.0,0.0,0.0
+"analysis sample (2,278)",Bulgaria,climate region (NUTS3; Poland NUTS2),28,3.0,16.0,111.0,3.0,16.0
+"analysis sample (2,278)",Hungary,NUTS2 (region predictor),7,43.0,87.0,188.0,0.0,0.0
+"analysis sample (2,278)",Hungary,climate region (NUTS3; Poland NUTS2),19,14.0,28.0,128.0,0.0,0.0
+"analysis sample (2,278)",Italy,NUTS2 (region predictor),18,2.0,19.0,42.0,3.0,8.0
+"analysis sample (2,278)",Italy,climate region (NUTS3; Poland NUTS2),51,1.0,7.0,22.0,32.0,141.0
+"analysis sample (2,278)",Poland,NUTS2 (region predictor),17,5.0,19.0,48.0,3.0,18.0
+"analysis sample (2,278)",Poland,climate region (NUTS3; Poland NUTS2),17,5.0,19.0,48.0,3.0,18.0
+"analysis sample (2,278)",Spain,NUTS2 (region predictor),9,1.0,30.0,69.0,1.0,1.0
+"analysis sample (2,278)",Spain,climate region (NUTS3; Poland NUTS2),11,1.0,28.0,68.0,2.0,2.0
+"analysis sample (2,278)",All five,NUTS2 (region predictor),57,1.0,28.0,188.0,7.0,27.0
+"analysis sample (2,278)",All five,climate region (NUTS3; Poland NUTS2),126,1.0,13.0,128.0,40.0,177.0
+"heating-bill model, five countries",All five,climate region (NUTS3; Poland NUTS2),130,,,,,
+"total-bill model, five countries",All five,climate region (NUTS3; Poland NUTS2),131,,,,,
+"regions with downloaded climate, five countries",All five,climate region (NUTS3; Poland NUTS2),132,,,,,
+"regions with downloaded climate, + DE NO RS UA",nine countries,"mixed (NUTS1-3, oblast)",195,,,,,

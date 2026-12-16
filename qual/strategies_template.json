@@ -1,0 +1,7 @@
+{
+ "note": "FORMAT EXAMPLE ONLY, not a policy. Copy to config/strategies.json and replace with rules coded from the corpus; scripts/v13/10_rdm.py then includes them.",
+ "available_variables": ["income_bracket", "income_eur_equiv", "household_size", "children_count", "elderly_count", "pensioner_hh", "children_hh", "single_parent", "rural", "primary_heating_fuel", "H3", "H2", "insulation_count", "hdd_normal"],
+ "strategies": {
+  "EXAMPLE country rule": {"source_doc_id": "", "source_excerpt_id": "", "countries": ["Spain"], "conditions": [{"variable": "children_count", "op": ">=", "value": 3, "points": 1}]}
+ }
+}

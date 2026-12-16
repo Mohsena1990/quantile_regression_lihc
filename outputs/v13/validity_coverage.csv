@@ -1,0 +1,31 @@
+criterion,label,country,n_low_income,n_valid,events,share,share_not_low_income
+hardship,income hardship (S8 >= 3),Bulgaria,216,216,157,0.7268518518518519,0.3695652173913043
+hardship,income hardship (S8 >= 3),Hungary,465,465,233,0.5010752688172043,0.13812154696132597
+hardship,income hardship (S8 >= 3),Italy,159,159,88,0.5534591194968553,0.10762331838565023
+hardship,income hardship (S8 >= 3),Poland,317,313,136,0.43450479233226835,0.04477611940298507
+hardship,income hardship (S8 >= 3),Spain,64,61,39,0.639344262295082,0.17391304347826086
+cold_home,cold home (C1A <= 19 C),Bulgaria,216,0,0,,
+cold_home,cold home (C1A <= 19 C),Hungary,465,461,30,0.0650759219088937,0.022222222222222223
+cold_home,cold home (C1A <= 19 C),Italy,159,0,0,,
+cold_home,cold home (C1A <= 19 C),Poland,317,0,0,,
+cold_home,cold home (C1A <= 19 C),Spain,64,51,23,0.45098039215686275,0.25
+bill_problem,bill is a problem (C5B),Bulgaria,216,0,0,,
+bill_problem,bill is a problem (C5B),Hungary,465,464,145,0.3125,0.3333333333333333
+bill_problem,bill is a problem (C5B),Italy,159,0,0,,
+bill_problem,bill is a problem (C5B),Poland,317,0,0,,
+bill_problem,bill is a problem (C5B),Spain,64,59,25,0.423728813559322,0.4028436018957346
+cold_or_bill,cold home or bill problem,Bulgaria,216,0,0,,
+cold_or_bill,cold home or bill problem,Hungary,465,460,163,0.35434782608695653,0.3407821229050279
+cold_or_bill,cold home or bill problem,Italy,159,0,0,,
+cold_or_bill,cold home or bill problem,Poland,317,0,0,,
+cold_or_bill,cold home or bill problem,Spain,64,48,30,0.625,0.5497382198952879
+aid,received energy-bill aid (S7),Bulgaria,216,216,13,0.06018518518518518,0.019021739130434784
+aid,received energy-bill aid (S7),Hungary,465,465,24,0.05161290322580645,0.011049723756906077
+aid,received energy-bill aid (S7),Italy,159,159,3,0.018867924528301886,0.008968609865470852
+aid,received energy-bill aid (S7),Poland,317,307,4,0.013029315960912053,0.0
+aid,received energy-bill aid (S7),Spain,64,64,6,0.09375,0.013761467889908258
+partial_heating,"heats only rooms in use (C3), context only",Bulgaria,216,0,0,,
+partial_heating,"heats only rooms in use (C3), context only",Hungary,465,465,165,0.3548387096774194,0.18232044198895028
+partial_heating,"heats only rooms in use (C3), context only",Italy,159,0,0,,
+partial_heating,"heats only rooms in use (C3), context only",Poland,317,0,0,,
+partial_heating,"heats only rooms in use (C3), context only",Spain,64,64,37,0.578125,0.5688073394495413

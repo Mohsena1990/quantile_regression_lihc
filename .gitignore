@@ -5,3 +5,6 @@ __pycache__/
 .env
 catboost_info/
 .pytest_cache/
+
+# v13: cached frames and fold predictions (rebuilt by the scripts)
+outputs/v13/cache/

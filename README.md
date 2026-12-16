@@ -508,3 +508,36 @@ References
   Brousseau P., Dahlgren P., Edvinsson L., El Said A., Glinton M., Hopsch S., Isaksson L., Mladek R., Olsson E., Verrelle A.,
   Wang Z.Q. (2021). CERRA sub-daily regional reanalysis data for Europe on single levels from 1984 to present [Data set]. ECMWF.
   https://doi.org/10.24381/CDS.622A565A
+
+
+Reproduce the paper (v13, reviewer round 1)
+-------------------------------------------
+
+The revision lives in `scripts/v13/` and writes to `outputs/v13/`; `scripts/v12/` is unchanged. What changed and why:
+`outputs/v13/CHANGES.md`.
+
+* **Raw data.** `data/raw/ENABLE.EU_dataset_survey of households.xlsx`, SHA-256
+  `c331966ed8ee04644fcfa62d8100abadd35a7e03567a89ab1d9f9814d68824f3`.
+* **Environment.** Python 3.10; exact package versions in `outputs/v13/env.txt` (written by `make audit`). `ema_workbench` is new.
+* **Seed.** 20261216 (`scripts/v13/common.py`), used everywhere.
+* **Cores.** `V13_JOBS` (default 8). XGBoost runs on the CPU: with many workers on a GPU machine it crashes.
+* **Everything, in order:** `make v13`. `main` keeps finished parts in `outputs/v13/cache/` (not in git); delete that folder to start
+  from zero.
+
+| Order | Command | Tables | Figures |
+|---|---|---|---|
+| 1 | `make audit` | `sample_flow`, `missingness`, `income_brackets`, `weights`, `regions*`, `bill_model_sample`, `composition_check` | |
+| 2 | `make thresholds` | `matched_calibration`, `tau_curve`, `qr_coefficients` | `fig_tau_curve` |
+| 3 | `make validity` | `validity*`, `hidden_ep` | |
+| 4 | `make main`, then `make report` | `main_metrics`, `block_tests`, `block_gain_counts`, `mechanical_checks`, `shapley_blocks`, `hyperparameters`, `hyperparameter_grid`, `overfitting`, `calibration`, `reliability_curves` | `fig_reliability` |
+| 5 | `make shap` | `shap_blocks`, `region_climate_collinearity` | |
+| 6 | `make income` | `income_sensitivity` | |
+| 7 | `make benchmarks` | `benchmarks`, `benchmark_tests`, `fairness`, `scorecard_rules.txt` | `fig_benchmarks` |
+| 8 | `make generalisation` | `leave_region_out*`, `leave_country_out`, `pooled_vs_country`, `selection_stability`, `selection_folds`, `training_sample_check` | |
+| 9 | `make bill` | `bill_model`, `bill_model_coefficients`, `region_test` | |
+| 10 | `make rdm` | `rdm_*` | `fig_rdm` |
+| 11 | `make freeze`, `make dry-run`, `make final-test` | `config/final_selection_v13.json`, `final_test` | |
+
+The locked test partition: `make final-test` runs once, and only after `config/final_selection_v13.json` has been frozen and authorised
+by hand. The same households were already scored once on 2026-09-20 with an earlier design (four countries, another label); the v13
+evaluation is therefore a second look and must be reported as such.

@@ -1,0 +1,7 @@
+country,development,heating_reported,heating_zero_or_negative,heating_model_n,electricity_reported,total_bill_model_n,heating_model_without_income,heating_model_without_total,analysis_sample
+Bulgaria,800,700,0,700,800,700,116,0,584
+Hungary,817,788,0,788,806,780,138,8,646
+Italy,820,461,0,461,610,452,75,9,382
+Poland,800,526,0,526,798,525,141,1,384
+Spain,608,480,51,429,468,388,111,56,282
+All five,3845,2955,51,2904,3482,2845,581,74,2278

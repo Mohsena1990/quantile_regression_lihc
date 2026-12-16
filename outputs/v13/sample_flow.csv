@@ -1,0 +1,10 @@
+step,Bulgaria,Hungary,Italy,Poland,Spain,five_countries,all_rows
+1 full ENABLE.EU household file (11 countries),1000,1022,1025,1000,760,4807,11265
+2 five study countries,1000,1022,1025,1000,760,4807,4807
+3 with a region code (NUTS1 and NUTS2),1000,1022,1025,1000,760,4807,4807
+"4 locked test partition (20%, set aside)",200,205,205,200,152,962,962
+"5 development partition (train + validation, 80%)",800,817,820,800,608,3845,3845
+6a development: energy cost reported,700,780,452,525,388,2845,2845
+6b development: income bracket reported,647,666,569,509,420,2811,2811
+7 analysis sample: income bracket and energy cost,584,646,382,384,282,2278,2278
+7a of these low income (bracket <= 3),216,465,159,317,64,1221,1221

@@ -1,0 +1,8 @@
+strategy,failure,failure_rate,coverage,density,mass,restricted_dimensions,box
+"all blocks (logit, retrained)",regret > 0.001 (its own worst quarter),0.25,0.8333333333333334,1.0,0.20833333333333334,8,"threshold in {R0, R2, R3}; tau 0.50-0.89; income in {a, b}; m_gas 0.83-1.75; m_electricity 1.04-1.99; m_solid 1.05-1.99; m_district 1.00-1.96; carbon_price 11.69-145.31"
+full model CatBoost (fixed),regret > 0.10,0.16666666666666666,0.75,1.0,0.125,3,"threshold in {R0, R1}; tau 0.64-0.90; income in {a}"
+"income + fuel (logit, retrained)",regret > 0.10,0.2916666666666667,0.8571428571428571,1.0,0.25,6,"threshold in {R0, R1, R3}; tau 0.62-0.90; income in {a, b}; m_electricity 0.97-1.99; m_solid 0.84-1.89; carbon_price 5.03-99.16"
+"income + type (logit, retrained)",regret > 0.10,0.5416666666666666,0.6923076923076923,1.0,0.375,6,"threshold in {R0, R1, R3}; tau 0.56-0.90; income in {a, b}; m_solid 0.84-1.89; carbon_price 8.72-145.31; budget 0.10-0.29"
+income only,regret > 0.10,0.625,0.7333333333333333,1.0,0.4583333333333333,4,"threshold in {R0, R3}; tau 0.54-0.90; m_solid 0.84-1.89; carbon_price 8.72-145.31"
+scheme rule (income + type),regret > 0.10,0.625,0.6666666666666666,1.0,0.4166666666666667,4,"threshold in {R0, R3}; tau 0.54-0.90; m_solid 0.84-1.89; carbon_price 8.72-133.40"
+"tree, depth 3 (fixed)",regret > 0.10,0.6666666666666666,0.8125,1.0,0.5416666666666666,4,"threshold in {R0, R2, R3}; tau 0.54-0.90; m_solid 0.84-1.89; carbon_price 8.72-133.40"

@@ -1,0 +1,246 @@
+outcome,model,term,coef,se
+heating bill,A country + climate,const,5.82370971476378,0.15730676394323145
+heating bill,A country + climate,log_hdd,1.2355591220834512,0.3260813391407287
+heating bill,A country + climate,cdd100,0.0660118759809123,0.05260916113390317
+heating bill,A country + climate,Hungary,0.1526274130757912,0.13230189599610775
+heating bill,A country + climate,Italy,0.8953495914147709,0.15861254150193263
+heating bill,A country + climate,Poland,-0.24684316882538226,0.14995650362447838
+heating bill,A country + climate,Spain,-0.1457087179681409,0.24526799455804085
+heating bill,B + household and income,const,5.556102310592734,0.16007137706044025
+heating bill,B + household and income,log_hdd,1.2933958543964204,0.32531180527198955
+heating bill,B + household and income,cdd100,0.07365983689844363,0.05250474910023011
+heating bill,B + household and income,Hungary,0.1976521712633998,0.13260861586567896
+heating bill,B + household and income,Italy,0.9501133030472144,0.1583039328145526
+heating bill,B + household and income,Poland,-0.2737152813245405,0.1504602269346301
+heating bill,B + household and income,Spain,-0.11050199522201158,0.245002927048902
+heating bill,B + household and income,log_size,0.27624774027540394,0.029872953688312227
+heating bill,B + household and income,income_c,0.002980792058149717,0.007539702320184919
+heating bill,B + household and income,income_missing,0.016795955797468176,0.03728442999987321
+heating bill,C + dwelling,const,5.294897212691729,0.1748250635985779
+heating bill,C + dwelling,log_hdd,1.2963618651175068,0.3160024906969809
+heating bill,C + dwelling,cdd100,0.07332838620634559,0.05104449594650881
+heating bill,C + dwelling,Hungary,0.12495483440854299,0.12916251260021963
+heating bill,C + dwelling,Italy,0.9257683471368627,0.15470642834539608
+heating bill,C + dwelling,Poland,-0.24089979402533193,0.14695693733575954
+heating bill,C + dwelling,Spain,-0.11897544113705164,0.23970936097581397
+heating bill,C + dwelling,log_size,0.19807708051411088,0.029553332599110298
+heating bill,C + dwelling,income_c,-0.005301399912886997,0.00738082587188443
+heating bill,C + dwelling,income_missing,-0.011697441913246755,0.03624950646273484
+heating bill,C + dwelling,H3f_2,0.19936555337352765,0.07288502641346918
+heating bill,C + dwelling,H3f_3,0.36748450646325725,0.07477266311380758
+heating bill,C + dwelling,H3f_4,0.4809747836659434,0.07778635352865365
+heating bill,C + dwelling,H3f_5,0.6161304669905459,0.08782084256151178
+heating bill,C + dwelling,H3f_6,0.7878918981979275,0.12024857547453331
+heating bill,C + dwelling,H3f_NA,0.3325322940615484,0.1494674948841251
+heating bill,C + dwelling,H1f_2,-0.025439509087723456,0.05554351354322486
+heating bill,C + dwelling,H1f_3,-0.02372158836460416,0.05293203395306554
+heating bill,C + dwelling,H1f_4,-0.1795812305255069,0.04198348045030515
+heating bill,C + dwelling,H1f_NA,0.5622754415382203,0.7105360575439309
+heating bill,C + dwelling,H2f_2,0.030019835479163197,0.05598931340465185
+heating bill,C + dwelling,H2f_3,-0.04069592427405579,0.04989693424747465
+heating bill,C + dwelling,H2f_4,-0.06852358882803389,0.04922958386176703
+heating bill,C + dwelling,H2f_5,0.0374947049362483,0.05245397946152408
+heating bill,C + dwelling,H2f_6,-0.05585077922482873,0.06406529738550479
+heating bill,C + dwelling,H2f_7,-0.059969978050059165,0.07059079510043594
+heating bill,C + dwelling,H2f_8,-0.1565851147847061,0.11633212015902018
+heating bill,C + dwelling,H2f_NA,-0.08186455244384906,0.06531129833784331
+heating bill,C + dwelling,insulation_count,0.06533023116568361,0.0201096068934983
+heating bill,D + heating system group (v12 specification),const,5.502383659982016,0.23480205355438916
+heating bill,D + heating system group (v12 specification),log_hdd,1.2561859558715174,0.31285690368679236
+heating bill,D + heating system group (v12 specification),cdd100,0.07497260701017829,0.050480692195767
+heating bill,D + heating system group (v12 specification),Hungary,0.05902762586875687,0.1291977042202547
+heating bill,D + heating system group (v12 specification),Italy,0.8246942311696367,0.15548408257070517
+heating bill,D + heating system group (v12 specification),Poland,-0.25113401139204783,0.14550784798420882
+heating bill,D + heating system group (v12 specification),Spain,-0.18883132065597186,0.2377322831826281
+heating bill,D + heating system group (v12 specification),log_size,0.19866346881013158,0.029543329669418143
+heating bill,D + heating system group (v12 specification),income_c,-0.005884767238430046,0.007374504582421528
+heating bill,D + heating system group (v12 specification),income_missing,-0.012918149046786731,0.0362106347790745
+heating bill,D + heating system group (v12 specification),H3f_2,0.1967791324005302,0.07277447458984058
+heating bill,D + heating system group (v12 specification),H3f_3,0.3578962938903447,0.0747692581062546
+heating bill,D + heating system group (v12 specification),H3f_4,0.4710283460146925,0.07780521403043147
+heating bill,D + heating system group (v12 specification),H3f_5,0.6008262723731546,0.08779257516723966
+heating bill,D + heating system group (v12 specification),H3f_6,0.7738776661965587,0.12011284058065767
+heating bill,D + heating system group (v12 specification),H3f_NA,0.3471035511724393,0.1492355188347918
+heating bill,D + heating system group (v12 specification),H1f_2,-0.028141859285182758,0.055888802867970815
+heating bill,D + heating system group (v12 specification),H1f_3,-0.024423556764733845,0.0543715435953311
+heating bill,D + heating system group (v12 specification),H1f_4,-0.16053542951710287,0.04690844281227744
+heating bill,D + heating system group (v12 specification),H1f_NA,0.4533409028363511,0.7093959076914156
+heating bill,D + heating system group (v12 specification),H2f_2,0.02579908500389283,0.05595972744972224
+heating bill,D + heating system group (v12 specification),H2f_3,-0.03832031119256141,0.05003994639188417
+heating bill,D + heating system group (v12 specification),H2f_4,-0.06348123956877832,0.049475066156151194
+heating bill,D + heating system group (v12 specification),H2f_5,0.04848232549143533,0.053034631474891965
+heating bill,D + heating system group (v12 specification),H2f_6,-0.0627017360919061,0.06429718998576471
+heating bill,D + heating system group (v12 specification),H2f_7,-0.06503477787335288,0.07078788624390926
+heating bill,D + heating system group (v12 specification),H2f_8,-0.17818487802868743,0.11706577107933783
+heating bill,D + heating system group (v12 specification),H2f_NA,-0.08557361965693455,0.06540764345151988
+heating bill,D + heating system group (v12 specification),insulation_count,0.06391178845167031,0.020092433317581357
+heating bill,D + heating system group (v12 specification),heat_sys_district,-0.2435190299146086,0.15884029660063562
+heating bill,D + heating system group (v12 specification),heat_sys_electric,-0.23238077791319967,0.15894340063659765
+heating bill,D + heating system group (v12 specification),heat_sys_gas,-0.07854581622303414,0.15548287682255063
+heating bill,D + heating system group (v12 specification),heat_sys_other,0.16306654499071982,0.20901215511704832
+heating bill,D + heating system group (v12 specification),heat_sys_solid fuel,-0.19174168225293897,0.1566726389560826
+heating bill,"E + detailed fuel, area type",const,5.873358937717967,0.3768795641680274
+heating bill,"E + detailed fuel, area type",log_hdd,1.2826604784614286,0.3103928108174506
+heating bill,"E + detailed fuel, area type",cdd100,0.07817344523341108,0.050055651530718816
+heating bill,"E + detailed fuel, area type",Hungary,0.05779978444046918,0.12804332825562834
+heating bill,"E + detailed fuel, area type",Italy,0.8220317314968213,0.1543233929140593
+heating bill,"E + detailed fuel, area type",Poland,-0.3564487159645111,0.14601990385358496
+heating bill,"E + detailed fuel, area type",Spain,-0.2037468183993072,0.2358467527683892
+heating bill,"E + detailed fuel, area type",log_size,0.19847684150756262,0.029492803864601604
+heating bill,"E + detailed fuel, area type",income_c,-0.005513795000562038,0.0073564253880945086
+heating bill,"E + detailed fuel, area type",income_missing,-0.007129573783587251,0.03615808836748844
+heating bill,"E + detailed fuel, area type",H3f_2,0.17022605226176069,0.07278547480894768
+heating bill,"E + detailed fuel, area type",H3f_3,0.3198997586886101,0.07503044902275549
+heating bill,"E + detailed fuel, area type",H3f_4,0.43170136978507223,0.07810463076156002
+heating bill,"E + detailed fuel, area type",H3f_5,0.5488903644578862,0.0883132167288481
+heating bill,"E + detailed fuel, area type",H3f_6,0.7467468632834713,0.12092974338706886
+heating bill,"E + detailed fuel, area type",H3f_NA,0.28199064635628446,0.15005573263405286
+heating bill,"E + detailed fuel, area type",H1f_2,-0.017387005652904408,0.05634361233524506
+heating bill,"E + detailed fuel, area type",H1f_3,-0.0073804369558350125,0.055395049259834954
+heating bill,"E + detailed fuel, area type",H1f_4,-0.14321340995492582,0.048844533132363616
+heating bill,"E + detailed fuel, area type",H1f_NA,0.5103466984913929,0.7073356652227698
+heating bill,"E + detailed fuel, area type",H2f_2,0.025514241062969845,0.055949281280973304
+heating bill,"E + detailed fuel, area type",H2f_3,-0.03600002368523958,0.049997292340909334
+heating bill,"E + detailed fuel, area type",H2f_4,-0.06492849012071478,0.04948325005946937
+heating bill,"E + detailed fuel, area type",H2f_5,0.047292133360430366,0.053150143259567566
+heating bill,"E + detailed fuel, area type",H2f_6,-0.06830870540045231,0.06442136670917883
+heating bill,"E + detailed fuel, area type",H2f_7,-0.07013779674424114,0.07085724153149077
+heating bill,"E + detailed fuel, area type",H2f_8,-0.17276801333565572,0.11687370896068679
+heating bill,"E + detailed fuel, area type",H2f_NA,-0.08049386009410853,0.06520449428422004
+heating bill,"E + detailed fuel, area type",insulation_count,0.06270389622193417,0.020047012228783825
+heating bill,"E + detailed fuel, area type",fuel_coal_coke,-0.03235331590985879,0.17279560478787548
+heating bill,"E + detailed fuel, area type",fuel_district_heating,-0.23437064742296343,0.16847735494178023
+heating bill,"E + detailed fuel, area type",fuel_electricity,-0.2677239274779879,0.16834709164396008
+heating bill,"E + detailed fuel, area type",fuel_fuel_oil,0.12705790259522587,0.20907732735161005
+heating bill,"E + detailed fuel, area type",fuel_gas_lpg,-0.10785714298829419,0.16597031619967034
+heating bill,"E + detailed fuel, area type",fuel_other,-0.09741883853129707,0.4379818132532308
+heating bill,"E + detailed fuel, area type",fuel_pellets,-0.13950017431183426,0.19650617229537093
+heating bill,"E + detailed fuel, area type",fuel_wood,-0.3183018468196508,0.1675681465345427
+heating bill,"E + detailed fuel, area type",n_heating_sources_f_1,-0.0023435381478185136,0.060820966995517256
+heating bill,"E + detailed fuel, area type",n_heating_sources_f_2,0.035100597958362734,0.061770997656779486
+heating bill,"E + detailed fuel, area type",area_f_1,-0.2747546998954533,0.30341300052989484
+heating bill,"E + detailed fuel, area type",area_f_2,-0.3035258097382041,0.30937512343326423
+heating bill,"E + detailed fuel, area type",area_f_3,-0.33978067259812406,0.29945640869360457
+heating bill,"E + detailed fuel, area type",area_f_4,-0.235031980914016,0.2992451647193268
+heating bill,"E + detailed fuel, area type",area_f_5,-1.2767973344365942,0.47348959359716414
+total energy bill,A country + climate,const,6.710667381149435,0.11414997067311934
+total energy bill,A country + climate,log_hdd,0.4922753501698338,0.24173003224789114
+total energy bill,A country + climate,cdd100,0.04934267994143582,0.037986996429797776
+total energy bill,A country + climate,Hungary,-0.08964117391132831,0.09908560470769708
+total energy bill,A country + climate,Italy,0.8722641463291225,0.11844763039854667
+total energy bill,A country + climate,Poland,-0.11705263083061368,0.11173275283481549
+total energy bill,A country + climate,Spain,0.2412063342584645,0.1781900164539881
+total energy bill,B + household and income,const,6.432447926100167,0.11413127844746075
+total energy bill,B + household and income,log_hdd,0.544136133680675,0.2368113394901062
+total energy bill,B + household and income,cdd100,0.05867336144123463,0.037236078310589005
+total energy bill,B + household and income,Hungary,-0.02946396442336141,0.09762083604593007
+total energy bill,B + household and income,Italy,0.93097759518159,0.11610507171654472
+total energy bill,B + household and income,Poland,-0.1309439375022755,0.11017431107228107
+total energy bill,B + household and income,Spain,0.2768408050759844,0.17484848910836304
+total energy bill,B + household and income,log_size,0.29283035777688093,0.021355854778430227
+total energy bill,B + household and income,income_c,0.01197291981623505,0.005367994408910346
+total energy bill,B + household and income,income_missing,0.017614839432788854,0.026797216151344096
+total energy bill,C + dwelling,const,6.133734280271916,0.12381916160052958
+total energy bill,C + dwelling,log_hdd,0.5509316218916496,0.22898853640847494
+total energy bill,C + dwelling,cdd100,0.05877523213316049,0.036047936115789825
+total energy bill,C + dwelling,Hungary,-0.07688221965897668,0.09477807206481866
+total energy bill,C + dwelling,Italy,0.9023710301207464,0.11289114264732775
+total energy bill,C + dwelling,Poland,-0.09631653739912238,0.10720184467975223
+total energy bill,C + dwelling,Spain,0.2788668907589642,0.17019856841603784
+total energy bill,C + dwelling,log_size,0.22157045054864266,0.020823480835210836
+total energy bill,C + dwelling,income_c,0.004423112889703651,0.0051763327370972145
+total energy bill,C + dwelling,income_missing,-0.006613028848343028,0.025676691310156104
+total energy bill,C + dwelling,H3f_2,0.19609832000826977,0.05090028411565243
+total energy bill,C + dwelling,H3f_3,0.3654701343160234,0.05226791393433805
+total energy bill,C + dwelling,H3f_4,0.46729008072804845,0.0544851228737505
+total energy bill,C + dwelling,H3f_5,0.5519818759491386,0.06162196654317725
+total energy bill,C + dwelling,H3f_6,0.6726420612737734,0.08568286004959916
+total energy bill,C + dwelling,H3f_NA,0.45624915065546645,0.10994976916299569
+total energy bill,C + dwelling,H1f_2,0.005311067112214296,0.03937144462038576
+total energy bill,C + dwelling,H1f_3,-0.03184884074387817,0.03755969546664868
+total energy bill,C + dwelling,H1f_4,-0.1019415218728632,0.029560586100533144
+total energy bill,C + dwelling,H2f_2,0.02859192987304926,0.03917618425562597
+total energy bill,C + dwelling,H2f_3,-0.022883340117935802,0.035136084689588835
+total energy bill,C + dwelling,H2f_4,-0.04635538553476959,0.03470946121023519
+total energy bill,C + dwelling,H2f_5,0.0440216672077971,0.03685041550286247
+total energy bill,C + dwelling,H2f_6,-0.01786642591094134,0.045218974722440734
+total energy bill,C + dwelling,H2f_7,0.08590722405709006,0.050110640775493355
+total energy bill,C + dwelling,H2f_8,-0.01876614961508305,0.0822044839653817
+total energy bill,C + dwelling,H2f_NA,-0.035593581529830276,0.04636319890480093
+total energy bill,C + dwelling,insulation_count,0.04686604953083939,0.014206197343189767
+total energy bill,D + heating system group (v12 specification),const,6.10074803385671,0.16165954652874454
+total energy bill,D + heating system group (v12 specification),log_hdd,0.5720648754671369,0.22842903980419085
+total energy bill,D + heating system group (v12 specification),cdd100,0.05653974886371248,0.035960557764726564
+total energy bill,D + heating system group (v12 specification),Hungary,-0.07704998004374437,0.09549941163785738
+total energy bill,D + heating system group (v12 specification),Italy,0.8921706007633425,0.11421123177788658
+total energy bill,D + heating system group (v12 specification),Poland,-0.06339733722061326,0.1070099882733528
+total energy bill,D + heating system group (v12 specification),Spain,0.2468803203730741,0.17071779870662157
+total energy bill,D + heating system group (v12 specification),log_size,0.2276717554071895,0.02075562991418878
+total energy bill,D + heating system group (v12 specification),income_c,0.003313420914175921,0.00515700248809801
+total energy bill,D + heating system group (v12 specification),income_missing,-0.005536962546455443,0.02561048645829623
+total energy bill,D + heating system group (v12 specification),H3f_2,0.20053096262359665,0.05067869696473892
+total energy bill,D + heating system group (v12 specification),H3f_3,0.3552532008415035,0.05212540814970789
+total energy bill,D + heating system group (v12 specification),H3f_4,0.45339617230483287,0.05435314928017179
+total energy bill,D + heating system group (v12 specification),H3f_5,0.5404569491787605,0.061423013263480514
+total energy bill,D + heating system group (v12 specification),H3f_6,0.6606603162931187,0.08533354782376605
+total energy bill,D + heating system group (v12 specification),H3f_NA,0.4416995158560471,0.10948950100489994
+total energy bill,D + heating system group (v12 specification),H1f_2,0.008189860497571368,0.039483741093481614
+total energy bill,D + heating system group (v12 specification),H1f_3,-0.03652275054994408,0.0384253302761829
+total energy bill,D + heating system group (v12 specification),H1f_4,-0.09598976803048519,0.032959179356915884
+total energy bill,D + heating system group (v12 specification),H2f_2,0.024747840140717178,0.03905829756439654
+total energy bill,D + heating system group (v12 specification),H2f_3,-0.018741849913284543,0.035123425244572674
+total energy bill,D + heating system group (v12 specification),H2f_4,-0.04184470940299377,0.03477374026424924
+total energy bill,D + heating system group (v12 specification),H2f_5,0.06238567779926234,0.03717388307025852
+total energy bill,D + heating system group (v12 specification),H2f_6,-0.01509758858537803,0.04525383493232994
+total energy bill,D + heating system group (v12 specification),H2f_7,0.0863241642936586,0.05005832004055537
+total energy bill,D + heating system group (v12 specification),H2f_8,-0.017922921029881234,0.08243141254731239
+total energy bill,D + heating system group (v12 specification),H2f_NA,-0.038566041455334994,0.046289401538822265
+total energy bill,D + heating system group (v12 specification),insulation_count,0.044518050561621295,0.014154537163065395
+total energy bill,D + heating system group (v12 specification),heat_sys_district,-0.07764812448836295,0.10287172833798507
+total energy bill,D + heating system group (v12 specification),heat_sys_electric,0.13116967607438434,0.10130763383554814
+total energy bill,D + heating system group (v12 specification),heat_sys_gas,0.07447059792283763,0.10005176715725479
+total energy bill,D + heating system group (v12 specification),heat_sys_other,0.08619267705159532,0.137738987353661
+total energy bill,D + heating system group (v12 specification),heat_sys_solid fuel,-0.003081596548752058,0.10064969016722014
+total energy bill,"E + detailed fuel, area type",const,6.135061867165803,0.26276176577303517
+total energy bill,"E + detailed fuel, area type",log_hdd,0.5741575088514637,0.22897935077938303
+total energy bill,"E + detailed fuel, area type",cdd100,0.056767355778071016,0.03602128250726069
+total energy bill,"E + detailed fuel, area type",Hungary,-0.07176116322765003,0.09568290396285889
+total energy bill,"E + detailed fuel, area type",Italy,0.888382329629235,0.11447152172668223
+total energy bill,"E + detailed fuel, area type",Poland,-0.10814882004696491,0.10843867405576664
+total energy bill,"E + detailed fuel, area type",Spain,0.2325944497900272,0.17126183805298267
+total energy bill,"E + detailed fuel, area type",log_size,0.22531486505776377,0.020790397657360397
+total energy bill,"E + detailed fuel, area type",income_c,0.003419141140999539,0.005161951878592074
+total energy bill,"E + detailed fuel, area type",income_missing,-0.0034845195233912524,0.02565609215917403
+total energy bill,"E + detailed fuel, area type",H3f_2,0.189198683465403,0.05085204282960442
+total energy bill,"E + detailed fuel, area type",H3f_3,0.3402044106746721,0.05249624853644148
+total energy bill,"E + detailed fuel, area type",H3f_4,0.4387163595132034,0.0547546659852835
+total energy bill,"E + detailed fuel, area type",H3f_5,0.5228166776109875,0.06199699133451895
+total energy bill,"E + detailed fuel, area type",H3f_6,0.647254852217509,0.08628735512004125
+total energy bill,"E + detailed fuel, area type",H3f_NA,0.4255382395538412,0.1105357859339141
+total energy bill,"E + detailed fuel, area type",H1f_2,0.010429131777710043,0.03997252040481243
+total energy bill,"E + detailed fuel, area type",H1f_3,-0.02903431528996156,0.03938069378458666
+total energy bill,"E + detailed fuel, area type",H1f_4,-0.08497024270392728,0.03450280190106014
+total energy bill,"E + detailed fuel, area type",H2f_2,0.02114164920965278,0.0391775256484239
+total energy bill,"E + detailed fuel, area type",H2f_3,-0.017355913446168464,0.03521153087533439
+total energy bill,"E + detailed fuel, area type",H2f_4,-0.04206964698106086,0.034893232870794405
+total energy bill,"E + detailed fuel, area type",H2f_5,0.06006467987213987,0.037372745843369914
+total energy bill,"E + detailed fuel, area type",H2f_6,-0.019665056152221028,0.045448394685343486
+total energy bill,"E + detailed fuel, area type",H2f_7,0.08158073187203874,0.050294611543080306
+total energy bill,"E + detailed fuel, area type",H2f_8,-0.017729597381214296,0.08254118500710035
+total energy bill,"E + detailed fuel, area type",H2f_NA,-0.03636690148482191,0.04629353118487785
+total energy bill,"E + detailed fuel, area type",insulation_count,0.04400383759150775,0.014170336220229948
+total energy bill,"E + detailed fuel, area type",fuel_coal_coke,0.021572024998498862,0.11359227579635765
+total energy bill,"E + detailed fuel, area type",fuel_district_heating,-0.11117494818081153,0.11061165989810431
+total energy bill,"E + detailed fuel, area type",fuel_electricity,0.06686612444706397,0.10903719473655916
+total energy bill,"E + detailed fuel, area type",fuel_fuel_oil,0.04699083481111732,0.1383888874638467
+total energy bill,"E + detailed fuel, area type",fuel_gas_lpg,0.017112109957934774,0.10837753871595869
+total energy bill,"E + detailed fuel, area type",fuel_other,0.001217696714798086,0.302959361482341
+total energy bill,"E + detailed fuel, area type",fuel_pellets,-0.010175885976180687,0.13103616117487515
+total energy bill,"E + detailed fuel, area type",fuel_wood,-0.10396917812368461,0.10913134807731062
+total energy bill,"E + detailed fuel, area type",n_heating_sources_f_1,0.03988994320988626,0.04284771898946285
+total energy bill,"E + detailed fuel, area type",n_heating_sources_f_2,0.07185003797818235,0.04355683478594286
+total energy bill,"E + detailed fuel, area type",area_f_1,0.0024722187732777456,0.21250503736291332
+total energy bill,"E + detailed fuel, area type",area_f_2,0.012191035763748914,0.21728268533144715
+total energy bill,"E + detailed fuel, area type",area_f_3,-0.024001180899631436,0.20970754750262408
+total energy bill,"E + detailed fuel, area type",area_f_4,0.029628911063127816,0.2095206922445018
+total energy bill,"E + detailed fuel, area type",area_f_5,-0.4204772051311352,0.3624124610171904

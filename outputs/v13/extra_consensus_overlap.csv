@@ -1,0 +1,19 @@
+statistic,share
+high cost under exactly 0 of 4 thresholds,0.6928746928746928
+high cost under exactly 1 of 4 thresholds,0.09254709254709255
+high cost under exactly 2 of 4 thresholds,0.07207207207207207
+high cost under exactly 3 of 4 thresholds,0.03931203931203931
+high cost under exactly 4 of 4 thresholds,0.10319410319410319
+pairwise agreement R0-R1,0.9017199017199017
+pairwise agreement R0-R2,0.8886158886158886
+pairwise agreement R0-R3,0.8861588861588862
+pairwise agreement R1-R2,0.8525798525798526
+pairwise agreement R1-R3,0.8435708435708436
+pairwise agreement R2-R3,0.9434889434889435
+Jaccard high cost R0-R1,0.6103896103896104
+Jaccard high cost R0-R2,0.5090252707581228
+Jaccard high cost R0-R3,0.5035714285714286
+Jaccard high cost R1-R2,0.4827586206896552
+Jaccard high cost R1-R3,0.4619718309859155
+Jaccard high cost R2-R3,0.7294117647058823
+n low-income households in all four frames,1221.0

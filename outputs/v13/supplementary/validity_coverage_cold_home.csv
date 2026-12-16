@@ -1,0 +1,16 @@
+criterion,label,country,n_low_income,n_valid,events,share,share_not_low_income
+cold_home,cold home (C1A <= 19 C),Bulgaria,216,0,0,,
+cold_home,cold home (C1A <= 19 C),Hungary,465,461,30,0.0650759219088937,0.022222222222222223
+cold_home,cold home (C1A <= 19 C),Italy,159,0,0,,
+cold_home,cold home (C1A <= 19 C),Poland,317,0,0,,
+cold_home,cold home (C1A <= 19 C),Spain,64,51,23,0.45098039215686275,0.25
+cold_or_bill,cold home or bill problem,Bulgaria,216,0,0,,
+cold_or_bill,cold home or bill problem,Hungary,465,460,163,0.35434782608695653,0.3407821229050279
+cold_or_bill,cold home or bill problem,Italy,159,0,0,,
+cold_or_bill,cold home or bill problem,Poland,317,0,0,,
+cold_or_bill,cold home or bill problem,Spain,64,48,30,0.625,0.5497382198952879
+partial_heating,"heats only rooms in use (C3), context only",Bulgaria,216,0,0,,
+partial_heating,"heats only rooms in use (C3), context only",Hungary,465,465,165,0.3548387096774194,0.18232044198895028
+partial_heating,"heats only rooms in use (C3), context only",Italy,159,0,0,,
+partial_heating,"heats only rooms in use (C3), context only",Poland,317,0,0,,
+partial_heating,"heats only rooms in use (C3), context only",Spain,64,64,37,0.578125,0.5688073394495413

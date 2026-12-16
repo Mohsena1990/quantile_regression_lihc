@@ -1,0 +1,5 @@
+check,result
+household variables in need line R2,"H3, household_size, H1, H2, insulation_count"
+added in R3,"hdd_hs1617, cdd_s2017"
+any age or sex composition variable in a need line,False
+household_size identical before and after the fix (all households),True

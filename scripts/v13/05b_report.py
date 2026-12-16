@@ -1,6 +1,7 @@
 """Tasks 5 and 6 (tables): metrics, block tests, mechanical checks, Shapley shares, hyperparameters, overfitting, calibration."""
 from common import *
 from models import *
+from models import _sig
 import itertools, math, pickle
 from collections import Counter
 from importlib import import_module

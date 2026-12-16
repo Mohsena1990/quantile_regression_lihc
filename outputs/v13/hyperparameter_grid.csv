@@ -1,0 +1,13 @@
+model,configuration,grid
+logit,{'C': 0.03},True
+logit,{'C': 0.1},True
+logit,{'C': 0.3},True
+logit,{'C': 1.0},True
+catboost,"{'depth': 2, 'l2_leaf_reg': 10}",True
+catboost,"{'depth': 2, 'l2_leaf_reg': 40}",True
+catboost,"{'depth': 4, 'l2_leaf_reg': 10}",True
+catboost,"{'depth': 4, 'l2_leaf_reg': 40}",True
+xgboost,"{'max_depth': 2, 'min_child_weight': 10, 'reg_lambda': 10}",True
+xgboost,"{'max_depth': 2, 'min_child_weight': 30, 'reg_lambda': 30}",True
+xgboost,"{'max_depth': 3, 'min_child_weight': 10, 'reg_lambda': 10}",True
+xgboost,"{'max_depth': 3, 'min_child_weight': 30, 'reg_lambda': 30}",True

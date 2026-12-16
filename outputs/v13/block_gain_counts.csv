@@ -1,0 +1,41 @@
+target,family,block,tests,significant_gains_5pct,gains_after_holm,equivalent,binomial_p_vs_2.5pct,note
+A,added to income,Climate,12,8,8,0,6.904031813144684e-11,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,added to income,Dwelling,12,6,6,0,1.981219711960554e-07,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,added to income,Heating system & fuel,12,7,5,0,4.328243132710457e-09,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,added to income,Household,12,0,0,0,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,added to income,Region,12,11,9,0,2.795457839965822e-17,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,climate checks,"Climate vs placebo, region known",12,0,0,2,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,climate checks,"Climate vs placebo, region unknown",12,0,0,1,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,climate checks,"Climate, region unknown",12,7,7,4,4.328243132710457e-09,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,composition fix,"Household block, corrected vs v12 coding (Poland)",12,0,0,6,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,leave one block out,Climate,12,4,2,3,0.00016458365180092835,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,leave one block out,Dwelling,12,3,2,0,0.002901643212512727,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,leave one block out,Heating system & fuel,12,2,0,0,0.034925240072840764,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,leave one block out,Household,12,0,0,0,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,leave one block out,Income,12,1,1,5,0.26200165417334886,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,leave one block out,Region,12,0,0,6,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,policy order,Climate,12,4,2,3,0.00016458365180092835,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,policy order,Dwelling,12,6,6,0,1.981219711960554e-07,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,policy order,Heating system & fuel,12,1,1,0,0.26200165417334886,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,policy order,Household,12,0,0,0,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+A,policy order,Region,12,1,1,3,0.26200165417334886,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,added to income,Climate,12,8,8,0,6.904031813144684e-11,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,added to income,Dwelling,12,6,6,0,1.981219711960554e-07,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,added to income,Heating system & fuel,12,8,6,0,6.904031813144684e-11,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,added to income,Household,12,0,0,0,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,added to income,Region,12,12,12,0,5.960464477539066e-20,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,climate checks,"Climate vs placebo, region known",12,0,0,2,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,climate checks,"Climate vs placebo, region unknown",12,0,0,4,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,climate checks,"Climate, region unknown",12,8,8,3,6.904031813144684e-11,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,composition fix,"Household block, corrected vs v12 coding (Poland)",12,0,0,10,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,leave one block out,Climate,12,8,7,3,6.904031813144684e-11,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,leave one block out,Dwelling,12,3,0,0,0.002901643212512727,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,leave one block out,Heating system & fuel,12,0,0,1,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,leave one block out,Household,12,0,0,3,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,leave one block out,Income,12,3,3,5,0.002901643212512727,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,leave one block out,Region,12,5,3,4,6.676369452170727e-06,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,policy order,Climate,12,8,7,3,6.904031813144684e-11,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,policy order,Dwelling,12,6,6,0,1.981219711960554e-07,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,policy order,Heating system & fuel,12,5,3,1,6.676369452170727e-06,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,policy order,Household,12,0,0,0,1.0,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic
+B,policy order,Region,12,12,11,0,5.960464477539066e-20,tests share households (4 thresholds x 3 models): the binomial p-value treats them as independent and is optimistic

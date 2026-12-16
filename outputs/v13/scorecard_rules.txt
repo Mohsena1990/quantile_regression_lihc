@@ -1,0 +1,149 @@
+=== R0: decision tree, depth 3 (fitted on all 1221 low-income development households)
+|--- village or countryside <= 0.5
+|   |--- heats with coal <= 0.5
+|   |   |--- Poland <= 0.5
+|   |   |   |--- weights: [540.0, 91.0] class: 0
+|   |   |--- Poland >  0.5
+|   |   |   |--- weights: [154.0, 8.0] class: 0
+|   |--- heats with coal >  0.5
+|   |   |--- weights: [29.0, 10.0] class: 0
+|--- village or countryside >  0.5
+|   |--- income bracket <= 1.5
+|   |   |--- Hungary <= 0.5
+|   |   |   |--- weights: [52.0, 8.0] class: 0
+|   |   |--- Hungary >  0.5
+|   |   |   |--- weights: [63.0, 15.0] class: 0
+|   |--- income bracket >  1.5
+|   |   |--- Poland <= 0.5
+|   |   |   |--- weights: [113.0, 33.0] class: 0
+|   |   |--- Poland >  0.5
+|   |   |   |--- weights: [71.0, 34.0] class: 0
+
+--- R0: points score (1 point = 0.25 log-odds; compare households within a country)
++1  income bracket (per bracket)
+-1  heats with electricity
+-2  heats with district heating
++1  heats with coal
++1  heats with oil
++2  village or countryside
+
+=== R1: decision tree, depth 3 (fitted on all 1221 low-income development households)
+|--- village or countryside <= 0.5
+|   |--- Poland <= 0.5
+|   |   |--- income bracket <= 1.5
+|   |   |   |--- weights: [120.0, 49.0] class: 0
+|   |   |--- income bracket >  1.5
+|   |   |   |--- weights: [371.0, 96.0] class: 0
+|   |--- Poland >  0.5
+|   |   |--- heats with district heating <= 0.5
+|   |   |   |--- weights: [69.0, 21.0] class: 0
+|   |   |--- heats with district heating >  0.5
+|   |   |   |--- weights: [105.0, 1.0] class: 0
+|--- village or countryside >  0.5
+|   |--- income bracket <= 2.5
+|   |   |--- heats with coal <= 0.5
+|   |   |   |--- weights: [148.0, 82.0] class: 0
+|   |   |--- heats with coal >  0.5
+|   |   |   |--- weights: [16.0, 15.0] class: 0
+|   |--- income bracket >  2.5
+|   |   |--- heats with coal <= 0.5
+|   |   |   |--- weights: [66.0, 28.0] class: 0
+|   |   |--- heats with coal >  0.5
+|   |   |   |--- weights: [29.0, 5.0] class: 0
+
+--- R1: points score (1 point = 0.25 log-odds; compare households within a country)
+-1  income bracket (per bracket)
+-1  heats with gas
+-3  heats with district heating
+-1  heats with wood
++2  heats with oil
++2  village or countryside
+
+=== R2: decision tree, depth 3 (fitted on all 1221 low-income development households)
+|--- Italy <= 0.5
+|   |--- heats with district heating <= 0.5
+|   |   |--- Poland <= 0.5
+|   |   |   |--- weights: [555.0, 113.0] class: 0
+|   |   |--- Poland >  0.5
+|   |   |   |--- weights: [155.0, 42.0] class: 0
+|   |--- heats with district heating >  0.5
+|   |   |--- Poland <= 0.5
+|   |   |   |--- weights: [53.0, 24.0] class: 0
+|   |   |--- Poland >  0.5
+|   |   |   |--- weights: [101.0, 19.0] class: 0
+|--- Italy >  0.5
+|   |--- heats with gas <= 0.5
+|   |   |--- heats with electricity <= 0.5
+|   |   |   |--- weights: [32.0, 4.0] class: 0
+|   |   |--- heats with electricity >  0.5
+|   |   |   |--- weights: [28.0, 2.0] class: 0
+|   |--- heats with gas >  0.5
+|   |   |--- weights: [78.0, 15.0] class: 0
+
+--- R2: points score (1 point = 0.25 log-odds; compare households within a country)
++1  income bracket (per bracket)
++1  heats with district heating
+-1  heats with coal
++1  heats with oil
++1  village or countryside
+
+=== R3: decision tree, depth 3 (fitted on all 1221 low-income development households)
+|--- heats with wood <= 0.5
+|   |--- heats with district heating <= 0.5
+|   |   |--- Poland <= 0.5
+|   |   |   |--- weights: [472.0, 88.0] class: 0
+|   |   |--- Poland >  0.5
+|   |   |   |--- weights: [117.0, 27.0] class: 0
+|   |--- heats with district heating >  0.5
+|   |   |--- Poland <= 0.5
+|   |   |   |--- weights: [63.0, 25.0] class: 0
+|   |   |--- Poland >  0.5
+|   |   |   |--- weights: [103.0, 17.0] class: 0
+|--- heats with wood >  0.5
+|   |--- income bracket <= 2.5
+|   |   |--- income bracket <= 1.5
+|   |   |   |--- weights: [111.0, 21.0] class: 0
+|   |   |--- income bracket >  1.5
+|   |   |   |--- weights: [86.0, 22.0] class: 0
+|   |--- income bracket >  2.5
+|   |   |--- village or countryside <= 0.5
+|   |   |   |--- weights: [24.0, 7.0] class: 0
+|   |   |--- village or countryside >  0.5
+|   |   |   |--- weights: [23.0, 15.0] class: 0
+
+--- R3: points score (1 point = 0.25 log-odds; compare households within a country)
++1  income bracket (per bracket)
+-1  heats with electricity
++1  heats with wood
+-1  heats with coal
++2  heats with oil
+
+=== R2_50: decision tree, depth 3 (fitted on all 1221 low-income development households)
+|--- Hungary <= 0.5
+|   |--- Italy <= 0.5
+|   |   |--- village or countryside <= 0.5
+|   |   |   |--- weights: [202.0, 179.0] class: 0
+|   |   |--- village or countryside >  0.5
+|   |   |   |--- weights: [133.0, 83.0] class: 0
+|   |--- Italy >  0.5
+|   |   |--- heats with gas <= 0.5
+|   |   |   |--- weights: [38.0, 28.0] class: 0
+|   |   |--- heats with gas >  0.5
+|   |   |   |--- weights: [64.0, 29.0] class: 0
+|--- Hungary >  0.5
+|   |--- income bracket <= 1.5
+|   |   |--- heats with gas <= 0.5
+|   |   |   |--- weights: [57.0, 41.0] class: 0
+|   |   |--- heats with gas >  0.5
+|   |   |   |--- weights: [43.0, 35.0] class: 0
+|   |--- income bracket >  1.5
+|   |   |--- heats with gas <= 0.5
+|   |   |   |--- weights: [43.0, 59.0] class: 1
+|   |   |--- heats with gas >  0.5
+|   |   |   |--- weights: [92.0, 95.0] class: 1
+
+--- R2_50: points score (1 point = 0.25 log-odds; compare households within a country)
+-1  heats with gas
+-1  heats with wood
+-1  heats with coal
++3  heats with oil

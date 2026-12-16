@@ -1,0 +1,6 @@
+check,result
+v12 scripts that load the six non-study countries,0
+v12 common.labels() keeps only the five study countries,True
+countries in the v13 analysis sample,"Bulgaria, Hungary, Italy, Poland, Spain"
+households in the v13 analysis sample,2278
+where the extra countries ARE used,"only the earlier pipeline (scripts/build_pooled_extra.py, build_loco_validation.py, build_climate_multilevel.py 'pool' rows)"

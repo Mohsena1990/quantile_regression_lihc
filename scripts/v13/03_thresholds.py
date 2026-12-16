@@ -61,7 +61,7 @@ def tau_curve(dev):
         ax[0].plot(x.tau, 100 * x.hc_share, color=COL[r], lw=1.8); ax[0].plot(x.tau, 100 * x.lihc_share, color=COL[r], lw=1.8, ls="--")
         ax[1].plot(x.tau, x.hardship_gap, color=COL[r], lw=1.8); ax[1].fill_between(x.tau, x.gap_lo, x.gap_hi, color=COL[r], alpha=0.15, lw=0)
         ax[2].plot(x.tau, x.ba_catboost, color=COL[r], lw=1.8, label=RNAME[r]); ax[2].fill_between(x.tau, x.ba_catboost_lo, x.ba_catboost_hi, color=COL[r], alpha=0.15, lw=0)
-    ax[0].set_title("Share of households (%)"); ax[0].text(0.63, 43, "high cost", fontsize=9); ax[0].text(0.52, 12, "low income\n& high cost", fontsize=9)
+    ax[0].set_title("Share of households (%)"); ax[0].text(0.63, 43, "high cost", fontsize=9); ax[0].text(0.505, 3, "low income\n& high cost", fontsize=9)
     ax[0].set_ylim(0, 62); ax[1].axhline(0, color="#555", lw=0.8); ax[1].set_title("Hardship gap (S8)")
     ax[2].axhline(0.5, color="#555", lw=0.8); ax[2].set_title("Balanced accuracy"); ax[2].set_ylim(0.45, 0.75)
     for a in ax:

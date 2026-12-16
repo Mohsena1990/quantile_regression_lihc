@@ -3,6 +3,7 @@ Target A; fixed configurations (models.FIXED). Regions are held out at NUTS2, so
 inside it occur in training."""
 from common import *
 from models import *
+from models import _sig
 import itertools, pickle
 from importlib import import_module
 from joblib import Parallel, delayed

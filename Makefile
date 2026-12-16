@@ -1,9 +1,9 @@
 # v13 (reviewer round 1). `make v13` rebuilds every table and figure of the revision except the locked-test evaluation.
 PY ?= python3 -W ignore
 V  := scripts/v13
-.PHONY: v13 tests audit thresholds validity main report shap income benchmarks generalisation bill rdm freeze dry-run final-test qual
+.PHONY: v13 tests audit thresholds validity main report shap income benchmarks generalisation bill rdm freeze dry-run final-test qual composition
 
-v13: tests audit thresholds validity main report shap income benchmarks generalisation bill rdm
+v13: tests audit thresholds validity main report shap income benchmarks generalisation bill rdm composition
 tests: ; $(PY) -m pytest -q tests/test_v13_labels.py tests/test_v13_qual_and_models.py
 audit: ; $(PY) $(V)/01_data_audit.py
 income: ; $(PY) $(V)/02_income_sensitivity.py
@@ -16,6 +16,7 @@ generalisation: ; $(PY) $(V)/07_generalisation.py
 benchmarks: ; $(PY) $(V)/08_benchmarks.py
 bill: ; $(PY) $(V)/09_bill_model.py
 rdm: ; $(PY) $(V)/10_rdm.py
+composition: ; $(PY) $(V)/13_composition_effect.py
 qual: ; $(PY) qual/kappa.py
 freeze: ; $(PY) $(V)/11_freeze.py
 dry-run: ; $(PY) $(V)/12_final_test.py --dry-run

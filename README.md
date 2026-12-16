@@ -528,7 +528,7 @@ The revision lives in `scripts/v13/` and writes to `outputs/v13/`; `scripts/v12/
 |---|---|---|---|
 | 1 | `make audit` | `sample_flow`, `missingness`, `income_brackets`, `weights`, `regions*`, `bill_model_sample`, `composition_check` | |
 | 2 | `make thresholds` | `matched_calibration`, `tau_curve`, `qr_coefficients` | `fig_tau_curve` |
-| 3 | `make validity` | `validity*`, `hidden_ep` | |
+| 3 | `make validity` | `validity*` (start with `validity_verdicts`), `supplementary/*` (cold homes, hidden energy poverty) | |
 | 4 | `make main`, then `make report` | `main_metrics`, `block_tests`, `block_gain_counts`, `mechanical_checks`, `shapley_blocks`, `hyperparameters`, `hyperparameter_grid`, `overfitting`, `calibration`, `reliability_curves` | `fig_reliability` |
 | 5 | `make shap` | `shap_blocks`, `region_climate_collinearity` | |
 | 6 | `make income` | `income_sensitivity` | |
@@ -536,7 +536,8 @@ The revision lives in `scripts/v13/` and writes to `outputs/v13/`; `scripts/v12/
 | 8 | `make generalisation` | `leave_region_out*`, `leave_country_out`, `pooled_vs_country`, `selection_stability`, `selection_folds`, `training_sample_check` | |
 | 9 | `make bill` | `bill_model`, `bill_model_coefficients`, `region_test` | |
 | 10 | `make rdm` | `rdm_*` | `fig_rdm` |
-| 11 | `make freeze`, `make dry-run`, `make final-test` | `config/final_selection_v13.json`, `final_test` | |
+| 11 | `make composition` | `s1_order_check`, `need_line_inputs`, `poland_*` | |
+| 12 | `make freeze`, `make dry-run`, `make final-test` | `config/final_selection_v13.json`, `final_test` | |
 
 The locked test partition: `make final-test` runs once, and only after `config/final_selection_v13.json` has been frozen and authorised
 by hand. The same households were already scored once on 2026-09-20 with an earlier design (four countries, another label); the v13

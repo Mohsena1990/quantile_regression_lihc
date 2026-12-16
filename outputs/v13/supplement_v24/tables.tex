@@ -1,0 +1,767 @@
+\begin{table}[!htbp]
+\centering
+\caption{Sample flow from the ENABLE.EU household file to the analysis sample.}\label{tab:s1}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{L{6.2cm}rrrrrr}
+\toprule
+Step & Bulgaria & Hungary & Italy & Poland & Spain & Five countries \\
+\midrule
+full ENABLE.EU household file (11 countries) & 1000 & 1022 & 1025 & 1000 & 760 & 4807 \\
+five study countries & 1000 & 1022 & 1025 & 1000 & 760 & 4807 \\
+with a region code (NUTS1 and NUTS2) & 1000 & 1022 & 1025 & 1000 & 760 & 4807 \\
+locked test partition (20\%, set aside) & 200 & 205 & 205 & 200 & 152 & 962 \\
+development partition (train + validation, 80\%) & 800 & 817 & 820 & 800 & 608 & 3845 \\
+development: energy cost reported & 700 & 780 & 452 & 525 & 388 & 2845 \\
+development: income bracket reported & 647 & 666 & 569 & 509 & 420 & 2811 \\
+analysis sample: income bracket and energy cost & 584 & 646 & 382 & 384 & 282 & 2278 \\
+of these low income (bracket $\le$ 3) & 216 & 465 & 159 & 317 & 64 & 1221 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Households with and without an income bracket or energy cost: standardised differences (missing minus observed) by country.}\label{tab:s2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllllll}
+\toprule
+Missing item & Variable & All five & Bulgaria & Hungary & Italy & Poland & Spain \\
+\midrule
+cost missing & H3 & 0.043 & 0.116 & 0.196 & 0.107 & -0.41 & 0.22 \\
+cost missing & household\_size & 0.167 & -0.044 & 0.239 & 0.183 & 0.186 & 0.061 \\
+cost missing & respondent\_age & -0.324 & -0.375 & -0.149 & -0.368 & -0.419 & -0.131 \\
+cost missing & rural\_village & -0.113 & 0.068 & 0.101 & -0.028 & -0.156 & -0.099 \\
+miss\_either & H3 & 0.099 & 0.159 & -0.039 & 0.115 & 0.009 & 0.137 \\
+miss\_either & household\_size & 0.235 & 0.236 & 0.105 & 0.121 & 0.285 & 0.23 \\
+miss\_either & respondent\_age & -0.244 & -0.274 & -0.228 & -0.275 & -0.229 & -0.083 \\
+miss\_either & rural\_village & -0.082 & -0.082 & 0.043 & -0.07 & -0.02 & -0.19 \\
+income missing & H3 & 0.112 & 0.172 & -0.1 & 0.2 & 0.238 & -0.05 \\
+income missing & household\_size & 0.261 & 0.403 & 0.105 & 0.037 & 0.328 & 0.248 \\
+income missing & respondent\_age & -0.208 & -0.293 & -0.262 & -0.159 & -0.182 & -0.037 \\
+income missing & rural\_village & -0.12 & -0.166 & -0.004 & -0.188 & -0.057 & -0.333 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright Values above 0.2 in absolute size indicate a notable difference.\par}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Income brackets: share of respondents in brackets 1--3 and share finding it difficult to live on present income.}\label{tab:s2b}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllll}
+\toprule
+Country & n & Brackets 1-3 (unweighted) & Brackets 1-3 (weighted) & Hardship, brackets 1-3 & Hardship, brackets 4-10 \\
+\midrule
+Bulgaria & 647 & 0.38 & 0.355 & 0.724 & 0.364 \\
+Hungary & 666 & 0.716 & 0.725 & 0.503 & 0.143 \\
+Italy & 569 & 0.418 & 0.397 & 0.544 & 0.142 \\
+Poland & 509 & 0.813 & 0.815 & 0.434 & 0.032 \\
+Spain & 420 & 0.229 & 0.229 & 0.576 & 0.168 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright If brackets were national tenths, 30\% of each sample would fall in brackets 1--3.\par}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Need-line quantile regressions ($\tau = 0.80$): coefficients in EUR per year (bootstrap SE, 500 replicates).}\label{tab:s3}
+\tiny
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllllll}
+\toprule
+Line & Term & Bulgaria & Hungary & Italy & Poland & Spain \\
+\midrule
+R2 & attached house (ref. detached) & -318 (492) & -58 (659) & -2 (324) & 26 (207) & -355 (265) \\
+R2 & const & 542 (476) & 478 (144) & 1,988 (596) & 624 (159) & 1,303 (303) \\
+R2 & construction period (per decade band) & -114 (73) & 23 (18) & 103 (60) & 15 (19) & 80 (34) \\
+R2 & flat, 2-5 units (ref. detached) & -628 (446) & 39 (408) & -401 (304) & -293 (168) & -560 (172) \\
+R2 & flat, 6+ units (ref. detached) & -79 (277) & -148 (66) & -136 (390) & -342 (120) & -856 (161) \\
+R2 & floor-area band (per band) & 340 (128) & 157 (41) & 115 (125) & 121 (43) & 32 (57) \\
+R2 & household size (per person) & 247 (107) & 48 (24) & 50 (107) & 70 (31) & 68 (51) \\
+R2 & insulation types (per type) & 184 (161) & 82 (39) & -66 (170) & 72 (72) & 292 (163) \\
+R3 & attached house (ref. detached) & -208 (532) & -24 (649) & 467 (269) & -17 (166) & -396 (282) \\
+R3 & const & -1,272 (1,306) & -2,572 (978) & 693 (982) & 2,443 (1,308) & -109 (643) \\
+R3 & construction period (per decade band) & -115 (66) & 19 (17) & 64 (52) & 1 (20) & 49 (40) \\
+R3 & cooling degree days (per 100) & 397 (169) & 203 (107) & -53 (81) & -774 (218) & 85 (45) \\
+R3 & flat, 2-5 units (ref. detached) & -846 (448) & 63 (432) & -97 (234) & -160 (137) & -673 (224) \\
+R3 & flat, 6+ units (ref. detached) & -126 (298) & -99 (75) & 110 (286) & -267 (112) & -887 (234) \\
+R3 & floor-area band (per band) & 301 (118) & 199 (46) & 109 (124) & 167 (48) & 73 (65) \\
+R3 & heating degree days (per 100) & 43 (32) & 91 (30) & 61 (21) & -51 (41) & 78 (34) \\
+R3 & household size (per person) & 289 (114) & 49 (26) & 142 (86) & 47 (25) & 96 (48) \\
+R3 & insulation types (per type) & 184 (165) & 80 (45) & 8 (137) & 59 (65) & 208 (165) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright R2 Bulgaria: n = 584, k = 8, pseudo-$R^1$ = 0.044; R2 Hungary: n = 646, k = 8, pseudo-$R^1$ = 0.095; R2 Italy: n = 382, k = 8, pseudo-$R^1$ = 0.034; R2 Poland: n = 384, k = 8, pseudo-$R^1$ = 0.266; R2 Spain: n = 282, k = 8, pseudo-$R^1$ = 0.156; R3 Bulgaria: n = 584, k = 10, pseudo-$R^1$ = 0.054; R3 Hungary: n = 646, k = 10, pseudo-$R^1$ = 0.105; R3 Italy: n = 382, k = 10, pseudo-$R^1$ = 0.100; R3 Poland: n = 384, k = 10, pseudo-$R^1$ = 0.297; R3 Spain: n = 282, k = 10, pseudo-$R^1$ = 0.194\par}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Validity: logistic regression of hardship on high cost among low-income households, with country and income-bracket fixed effects (Eq.~4).}\label{tab:s4}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllllllllllll}
+\toprule
+Threshold & n & High cost & OR & OR lo & OR hi & Wald chi2(1) & p & Adj. gap & Gap lo & Gap hi & Cohen h & p (Holm) \\
+\midrule
+R0 & 1214 & 198 & 1.215 & 0.875 & 1.687 & 1.347 & 0.246 & 0.042 & -0.026 & 0.109 & 0.018 & 0.402 \\
+R1 & 1214 & 296 & 1.237 & 0.93 & 1.646 & 2.128 & 0.145 & 0.045 & -0.013 & 0.104 & 0.197 & 0.402 \\
+R2 & 1214 & 218 & 1.507 & 1.092 & 2.078 & 6.24 & 0.012 & 0.085 & 0.02 & 0.151 & 0.121 & 0.075 \\
+R3 & 1214 & 221 & 1.327 & 0.967 & 1.821 & 3.064 & 0.08 & 0.059 & -0.006 & 0.124 & 0.057 & 0.32 \\
+R2\_50 & 1214 & 547 & 1.292 & 1.006 & 1.66 & 4.021 & 0.045 & 0.052 & 0.001 & 0.104 & 0.052 & 0.225 \\
+R3\_50 & 1214 & 560 & 1.21 & 0.943 & 1.553 & 2.247 & 0.134 & 0.04 & -0.012 & 0.092 & 0.025 & 0.402 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Validity: paired bootstrap differences in the adjusted hardship gap between thresholds (1,000 replicates).}\label{tab:s4b}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllllll}
+\toprule
+Comparison & Difference & lo & hi & p & p (TOST, 5 pts) & p (Holm) \\
+\midrule
+R1 - R0 & 0.004 & -0.051 & 0.048 & 0.887 & 0.037 & 1 \\
+R2 - R0 & 0.044 & -0.023 & 0.11 & 0.203 & 0.429 & 1 \\
+R3 - R0 & 0.017 & -0.063 & 0.077 & 0.625 & 0.175 & 1 \\
+R2 - R1 & 0.04 & -0.025 & 0.113 & 0.248 & 0.389 & 1 \\
+R3 - R1 & 0.014 & -0.059 & 0.077 & 0.699 & 0.148 & 1 \\
+R3 - R2 & -0.027 & -0.093 & 0.018 & 0.338 & 0.201 & 1 \\
+R2\_50 - R0 & 0.011 & -0.08 & 0.067 & 0.768 & 0.141 & 1 \\
+R3\_50 - R0 & -0.002 & -0.08 & 0.063 & 0.965 & 0.094 & 1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllllllllllll}
+\caption{Performance of the full model by target, threshold and model (cross-validated; Brier score after Platt scaling).}\label{tab:s5}\\
+\toprule
+Households & Threshold & Model & n & High cost & AUROC & lo & hi & PR-AUC & Bal. acc. & Brier & Train AUROC & Lift 20\% \\
+\midrule
+\endfirsthead
+\toprule
+Households & Threshold & Model & n & High cost & AUROC & lo & hi & PR-AUC & Bal. acc. & Brier & Train AUROC & Lift 20\% \\
+\midrule
+\endhead
+low income & R0 & catboost & 1221 & 199 & 0.799 & 0.765 & 0.834 & 0.475 & 0.727 & 0.112 & 0.928 & 2.471 \\
+low income & R0 & logit & 1221 & 199 & 0.741 & 0.693 & 0.788 & 0.381 & 0.669 & 0.122 & 0.813 & 2.228 \\
+low income & R0 & xgboost & 1221 & 199 & 0.786 & 0.752 & 0.82 & 0.441 & 0.714 & 0.116 & 0.903 & 2.303 \\
+low income & R1 & catboost & 1221 & 297 & 0.744 & 0.706 & 0.782 & 0.499 & 0.678 & 0.158 & 0.895 & 2.043 \\
+low income & R1 & logit & 1221 & 297 & 0.697 & 0.667 & 0.728 & 0.441 & 0.63 & 0.167 & 0.77 & 1.824 \\
+low income & R1 & xgboost & 1221 & 297 & 0.745 & 0.697 & 0.792 & 0.514 & 0.673 & 0.157 & 0.898 & 2.071 \\
+low income & R2 & catboost & 1221 & 219 & 0.624 & 0.582 & 0.667 & 0.309 & 0.581 & 0.142 & 0.859 & 1.514 \\
+low income & R2 & logit & 1221 & 219 & 0.539 & 0.481 & 0.597 & 0.254 & 0.517 & 0.147 & 0.692 & 1.225 \\
+low income & R2 & xgboost & 1221 & 219 & 0.625 & 0.577 & 0.673 & 0.313 & 0.582 & 0.142 & 0.843 & 1.606 \\
+low income & R2\_50 & catboost & 1221 & 549 & 0.649 & 0.617 & 0.681 & 0.583 & 0.617 & 0.232 & 0.828 & 1.333 \\
+low income & R2\_50 & logit & 1221 & 549 & 0.592 & 0.548 & 0.636 & 0.536 & 0.57 & 0.243 & 0.691 & 1.202 \\
+low income & R2\_50 & xgboost & 1221 & 549 & 0.65 & 0.624 & 0.676 & 0.588 & 0.606 & 0.232 & 0.807 & 1.418 \\
+low income & R3 & catboost & 1221 & 222 & 0.64 & 0.592 & 0.688 & 0.348 & 0.6 & 0.141 & 0.857 & 1.659 \\
+low income & R3 & logit & 1221 & 222 & 0.553 & 0.517 & 0.59 & 0.254 & 0.528 & 0.148 & 0.698 & 1.231 \\
+low income & R3 & xgboost & 1221 & 222 & 0.652 & 0.614 & 0.69 & 0.345 & 0.603 & 0.141 & 0.865 & 1.794 \\
+low income & R3\_50 & catboost & 1221 & 562 & 0.623 & 0.588 & 0.659 & 0.585 & 0.591 & 0.237 & 0.813 & 1.299 \\
+low income & R3\_50 & logit & 1221 & 562 & 0.564 & 0.523 & 0.605 & 0.52 & 0.538 & 0.246 & 0.673 & 1.106 \\
+low income & R3\_50 & xgboost & 1221 & 562 & 0.626 & 0.587 & 0.664 & 0.584 & 0.594 & 0.237 & 0.8 & 1.317 \\
+all & R0 & catboost & 2278 & 453 & 0.793 & 0.763 & 0.822 & 0.511 & 0.724 & 0.129 & 0.911 & 2.428 \\
+all & R0 & logit & 2278 & 453 & 0.715 & 0.679 & 0.752 & 0.406 & 0.658 & 0.144 & 0.782 & 2.06 \\
+all & R0 & xgboost & 2278 & 453 & 0.789 & 0.762 & 0.815 & 0.507 & 0.706 & 0.13 & 0.916 & 2.384 \\
+all & R1 & catboost & 2278 & 455 & 0.786 & 0.761 & 0.812 & 0.495 & 0.71 & 0.131 & 0.92 & 2.322 \\
+all & R1 & logit & 2278 & 455 & 0.746 & 0.718 & 0.773 & 0.428 & 0.682 & 0.14 & 0.817 & 2.092 \\
+all & R1 & xgboost & 2278 & 455 & 0.789 & 0.764 & 0.813 & 0.51 & 0.709 & 0.13 & 0.923 & 2.429 \\
+all & R2 & catboost & 2278 & 455 & 0.702 & 0.67 & 0.734 & 0.417 & 0.644 & 0.144 & 0.885 & 2.007 \\
+all & R2 & logit & 2278 & 455 & 0.591 & 0.556 & 0.627 & 0.323 & 0.56 & 0.157 & 0.708 & 1.531 \\
+all & R2 & xgboost & 2278 & 455 & 0.717 & 0.685 & 0.748 & 0.432 & 0.66 & 0.142 & 0.891 & 2.022 \\
+all & R2\_50 & catboost & 2278 & 1128 & 0.689 & 0.65 & 0.728 & 0.674 & 0.636 & 0.223 & 0.835 & 1.475 \\
+all & R2\_50 & logit & 2278 & 1128 & 0.639 & 0.603 & 0.675 & 0.627 & 0.604 & 0.238 & 0.71 & 1.334 \\
+all & R2\_50 & xgboost & 2278 & 1128 & 0.684 & 0.645 & 0.724 & 0.674 & 0.629 & 0.224 & 0.826 & 1.461 \\
+all & R3 & catboost & 2278 & 455 & 0.65 & 0.61 & 0.69 & 0.354 & 0.606 & 0.151 & 0.867 & 1.755 \\
+all & R3 & logit & 2278 & 455 & 0.55 & 0.51 & 0.589 & 0.268 & 0.519 & 0.16 & 0.676 & 1.311 \\
+all & R3 & xgboost & 2278 & 455 & 0.663 & 0.623 & 0.704 & 0.367 & 0.615 & 0.15 & 0.87 & 1.791 \\
+all & R3\_50 & catboost & 2278 & 1145 & 0.652 & 0.628 & 0.676 & 0.649 & 0.602 & 0.233 & 0.827 & 1.361 \\
+all & R3\_50 & logit & 2278 & 1145 & 0.601 & 0.58 & 0.623 & 0.598 & 0.573 & 0.244 & 0.677 & 1.243 \\
+all & R3\_50 & xgboost & 2278 & 1145 & 0.655 & 0.63 & 0.681 & 0.65 & 0.614 & 0.232 & 0.819 & 1.342 \\
+\bottomrule
+\end{longtable}
+}
+\clearpage
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllllllllll}
+\caption{Block tests on the main target: AUROC gain when added to income, and loss when removed from the full model (corrected resampled $t$-test).}\label{tab:s5b}\\
+\toprule
+Test & Threshold & Model & Block & AUROC diff. & lo & hi & t & df & p (Holm) & Verdict \\
+\midrule
+\endfirsthead
+\toprule
+Test & Threshold & Model & Block & AUROC diff. & lo & hi & t & df & p (Holm) & Verdict \\
+\midrule
+\endhead
+added to income & R0 & logit & Household & -0.002 & -0.067 & 0.063 & -0.061 & 14 & 0.952 & undecided \\
+added to income & R0 & logit & Dwelling & 0.177 & 0.112 & 0.241 & 5.888 & 14 & 0 & gain \\
+added to income & R0 & logit & Heating system \& fuel & 0.069 & 0.008 & 0.13 & 2.442 & 14 & 0.085 & undecided \\
+added to income & R0 & logit & Region & 0.125 & 0.071 & 0.178 & 5.009 & 14 & 0.001 & gain \\
+added to income & R0 & logit & Climate & 0.012 & -0.017 & 0.041 & 0.864 & 14 & 0.805 & undecided \\
+leave one block out & R0 & logit & Income & -0.002 & -0.005 & 0.001 & -1.374 & 14 & 0.632 & adds nothing (equivalent within 0.02) \\
+leave one block out & R0 & logit & Household & -0.013 & -0.031 & 0.004 & -1.625 & 14 & 0.632 & undecided \\
+leave one block out & R0 & logit & Dwelling & 0.082 & 0.042 & 0.123 & 4.349 & 14 & 0.004 & gain \\
+leave one block out & R0 & logit & Heating system \& fuel & -0.007 & -0.029 & 0.015 & -0.676 & 14 & 1 & undecided \\
+leave one block out & R0 & logit & Region & 0.007 & -0.003 & 0.017 & 1.494 & 14 & 0.632 & adds nothing (equivalent within 0.02) \\
+leave one block out & R0 & logit & Climate & 0.001 & -0.011 & 0.012 & 0.116 & 14 & 1 & adds nothing (equivalent within 0.02) \\
+added to income & R0 & catboost & Household & 0.019 & -0.046 & 0.084 & 0.624 & 14 & 0.543 & undecided \\
+added to income & R0 & catboost & Dwelling & 0.188 & 0.127 & 0.25 & 6.561 & 14 & 0 & gain \\
+added to income & R0 & catboost & Heating system \& fuel & 0.13 & 0.068 & 0.193 & 4.5 & 14 & 0.001 & gain \\
+added to income & R0 & catboost & Region & 0.142 & 0.09 & 0.194 & 5.859 & 14 & 0 & gain \\
+added to income & R0 & catboost & Climate & 0.163 & 0.114 & 0.212 & 7.202 & 14 & 0 & gain \\
+leave one block out & R0 & catboost & Income & -0.007 & -0.023 & 0.008 & -1.028 & 14 & 1 & undecided \\
+leave one block out & R0 & catboost & Household & -0.01 & -0.027 & 0.007 & -1.314 & 14 & 1 & undecided \\
+leave one block out & R0 & catboost & Dwelling & 0.048 & 0.018 & 0.079 & 3.4 & 14 & 0.026 & gain \\
+leave one block out & R0 & catboost & Heating system \& fuel & 0.005 & -0.02 & 0.029 & 0.409 & 14 & 1 & undecided \\
+leave one block out & R0 & catboost & Region & 0.005 & -0.013 & 0.023 & 0.604 & 14 & 1 & undecided \\
+leave one block out & R0 & catboost & Climate & 0.008 & -0.014 & 0.03 & 0.742 & 14 & 1 & undecided \\
+added to income & R1 & logit & Household & 0.026 & -0.013 & 0.064 & 1.424 & 14 & 0.353 & undecided \\
+added to income & R1 & logit & Dwelling & 0.118 & 0.081 & 0.156 & 6.746 & 14 & 0 & gain \\
+added to income & R1 & logit & Heating system \& fuel & 0.069 & 0.027 & 0.111 & 3.5 & 14 & 0.011 & gain \\
+added to income & R1 & logit & Region & 0.064 & 0.033 & 0.096 & 4.386 & 14 & 0.002 & gain \\
+added to income & R1 & logit & Climate & -0.005 & -0.021 & 0.011 & -0.652 & 14 & 0.525 & undecided \\
+leave one block out & R1 & logit & Income & 0.018 & 0.009 & 0.028 & 4.095 & 14 & 0.007 & gain \\
+leave one block out & R1 & logit & Household & -0.013 & -0.027 & 0.002 & -1.831 & 14 & 0.354 & undecided \\
+leave one block out & R1 & logit & Dwelling & 0.029 & -0.003 & 0.062 & 1.961 & 14 & 0.35 & undecided \\
+leave one block out & R1 & logit & Heating system \& fuel & -0.001 & -0.024 & 0.023 & -0.049 & 14 & 0.962 & undecided \\
+leave one block out & R1 & logit & Region & 0.004 & -0.005 & 0.013 & 0.905 & 14 & 0.761 & adds nothing (equivalent within 0.02) \\
+leave one block out & R1 & logit & Climate & -0.003 & -0.008 & 0.002 & -1.423 & 14 & 0.53 & adds nothing (equivalent within 0.02) \\
+added to income & R1 & catboost & Household & 0.014 & -0.029 & 0.057 & 0.686 & 14 & 0.504 & undecided \\
+added to income & R1 & catboost & Dwelling & 0.127 & 0.083 & 0.172 & 6.112 & 14 & 0 & gain \\
+added to income & R1 & catboost & Heating system \& fuel & 0.099 & 0.064 & 0.134 & 6.025 & 14 & 0 & gain \\
+added to income & R1 & catboost & Region & 0.091 & 0.068 & 0.113 & 8.528 & 14 & 0 & gain \\
+added to income & R1 & catboost & Climate & 0.097 & 0.046 & 0.148 & 4.11 & 14 & 0.002 & gain \\
+leave one block out & R1 & catboost & Income & 0.007 & -0.005 & 0.02 & 1.25 & 14 & 0.695 & undecided \\
+leave one block out & R1 & catboost & Household & -0.003 & -0.018 & 0.012 & -0.467 & 14 & 1 & undecided \\
+leave one block out & R1 & catboost & Dwelling & 0.021 & -0 & 0.042 & 2.113 & 14 & 0.263 & undecided \\
+leave one block out & R1 & catboost & Heating system \& fuel & 0.02 & -0 & 0.04 & 2.117 & 14 & 0.263 & undecided \\
+leave one block out & R1 & catboost & Region & 0.001 & -0.012 & 0.014 & 0.147 & 14 & 1 & adds nothing (equivalent within 0.02) \\
+leave one block out & R1 & catboost & Climate & 0.018 & 0.002 & 0.034 & 2.393 & 14 & 0.188 & undecided \\
+added to income & R2 & logit & Household & 0.012 & -0.045 & 0.069 & 0.448 & 14 & 1 & undecided \\
+added to income & R2 & logit & Dwelling & -0.035 & -0.078 & 0.008 & -1.732 & 14 & 0.421 & undecided \\
+added to income & R2 & logit & Heating system \& fuel & -0.027 & -0.072 & 0.018 & -1.274 & 14 & 0.67 & undecided \\
+added to income & R2 & logit & Region & 0.053 & 0.017 & 0.089 & 3.155 & 14 & 0.035 & gain \\
+added to income & R2 & logit & Climate & -0.003 & -0.029 & 0.023 & -0.287 & 14 & 1 & undecided \\
+leave one block out & R2 & logit & Income & -0.003 & -0.008 & 0.002 & -1.363 & 14 & 0.777 & adds nothing (equivalent within 0.02) \\
+leave one block out & R2 & logit & Household & 0.014 & -0.021 & 0.05 & 0.863 & 14 & 1 & undecided \\
+leave one block out & R2 & logit & Dwelling & -0.014 & -0.03 & 0.003 & -1.779 & 14 & 0.485 & undecided \\
+leave one block out & R2 & logit & Heating system \& fuel & -0.024 & -0.05 & 0.002 & -1.967 & 14 & 0.416 & undecided \\
+leave one block out & R2 & logit & Region & 0.005 & -0.008 & 0.018 & 0.807 & 14 & 1 & adds nothing (equivalent within 0.02) \\
+leave one block out & R2 & logit & Climate & 0.003 & -0.009 & 0.015 & 0.552 & 14 & 1 & adds nothing (equivalent within 0.02) \\
+added to income & R2 & catboost & Household & 0.047 & -0.017 & 0.11 & 1.576 & 14 & 0.171 & undecided \\
+added to income & R2 & catboost & Dwelling & 0.054 & -0.002 & 0.109 & 2.074 & 14 & 0.171 & undecided \\
+added to income & R2 & catboost & Heating system \& fuel & 0.049 & -0.008 & 0.107 & 1.851 & 14 & 0.171 & undecided \\
+added to income & R2 & catboost & Region & 0.114 & 0.067 & 0.16 & 5.26 & 14 & 0 & gain \\
+added to income & R2 & catboost & Climate & 0.156 & 0.109 & 0.203 & 7.173 & 14 & 0 & gain \\
+leave one block out & R2 & catboost & Income & 0.003 & -0.033 & 0.04 & 0.2 & 14 & 1 & undecided \\
+leave one block out & R2 & catboost & Household & -0.002 & -0.046 & 0.043 & -0.081 & 14 & 1 & undecided \\
+leave one block out & R2 & catboost & Dwelling & -0.009 & -0.037 & 0.019 & -0.653 & 14 & 1 & undecided \\
+leave one block out & R2 & catboost & Heating system \& fuel & -0.001 & -0.039 & 0.037 & -0.059 & 14 & 1 & undecided \\
+leave one block out & R2 & catboost & Region & 0.006 & -0.022 & 0.035 & 0.479 & 14 & 1 & undecided \\
+leave one block out & R2 & catboost & Climate & 0.035 & -0.013 & 0.082 & 1.549 & 14 & 0.862 & undecided \\
+added to income & R3 & logit & Household & 0.006 & -0.038 & 0.05 & 0.308 & 14 & 1 & undecided \\
+added to income & R3 & logit & Dwelling & -0.019 & -0.062 & 0.024 & -0.957 & 14 & 1 & undecided \\
+added to income & R3 & logit & Heating system \& fuel & -0.025 & -0.079 & 0.029 & -0.989 & 14 & 1 & undecided \\
+added to income & R3 & logit & Region & 0.054 & 0.006 & 0.102 & 2.408 & 14 & 0.152 & undecided \\
+added to income & R3 & logit & Climate & -0.013 & -0.053 & 0.027 & -0.676 & 14 & 1 & undecided \\
+leave one block out & R3 & logit & Income & -0.002 & -0.008 & 0.005 & -0.591 & 14 & 1 & adds nothing (equivalent within 0.02) \\
+leave one block out & R3 & logit & Household & 0.01 & -0.019 & 0.039 & 0.722 & 14 & 1 & undecided \\
+leave one block out & R3 & logit & Dwelling & -0.003 & -0.018 & 0.011 & -0.496 & 14 & 1 & undecided \\
+leave one block out & R3 & logit & Heating system \& fuel & -0.018 & -0.059 & 0.023 & -0.925 & 14 & 1 & undecided \\
+leave one block out & R3 & logit & Region & 0.008 & -0.005 & 0.022 & 1.365 & 14 & 1 & undecided \\
+leave one block out & R3 & logit & Climate & -0.003 & -0.02 & 0.014 & -0.354 & 14 & 1 & undecided \\
+added to income & R3 & catboost & Household & -0.007 & -0.058 & 0.044 & -0.288 & 14 & 1 & undecided \\
+added to income & R3 & catboost & Dwelling & 0.014 & -0.031 & 0.058 & 0.657 & 14 & 1 & undecided \\
+added to income & R3 & catboost & Heating system \& fuel & 0.043 & -0.027 & 0.112 & 1.313 & 14 & 0.631 & undecided \\
+added to income & R3 & catboost & Region & 0.07 & 0.023 & 0.118 & 3.162 & 14 & 0.028 & gain \\
+added to income & R3 & catboost & Climate & 0.098 & 0.048 & 0.148 & 4.224 & 14 & 0.004 & gain \\
+leave one block out & R3 & catboost & Income & 0.008 & -0.011 & 0.028 & 0.9 & 14 & 1 & undecided \\
+leave one block out & R3 & catboost & Household & 0.007 & -0.014 & 0.027 & 0.667 & 14 & 1 & undecided \\
+leave one block out & R3 & catboost & Dwelling & 0.009 & -0.014 & 0.031 & 0.821 & 14 & 1 & undecided \\
+leave one block out & R3 & catboost & Heating system \& fuel & 0.01 & -0.024 & 0.044 & 0.647 & 14 & 1 & undecided \\
+leave one block out & R3 & catboost & Region & 0.021 & -0.016 & 0.058 & 1.226 & 14 & 1 & undecided \\
+leave one block out & R3 & catboost & Climate & 0.037 & -0.001 & 0.074 & 2.094 & 14 & 0.33 & undecided \\
+added to income & R2\_50 & logit & Household & 0.01 & -0.016 & 0.036 & 0.815 & 14 & 0.549 & undecided \\
+added to income & R2\_50 & logit & Dwelling & -0.021 & -0.05 & 0.008 & -1.539 & 14 & 0.549 & undecided \\
+added to income & R2\_50 & logit & Heating system \& fuel & 0.025 & -0.009 & 0.059 & 1.576 & 14 & 0.549 & undecided \\
+added to income & R2\_50 & logit & Region & 0.069 & 0.031 & 0.108 & 3.865 & 14 & 0.009 & gain \\
+added to income & R2\_50 & logit & Climate & -0.01 & -0.024 & 0.005 & -1.454 & 14 & 0.549 & undecided \\
+leave one block out & R2\_50 & logit & Income & -0.002 & -0.006 & 0.002 & -0.992 & 14 & 1 & adds nothing (equivalent within 0.02) \\
+leave one block out & R2\_50 & logit & Household & -0.02 & -0.042 & 0.002 & -1.965 & 14 & 0.348 & undecided \\
+leave one block out & R2\_50 & logit & Dwelling & -0.014 & -0.031 & 0.003 & -1.712 & 14 & 0.436 & undecided \\
+leave one block out & R2\_50 & logit & Heating system \& fuel & 0.012 & -0.017 & 0.042 & 0.911 & 14 & 1 & undecided \\
+leave one block out & R2\_50 & logit & Region & 0.016 & 0.004 & 0.028 & 2.905 & 14 & 0.069 & undecided \\
+leave one block out & R2\_50 & logit & Climate & -0.002 & -0.011 & 0.007 & -0.438 & 14 & 1 & adds nothing (equivalent within 0.02) \\
+added to income & R2\_50 & catboost & Household & 0.006 & -0.023 & 0.035 & 0.451 & 14 & 0.659 & undecided \\
+added to income & R2\_50 & catboost & Dwelling & -0.016 & -0.048 & 0.016 & -1.087 & 14 & 0.591 & undecided \\
+added to income & R2\_50 & catboost & Heating system \& fuel & 0.056 & 0.019 & 0.092 & 3.276 & 14 & 0.017 & gain \\
+added to income & R2\_50 & catboost & Region & 0.071 & 0.033 & 0.108 & 4.051 & 14 & 0.006 & gain \\
+added to income & R2\_50 & catboost & Climate & 0.077 & 0.034 & 0.119 & 3.887 & 14 & 0.007 & gain \\
+leave one block out & R2\_50 & catboost & Income & -0.002 & -0.025 & 0.021 & -0.201 & 14 & 1 & undecided \\
+leave one block out & R2\_50 & catboost & Household & -0.013 & -0.04 & 0.014 & -1.042 & 14 & 1 & undecided \\
+leave one block out & R2\_50 & catboost & Dwelling & -0.005 & -0.028 & 0.019 & -0.439 & 14 & 1 & undecided \\
+leave one block out & R2\_50 & catboost & Heating system \& fuel & 0.033 & 0.001 & 0.066 & 2.19 & 14 & 0.276 & undecided \\
+leave one block out & R2\_50 & catboost & Region & 0.011 & -0.01 & 0.033 & 1.133 & 14 & 1 & undecided \\
+leave one block out & R2\_50 & catboost & Climate & 0.019 & -0.008 & 0.045 & 1.51 & 14 & 0.766 & undecided \\
+added to income & R3\_50 & logit & Household & -0.001 & -0.053 & 0.051 & -0.04 & 14 & 0.969 & undecided \\
+added to income & R3\_50 & logit & Dwelling & -0.025 & -0.051 & 0.001 & -2.102 & 14 & 0.217 & undecided \\
+added to income & R3\_50 & logit & Heating system \& fuel & 0.025 & -0.031 & 0.08 & 0.955 & 14 & 0.711 & undecided \\
+added to income & R3\_50 & logit & Region & 0.041 & 0.005 & 0.077 & 2.419 & 14 & 0.149 & undecided \\
+added to income & R3\_50 & logit & Climate & -0.012 & -0.029 & 0.004 & -1.601 & 14 & 0.395 & undecided \\
+leave one block out & R3\_50 & logit & Income & -0.004 & -0.011 & 0.003 & -1.213 & 14 & 0.781 & adds nothing (equivalent within 0.02) \\
+leave one block out & R3\_50 & logit & Household & -0.016 & -0.049 & 0.017 & -1.037 & 14 & 0.781 & undecided \\
+leave one block out & R3\_50 & logit & Dwelling & -0.009 & -0.021 & 0.003 & -1.593 & 14 & 0.781 & undecided \\
+leave one block out & R3\_50 & logit & Heating system \& fuel & 0.026 & -0.009 & 0.06 & 1.608 & 14 & 0.781 & undecided \\
+leave one block out & R3\_50 & logit & Region & 0.009 & -0.003 & 0.02 & 1.608 & 14 & 0.781 & undecided \\
+leave one block out & R3\_50 & logit & Climate & -0.002 & -0.009 & 0.005 & -0.552 & 14 & 0.781 & adds nothing (equivalent within 0.02) \\
+added to income & R3\_50 & catboost & Household & 0.005 & -0.029 & 0.04 & 0.339 & 14 & 1 & undecided \\
+added to income & R3\_50 & catboost & Dwelling & 0.005 & -0.031 & 0.042 & 0.324 & 14 & 1 & undecided \\
+added to income & R3\_50 & catboost & Heating system \& fuel & 0.048 & -0.011 & 0.106 & 1.747 & 14 & 0.308 & undecided \\
+added to income & R3\_50 & catboost & Region & 0.052 & 0.023 & 0.081 & 3.821 & 14 & 0.007 & gain \\
+added to income & R3\_50 & catboost & Climate & 0.074 & 0.043 & 0.106 & 5.075 & 14 & 0.001 & gain \\
+leave one block out & R3\_50 & catboost & Income & -0.002 & -0.026 & 0.022 & -0.207 & 14 & 1 & undecided \\
+leave one block out & R3\_50 & catboost & Household & -0.014 & -0.042 & 0.013 & -1.131 & 14 & 0.831 & undecided \\
+leave one block out & R3\_50 & catboost & Dwelling & 0.004 & -0.017 & 0.025 & 0.396 & 14 & 1 & undecided \\
+leave one block out & R3\_50 & catboost & Heating system \& fuel & 0.036 & -0.009 & 0.081 & 1.699 & 14 & 0.669 & undecided \\
+leave one block out & R3\_50 & catboost & Region & 0.015 & -0.007 & 0.038 & 1.495 & 14 & 0.678 & undecided \\
+leave one block out & R3\_50 & catboost & Climate & 0.024 & -0.009 & 0.057 & 1.584 & 14 & 0.678 & undecided \\
+\bottomrule
+\end{longtable}
+}
+\clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{Hyperparameter grid searched by inner three-fold cross-validation in each training fold.}\label{tab:s5c}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{ll}
+\toprule
+Model & Configuration in the grid \\
+\midrule
+logit & {'C': 0.03} \\
+logit & {'C': 0.1} \\
+logit & {'C': 0.3} \\
+logit & {'C': 1.0} \\
+catboost & {'depth': 2, 'l2\_leaf\_reg': 10} \\
+catboost & {'depth': 2, 'l2\_leaf\_reg': 40} \\
+catboost & {'depth': 4, 'l2\_leaf\_reg': 10} \\
+catboost & {'depth': 4, 'l2\_leaf\_reg': 40} \\
+xgboost & {'max\_depth': 2, 'min\_child\_weight': 10, 'reg\_lambda': 10} \\
+xgboost & {'max\_depth': 2, 'min\_child\_weight': 30, 'reg\_lambda': 30} \\
+xgboost & {'max\_depth': 3, 'min\_child\_weight': 10, 'reg\_lambda': 10} \\
+xgboost & {'max\_depth': 3, 'min\_child\_weight': 30, 'reg\_lambda': 30} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llllllllll}
+\caption{Leave-one-country-out evaluation (CatBoost, low-income households). Results with fewer than 30 high-cost households are suppressed.}\label{tab:s6}\\
+\toprule
+Threshold & Test country & Information & n & High cost & Suppressed & AUROC & lo & hi & Lift 20\% \\
+\midrule
+\endfirsthead
+\toprule
+Threshold & Test country & Information & n & High cost & Suppressed & AUROC & lo & hi & Lift 20\% \\
+\midrule
+\endhead
+R0 & Bulgaria & income only & 216 & 39 & False & 0.428 & 0.336 & 0.523 & 0.702 \\
+R0 & Bulgaria & full & 216 & 39 & False & 0.627 & 0.524 & 0.72 & 1.795 \\
+R0 & Hungary & income only & 465 & 79 & False & 0.502 & 0.437 & 0.57 & 1.189 \\
+R0 & Hungary & full & 465 & 79 & False & 0.659 & 0.602 & 0.717 & 1.646 \\
+R0 & Italy & income only & 159 & 22 & True &  &  &  &  \\
+R0 & Italy & full & 159 & 22 & True &  &  &  &  \\
+R0 & Poland & income only & 317 & 54 & False & 0.571 & 0.496 & 0.643 & 1.235 \\
+R0 & Poland & full & 317 & 54 & False & 0.819 & 0.761 & 0.873 & 2.87 \\
+R0 & Spain & income only & 64 & 5 & True &  &  &  &  \\
+R0 & Spain & full & 64 & 5 & True &  &  &  &  \\
+R1 & Bulgaria & income only & 216 & 66 & False & 0.483 & 0.403 & 0.559 & 0.948 \\
+R1 & Bulgaria & full & 216 & 66 & False & 0.489 & 0.399 & 0.578 & 1.364 \\
+R1 & Hungary & income only & 465 & 113 & False & 0.605 & 0.551 & 0.656 & 1.309 \\
+R1 & Hungary & full & 465 & 113 & False & 0.626 & 0.57 & 0.683 & 1.372 \\
+R1 & Italy & income only & 159 & 37 & False & 0.562 & 0.482 & 0.645 & 1.436 \\
+R1 & Italy & full & 159 & 37 & False & 0.618 & 0.503 & 0.729 & 1.757 \\
+R1 & Poland & income only & 317 & 66 & False & 0.53 & 0.463 & 0.605 & 1.169 \\
+R1 & Poland & full & 317 & 66 & False & 0.795 & 0.738 & 0.846 & 2.197 \\
+R1 & Spain & income only & 64 & 15 & True &  &  &  &  \\
+R1 & Spain & full & 64 & 15 & True &  &  &  &  \\
+R2 & Bulgaria & income only & 216 & 39 & False & 0.428 & 0.333 & 0.527 & 0.802 \\
+R2 & Bulgaria & full & 216 & 39 & False & 0.526 & 0.419 & 0.624 & 1.154 \\
+R2 & Hungary & income only & 465 & 88 & False & 0.484 & 0.422 & 0.541 & 0.918 \\
+R2 & Hungary & full & 465 & 88 & False & 0.465 & 0.398 & 0.532 & 0.909 \\
+R2 & Italy & income only & 159 & 21 & True &  &  &  &  \\
+R2 & Italy & full & 159 & 21 & True &  &  &  &  \\
+R2 & Poland & income only & 317 & 61 & False & 0.495 & 0.421 & 0.575 & 1.033 \\
+R2 & Poland & full & 317 & 61 & False & 0.526 & 0.451 & 0.61 & 1.23 \\
+R2 & Spain & income only & 64 & 10 & True &  &  &  &  \\
+R2 & Spain & full & 64 & 10 & True &  &  &  &  \\
+R3 & Bulgaria & income only & 216 & 41 & False & 0.548 & 0.444 & 0.65 & 1.43 \\
+R3 & Bulgaria & full & 216 & 41 & False & 0.581 & 0.494 & 0.667 & 1.098 \\
+R3 & Hungary & income only & 465 & 89 & False & 0.471 & 0.411 & 0.525 & 0.825 \\
+R3 & Hungary & full & 465 & 89 & False & 0.472 & 0.404 & 0.538 & 0.843 \\
+R3 & Italy & income only & 159 & 24 & True &  &  &  &  \\
+R3 & Italy & full & 159 & 24 & True &  &  &  &  \\
+R3 & Poland & income only & 317 & 60 & False & 0.509 & 0.434 & 0.582 & 1.081 \\
+R3 & Poland & full & 317 & 60 & False & 0.503 & 0.426 & 0.585 & 1.167 \\
+R3 & Spain & income only & 64 & 8 & True &  &  &  &  \\
+R3 & Spain & full & 64 & 8 & True &  &  &  &  \\
+\bottomrule
+\end{longtable}
+}
+\clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{Multilevel model of the log heating bill: random intercepts for regions, country fixed effects; climate slope with Satterthwaite degrees of freedom.}\label{tab:s7}
+\tiny
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllllllllllllll}
+\toprule
+Model & Households & Regions & k & ICC (no climate) & ICC (climate) & Marginal R2 & Conditional R2 & Region variance explained & HDD elasticity & SE & df & p & \% per 10\% colder & Permutation p \\
+\midrule
+A country + climate & 2904 & 130 & 7 & 0.289 & 0.254 & 0.198 & 0.402 & 0.165 & 1.236 & 0.326 & 124.959 & 0 & 12.498 & 0.002 \\
+B + household and income & 2904 & 130 & 10 & 0.299 & 0.261 & 0.221 & 0.424 & 0.171 & 1.293 & 0.325 & 125.734 & 0 & 13.119 & 0.002 \\
+C + dwelling & 2904 & 130 & 29 & 0.305 & 0.264 & 0.273 & 0.465 & 0.182 & 1.296 & 0.316 & 123.754 & 0 & 13.151 & 0.002 \\
+D + heating system group (v12 specification) & 2904 & 130 & 34 & 0.297 & 0.26 & 0.281 & 0.467 & 0.17 & 1.256 & 0.313 & 123.662 & 0 & 12.719 & 0.002 \\
+E + detailed fuel, area type & 2904 & 130 & 44 & 0.296 & 0.256 & 0.287 & 0.47 & 0.178 & 1.283 & 0.31 & 123.725 & 0 & 13.004 & 0.002 \\
+check: statsmodels MixedLM REML, specification D & 2904 &  &  &  &  &  &  &  & 1.256 & 0.313 &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright Region variance explained: proportional reduction in the region-level variance when climate is added. Permutation p: (k+1)/(B+1) with B = 1,999.\par}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Second look at the locked test partition (296 low-income households), frozen models.}\label{tab:s8}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllllllllll}
+\toprule
+Threshold & Model & n & High cost & AUROC test & lo & hi & AUROC CV & Lift test & lo & hi & Lift CV \\
+\midrule
+R0 & logit & 296 & 55 & 0.782 & 0.703 & 0.85 & 0.741 & 2.545 & 1.863 & 3.203 & 2.228 \\
+R0 & catboost & 296 & 55 & 0.828 & 0.762 & 0.884 & 0.799 & 2.727 & 2.083 & 3.365 & 2.471 \\
+R1 & logit & 296 & 79 & 0.743 & 0.676 & 0.803 & 0.697 & 2.152 & 1.594 & 2.687 & 1.824 \\
+R1 & catboost & 296 & 79 & 0.783 & 0.723 & 0.838 & 0.744 & 2.215 & 1.645 & 2.778 & 2.043 \\
+R2 & logit & 296 & 52 & 0.607 & 0.513 & 0.693 & 0.539 & 1.635 & 1 & 2.295 & 1.225 \\
+R2 & catboost & 296 & 52 & 0.697 & 0.61 & 0.782 & 0.624 & 2.019 & 1.341 & 2.683 & 1.514 \\
+R3 & logit & 296 & 51 & 0.634 & 0.542 & 0.717 & 0.553 & 1.863 & 1.19 & 2.545 & 1.231 \\
+R3 & catboost & 296 & 51 & 0.74 & 0.66 & 0.808 & 0.64 & 2.255 & 1.6 & 2.931 & 1.659 \\
+R2\_50 & logit & 296 & 138 & 0.664 & 0.604 & 0.722 & 0.592 & 1.377 & 1 & 1.765 & 1.202 \\
+R2\_50 & catboost & 296 & 138 & 0.694 & 0.635 & 0.753 & 0.649 & 1.522 & 1.151 & 1.903 & 1.333 \\
+R3\_50 & logit & 296 & 141 & 0.623 & 0.56 & 0.686 & 0.564 & 1.241 & 0.893 & 1.587 & 1.106 \\
+R3\_50 & catboost & 296 & 141 & 0.733 & 0.677 & 0.786 & 0.623 & 1.631 & 1.24 & 2.007 & 1.299 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright The partition was scored once before (20 September 2026) for an earlier four-country design; this is its second and final use.\par}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Hidden energy poverty: low-income, low-cost households reporting a winter indoor temperature of 19\,$^\circ$C or below (asked in Hungary and Spain only).}\label{tab:s9}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllllllll}
+\toprule
+Threshold & Country & Low income & Low income, low cost & Cold homes & Share cold & lo & hi & Cold homes missed \\
+\midrule
+R0 & HU + ES & 512 & 428 & 48 & 0.112 & 0.086 & 0.146 & 0.906 \\
+R0 & Hungary & 461 & 382 & 26 & 0.068 & 0.047 & 0.098 & 0.867 \\
+R0 & Spain & 51 & 46 & 22 & 0.478 & 0.341 & 0.619 & 0.957 \\
+R1 & HU + ES & 512 & 386 & 37 & 0.096 & 0.07 & 0.129 & 0.698 \\
+R1 & Hungary & 461 & 348 & 19 & 0.055 & 0.035 & 0.084 & 0.633 \\
+R1 & Spain & 51 & 38 & 18 & 0.474 & 0.325 & 0.627 & 0.783 \\
+R2 & HU + ES & 512 & 415 & 46 & 0.111 & 0.084 & 0.145 & 0.868 \\
+R2 & Hungary & 461 & 373 & 25 & 0.067 & 0.046 & 0.097 & 0.833 \\
+R2 & Spain & 51 & 42 & 21 & 0.5 & 0.355 & 0.645 & 0.913 \\
+R3 & HU + ES & 512 & 417 & 46 & 0.11 & 0.084 & 0.144 & 0.868 \\
+R3 & Hungary & 461 & 372 & 24 & 0.065 & 0.044 & 0.094 & 0.8 \\
+R3 & Spain & 51 & 45 & 22 & 0.489 & 0.35 & 0.63 & 0.957 \\
+R2\_50 & HU + ES & 512 & 263 & 32 & 0.122 & 0.088 & 0.167 & 0.604 \\
+R2\_50 & Hungary & 461 & 231 & 16 & 0.069 & 0.043 & 0.11 & 0.533 \\
+R2\_50 & Spain & 51 & 32 & 16 & 0.5 & 0.336 & 0.664 & 0.696 \\
+R3\_50 & HU + ES & 512 & 271 & 32 & 0.118 & 0.085 & 0.162 & 0.604 \\
+R3\_50 & Hungary & 461 & 239 & 17 & 0.071 & 0.045 & 0.111 & 0.567 \\
+R3\_50 & Spain & 51 & 32 & 15 & 0.469 & 0.309 & 0.636 & 0.652 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{ll L{6.3cm} l L{2.5cm} L{2.2cm}}
+\caption{Document corpus: search covered official journals, legal databases, ministry and regulator websites and the Energy Poverty Advisory Hub (accessed 16 December 2026).}\label{tab:s10}\\
+\toprule
+ID & Country & Document & Date & Source & Status \\
+\midrule
+\endfirsthead
+\toprule
+ID & Country & Document & Date & Source & Status \\
+\midrule
+\endhead
+BG01 & Bulgaria & Definition and criteria for energy poverty for households (Commission reform project page) &  & secondary & candidate - text not yet read \\
+BG02 & Bulgaria & EPAH country fiche Bulgaria (March 2026) & 2026-03 & secondary (Commission) & read; corroborates BG03 \\
+BG03 & Bulgaria & Ordinance on the criteria, conditions and procedure for determining the status of households in energy poverty and of vulnerable electricity customers (text submitted to the Council of Ministers, Oct 2023; adopted by Decree No 267/2023) & 2023-10 & primary (pre-adoption text) & read and coded \\
+BG04 & Bulgaria & Ordinance No RD-07-5 of 16.05.2008 on targeted heating aid, as described in Shopov (2016), Economic Thought 6 & 2016 & secondary (academic); consolidated primary text not retrievable & read and coded \\
+BG05 & Bulgaria & Draft Social Climate Plan of Bulgaria (public consultation, June 2025), as assessed by REScoop.eu & 2025-06 & secondary (NGO); primary on strategy.bg consultation 9209 & read and coded \\
+ES01 & Spain & Estrategia Nacional contra la Pobreza Energetica 2019-2024 & 2019-04-05 & primary & candidate - text not yet read \\
+ES02 & Spain & Indicadores de pobreza energetica 2022-2024; balance y cierre de la ENPE 2019-2024 &  & primary & candidate - text not yet read \\
+ES03 & Spain & Press release: Council of Ministers approves the new national strategy against energy poverty & 2026-02-17 & secondary & candidate - text not yet read \\
+ES04 & Spain & Real Decreto 897/2017 (consolidated), art. 3: definition of the vulnerable consumer; MITECO FAQ on the bono social & 2017-10-06 & primary (official ministry rendering; BOE-A-2017-11505) & read and coded \\
+ES05 & Spain & Real Decreto-ley 15/2018, arts. 5-9: bono social térmico & 2018-10-05 & primary (as recited in an official regional order) & read and coded \\
+ES06 & Spain & Proyecto de Plan Social para el Clima (public information, 25 May 2026) & 2026-05-25 & primary (official summary page) & read and coded \\
+EU01 & EU & Commission Recommendation (EU) 2023/2407 on energy poverty & 2023-10-20 & primary & candidate - text not yet read \\
+EU02 & EU & Regulation (EU) 2023/955 establishing a Social Climate Fund (consolidated 2024-06-30) & 2023-05-10 & primary & read and coded \\
+HU01 & Hungary & Updated final National Energy and Climate Plan 2021-2030 & 2024 & primary & candidate - text not yet read \\
+HU02 & Hungary & EPAH country fiche Hungary (March 2026) & 2026-03 & secondary (Commission) & read and coded \\
+HU03 & Hungary & Government Decree 259/2022 (VII.21.) on universal-service tariffs (regulated price up to average consumption) & 2022-07-21 & primary (+ official supplier notices for the volumes) & read and coded \\
+HU04 & Hungary & Government Decree 290/2022 (VIII.5.) on the gas price discount for large families & 2022-08-05 & primary (+ MVM Next information sheet for volumes) & read and coded \\
+HU05 & Hungary & Social fuel programme for municipalities (Ministry of Interior call; municipal decrees 2025); REKK policy brief 2026/02 & 2025-2026 & primary municipal decrees on njt.jog.gov.hu + secondary (REKK) & read and coded \\
+IT01 & Italy & ARERA press release: ISEE threshold for the social bonuses raised to EUR 9,796 (23 January 2026); Resolution 2/2026/R/com & 2026-01-23 & primary & read and coded \\
+IT02 & Italy & ARERA resolution 2/2026/R/com & 2026 & primary & candidate - text not yet read \\
+IT03 & Italy & PNIEC (2020 and 2023/2024 updates): energy-poverty definition, indicator and target, as documented by Istat and Banca d'Italia (QEF 1083, 2026); final PNIEC June 2024 at mase.gov.it (section 2.4.4) & 2024-06 & secondary (Banca d'Italia/Istat); PNIEC PDF https://mase.gov.it/sites/default/files/PNIEC\_2024\_revfin\_01072024 errata corrige pulito.pdf could not be retrieved & read and coded \\
+PL01 & Poland & Energy Law (Prawo energetyczne), art. 5gb: energy poverty (Dz.U. 2026 poz. 43, consolidated) & 2026 & primary text on a legal portal (cite ISAP) & read and coded \\
+PL02 & Poland & Ministry of Energy: stronger protection of energy consumers (act of 13 March 2026) & 2026-05-15 & primary (official) & read and coded \\
+PL03 & Poland & Energy Law, art. 5c (energy allowance) and art. 3 pt 13c (vulnerable electricity customer = housing-allowance recipient) & 2026 & primary text on a legal portal (+ municipal guidance samorzad.gov.pl) & read and coded \\
+PL04 & Poland & Act on the heating voucher (bon ciepłowniczy), Dz.U. 2025 poz. 1302; gov.pl application page & 2025 & primary & read and coded \\
+PL05 & Poland & Draft Social Climate Plan of Poland (version of 4 June 2025), as reported by the Ministry of Climate (PAP) & 2025-06-04 & secondary (press report of ministry statement) & read and coded \\
+\bottomrule
+\end{longtable}
+}
+\clearpage
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lll L{8.2cm} L{3.2cm}}
+\caption{Coded excerpts. Coder 2 is coding the same excerpts independently; Cohen's $\kappa$ per code will be reported.}\label{tab:s11}\\
+\toprule
+ID & Doc. & Provision & Excerpt (English) & Codes (coder 1) \\
+\midrule
+\endfirsthead
+\toprule
+ID & Doc. & Provision & Excerpt (English) & Codes (coder 1) \\
+\midrule
+\endhead
+E01 & EU02 & Art. 2(10) & Vulnerable households: households in energy poverty or households, including low-income and lower middle-income ones, that are significantly affected by the price impacts of emissions trading for buildings and lack the means to renovate the building they occupy. & B\_INCOME, B\_DWELLING, B\_HEATING, ELIGIBILITY \\
+E02 & BG03 & Art. 3(1) & A household in energy poverty is determined on the basis of: (1) the disposable average monthly income of household members; (2) the cost of typical energy consumption; (3) the energy characteristics of the dwelling. & B\_INCOME, B\_DWELLING, THRESHOLD, ELIGIBILITY \\
+E03 & BG03 & Art. 5(1) & Disposable income per person is household disposable income minus the typical energy cost, divided by the number of household members and by 12; the household is energy poor if this is at or below the official poverty line. & B\_INCOME, B\_HOUSEHOLD, THRESHOLD \\
+E04 & BG03 & Art. 6(4)-(5) & The typical floor area rises with household size from 40 m2 (one person) to 90 m2 (six persons); a vulnerability coefficient of 1.3 applies to households with persons over 65, persons with a disability above 50\% or children under 18. & B\_HOUSEHOLD, B\_DWELLING, THRESHOLD \\
+E05 & BG03 & Art. 3(2) & A vulnerable electricity customer is a household customer who is over 65 and lives alone or with other persons over 65, or has a permanent disability of 50\% or more, in both cases with income after energy costs at or below the poverty line; or needs electricity-dependent medical devices; or received monthly social assistance or targeted heating aid in the previous heating season. & B\_INCOME, B\_HOUSEHOLD, ELIGIBILITY \\
+E06 & BG04 & Ordinance RD-07-5, definition of DMIH & The differentiated minimum income for heating is an individual threshold based on the person's age, marital status and health; the applicant's income must be below it. & B\_INCOME, B\_HOUSEHOLD, ELIGIBILITY \\
+E07 & BG04 & Coefficients 2014-2016 & Thresholds are a percentage of the guaranteed minimum income, highest for persons over 75 living alone (311.08\%), persons over 65 living alone (297.88\%), single parents with a child (272.68\%) and persons living alone with a disability (272.68\%), lower for spouses (167.08\%) and children (180.28\%). & B\_INCOME, B\_HOUSEHOLD, ELIGIBILITY \\
+E08 & BG04 & Amount and use & The allowance equals a standard of 385 kWh times the average household electricity price; beneficiaries may use it for district heating, electricity, solid fuel or natural gas. & B\_HEATING, SUPPORT\_SIZE \\
+E09 & BG05 & Definition & The plan's definition of energy poverty is consistent with the Energy Act and includes two criteria: income below the official poverty line after deducting energy costs, and use of certain fuels (coal, gas, liquid fuels) that will be affected by ETS2. & B\_INCOME, B\_HEATING, THRESHOLD, ELIGIBILITY \\
+E10 & BG05 & Wood users & Direct financial support is also envisaged for households that heat with wood, although they are not covered by ETS2. & B\_HEATING, ELIGIBILITY \\
+E11 & HU03 & Sec. 2 & From 1 August 2022 residential customers pay the regulated price up to 2,523 kWh of electricity and 1,729 m3 of gas per metering point and year (average consumption); consumption above this is billed at a higher price. & B\_HEATING, ELIGIBILITY, SUPPORT\_SIZE \\
+E12 & HU04 & Sec. 2(1) & For families with three children the regulated-price gas volume rises to 2,329 m3, and by a further 300 m3 for each additional child. & B\_HOUSEHOLD, B\_HEATING, ELIGIBILITY, SUPPORT\_SIZE \\
+E13 & HU05 & Programme rules & The social fuel support can be used only in settlements of no more than 5,000 inhabitants; the municipality sets the rules of social need in a local decree and gives firewood or brown coal in kind. & B\_INCOME, B\_HEATING, B\_REGION, ELIGIBILITY \\
+E14 & HU02 & National definition & The National Energy and Climate Plan (2024) introduces the concept of energy poverty; around 300,000 people may be energy poor (3\% of the population), and it highlights the role of the energy price-cap system. & MONITORING \\
+E15 & IT01 & Press release & From 1 January 2026 the ISEE threshold for receiving the social bonuses automatically rises from EUR 9,530 to EUR 9,796; it remains EUR 20,000 for households with at least four dependent children. & B\_INCOME, B\_HOUSEHOLD, ELIGIBILITY \\
+E16 & IT03 & PNIEC 2020 indicator & A household is energy poor if its energy share of spending is more than double the average share and its total spending net of energy is below the relative poverty line, or if its equivalent spending is below the median and its heating spending is zero; target: 7-8\% of households by 2030. & B\_INCOME, THRESHOLD, MONITORING \\
+E17 & IT03 & PNIEC 2023 update & Pending a national definition, monitoring uses the share of the population unable to keep the home adequately warm, chosen for comparability with other Member States. & MONITORING \\
+E18 & PL01 & Art. 5gb(1) & Energy poverty is a situation in which a household has low income, bears high energy expenditure and lives in a dwelling or building of low energy efficiency. & B\_INCOME, B\_DWELLING, THRESHOLD \\
+E19 & PL01 & Art. 5gb(3) & Low income means monthly income not above 75\% of the minimum wage for a one-person household (with per-person limits for larger households). & B\_INCOME, B\_HOUSEHOLD, THRESHOLD \\
+E20 & PL02 & 2026 amendment & A low-efficiency dwelling is one in the 43\% of buildings with the worst energy performance; for 2026, 142 kWh/(m2 year) for multi-family and 163.5 kWh/(m2 year) for single-family buildings. & B\_DWELLING, THRESHOLD \\
+E21 & PL03 & Art. 5c and art. 3 pt 13c & The flat-rate energy allowance is paid to the vulnerable electricity customer, i.e. a person who has been granted the housing allowance. & B\_INCOME, ELIGIBILITY \\
+E22 & PL04 & Art. 2 & The heating voucher is paid to households with monthly income up to PLN 3,272.69 (one person) or PLN 2,454.52 per person (several persons) that receive heat from a district-heating system at a price above PLN 170/GJ net. & B\_INCOME, B\_HOUSEHOLD, B\_HEATING, ELIGIBILITY \\
+E23 & PL04 & Amounts & The voucher is PLN 500, 1,000 or 1,750 (2025) and PLN 1,000-3,500 (2026), depending on the local district-heating price band. & B\_HEATING, SUPPORT\_SIZE \\
+E24 & PL05 & Draft plan & A household can be considered energy poor if it meets two criteria at once: low income and high hypothetical energy expenditure; energy poverty affects 12\% of the population. & B\_INCOME, THRESHOLD, MONITORING \\
+E25 & ES04 & Art. 3 & The holder's income must be at or below 1.5 times IPREM (14 payments) for a person living alone; the multiplier rises by 0.3 for each additional adult and by 0.5 for each minor. & B\_INCOME, B\_HOUSEHOLD, ELIGIBILITY \\
+E26 & ES04 & Art. 3 & Holders of a large-family title qualify without verification of income; pensioners receiving the minimum pension qualify, as do households where a member receives the Ingreso Mínimo Vital. & B\_INCOME, B\_HOUSEHOLD, ELIGIBILITY \\
+E27 & ES05 & Arts. 5, 8, 9 & Beneficiaries of the thermal social bonus are the beneficiaries of the electricity social bonus at 31 December of the previous year; the amount depends on the degree of vulnerability and the climate zone of the dwelling. & B\_CLIMATE, ELIGIBILITY, SUPPORT\_SIZE \\
+E28 & ES06 & Measures M1-M3 & Measures target the rehabilitation of vulnerable neighbourhoods, residential buildings with vulnerable residents and individual dwellings of vulnerable households, with special attention to rural, remote and disadvantaged urban areas. & B\_DWELLING, B\_REGION, ELIGIBILITY \\
+\bottomrule
+\end{longtable}
+}
+\clearpage
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{3.2cm} l c L{9cm}}
+\caption{National rules coded into survey variables (score by Eq.~5).}\label{tab:s12}\\
+\toprule
+Strategy & Country & Points & Condition \\
+\midrule
+\endfirsthead
+\toprule
+Strategy & Country & Points & Condition \\
+\midrule
+\endhead
+Current support schemes & Bulgaria & 2 & income\_bracket $\le$ 1 \\
+Current support schemes & Bulgaria & 2 & income\_bracket $\le$ 2 and household\_size == 1 and elderly\_count $\ge$ 1 \\
+Current support schemes & Bulgaria & 2 & income\_bracket $\le$ 2 and single\_parent == 1 \\
+Current support schemes & Hungary & 2 & rural == 1 and income\_bracket $\le$ 3 and primary\_heating\_fuel in ['wood', 'coal\_coke'] \\
+Current support schemes & Hungary & 1 & children\_count $\ge$ 3 and primary\_heating\_fuel == gas\_lpg \\
+Current support schemes & Italy & 2 & income\_bracket $\le$ 2 \\
+Current support schemes & Italy & 2 & children\_count $\ge$ 4 and income\_bracket $\le$ 5 \\
+Current support schemes & Poland & 2 & income\_bracket $\le$ 3 and H3 $\le$ 3 \\
+Current support schemes & Poland & 1 & income\_bracket $\le$ 4 and primary\_heating\_fuel == district\_heating \\
+Current support schemes & Spain & 2 & income\_bracket $\le$ 3 \\
+Current support schemes & Spain & 2 & children\_count $\ge$ 3 \\
+Current support schemes & Spain & 2 & pensioner\_hh == 1 and income\_bracket $\le$ 2 \\
+Statutory definitions and plans & Bulgaria & 2 & income\_bracket $\le$ 2 and primary\_heating\_fuel in ['coal\_coke', 'gas\_lpg', 'fuel\_oil'] \\
+Statutory definitions and plans & Bulgaria & 2 & income\_bracket $\le$ 2 and primary\_heating\_fuel == wood \\
+Statutory definitions and plans & Bulgaria & 1 & income\_bracket $\le$ 3 and elderly\_count $\ge$ 1 \\
+Statutory definitions and plans & Bulgaria & 1 & income\_bracket $\le$ 3 and children\_hh == 1 \\
+Statutory definitions and plans & Bulgaria & 1 & income\_bracket $\le$ 3 and insulation\_count == 0 \\
+Statutory definitions and plans & Poland & 2 & income\_bracket $\le$ 3 and insulation\_count == 0 \\
+Statutory definitions and plans & Poland & 1 & income\_bracket $\le$ 2 \\
+Statutory definitions and plans & Hungary & 2 & rural == 1 and income\_bracket $\le$ 3 and primary\_heating\_fuel in ['wood', 'coal\_coke'] \\
+Statutory definitions and plans & Hungary & 1 & children\_count $\ge$ 3 and primary\_heating\_fuel == gas\_lpg \\
+Statutory definitions and plans & Italy & 2 & income\_bracket $\le$ 2 \\
+Statutory definitions and plans & Italy & 2 & children\_count $\ge$ 4 and income\_bracket $\le$ 5 \\
+Statutory definitions and plans & Spain & 2 & income\_bracket $\le$ 3 \\
+Statutory definitions and plans & Spain & 2 & children\_count $\ge$ 3 \\
+Statutory definitions and plans & Spain & 2 & pensioner\_hh == 1 and income\_bracket $\le$ 2 \\
+\bottomrule
+\end{longtable}
+}
+\clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity of the national rules: lift at a 20\% budget when every income limit moves one bracket, or the floor-area condition is dropped.}\label{tab:s13}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllll}
+\toprule
+Strategy & Variant & R0 & R1 & R2 & R3 \\
+\midrule
+Current support schemes & as coded & 0.77 & 1.09 & 0.85 & 0.81 \\
+Current support schemes & income limits +1 decile & 0.76 & 1.07 & 0.85 & 0.82 \\
+Current support schemes & income limits -1 decile & 0.81 & 1.16 & 0.86 & 0.78 \\
+Current support schemes & no floor-area cap & 0.78 & 1.1 & 0.84 & 0.81 \\
+Statutory definitions and plans & as coded & 0.95 & 1.16 & 0.82 & 0.87 \\
+Statutory definitions and plans & income limits +1 decile & 0.94 & 1.13 & 0.82 & 0.87 \\
+Statutory definitions and plans & income limits -1 decile & 0.91 & 1.22 & 0.81 & 0.81 \\
+Statutory definitions and plans & no floor-area cap & 0.95 & 1.16 & 0.82 & 0.87 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Consensus target: households high-cost under at least three of the four thresholds (14.3\% of low-income households); lift with 95\% country-stratified bootstrap CI.}\label{tab:s13b}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllllll}
+\toprule
+Budget & Strategy & Reached & Lift & lo & hi & Highest possible \\
+\midrule
+0.1 & random & 0.1 & 1 & 0.997 & 1.002 & 7.017 \\
+0.1 & income only & 0.095 & 0.95 & 0.733 & 1.184 & 7.017 \\
+0.1 & scheme rule (income + type) & 0.115 & 1.147 & 0.761 & 1.567 & 7.017 \\
+0.1 & Current support schemes & 0.089 & 0.893 & 0.555 & 1.275 & 7.017 \\
+0.1 & Statutory definitions and plans & 0.094 & 0.94 & 0.573 & 1.33 & 7.017 \\
+0.1 & income + fuel (logit) & 0.118 & 1.184 & 0.715 & 1.659 & 7.017 \\
+0.1 & all blocks (logit) & 0.178 & 1.782 & 1.236 & 2.372 & 7.017 \\
+0.2 & random & 0.2 & 0.999 & 0.998 & 1 & 5 \\
+0.2 & income only & 0.199 & 0.997 & 0.806 & 1.191 & 5 \\
+0.2 & scheme rule (income + type) & 0.215 & 1.076 & 0.815 & 1.34 & 5 \\
+0.2 & Current support schemes & 0.175 & 0.874 & 0.611 & 1.151 & 5 \\
+0.2 & Statutory definitions and plans & 0.197 & 0.986 & 0.703 & 1.269 & 5 \\
+0.2 & income + fuel (logit) & 0.221 & 1.104 & 0.798 & 1.423 & 5 \\
+0.2 & all blocks (logit) & 0.276 & 1.379 & 1.062 & 1.732 & 5 \\
+0.3 & random & 0.301 & 1.002 & 1.002 & 1.003 & 3.333 \\
+0.3 & income only & 0.307 & 1.022 & 0.849 & 1.194 & 3.333 \\
+0.3 & scheme rule (income + type) & 0.311 & 1.036 & 0.836 & 1.235 & 3.333 \\
+0.3 & Current support schemes & 0.26 & 0.867 & 0.69 & 1.058 & 3.333 \\
+0.3 & Statutory definitions and plans & 0.302 & 1.005 & 0.804 & 1.203 & 3.333 \\
+0.3 & income + fuel (logit) & 0.336 & 1.121 & 0.892 & 1.368 & 3.333 \\
+0.3 & all blocks (logit) & 0.385 & 1.284 & 1.044 & 1.536 & 3.333 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllllllllll}
+\caption{Error rates by group at a 20\% budget (R0 and R2).}\label{tab:s14}\\
+\toprule
+Threshold & Strategy & Group & n & High cost & Suppressed & Missed rate & Leakage & Missed minus rest & lo & hi \\
+\midrule
+\endfirsthead
+\toprule
+Threshold & Strategy & Group & n & High cost & Suppressed & Missed rate & Leakage & Missed minus rest & lo & hi \\
+\midrule
+\endhead
+R0 & income & rural & 389 & 90 & False & 0.806 & 0.81 & -0.025 & -0.101 & 0.055 \\
+R0 & income & urban & 829 & 107 & False & 0.839 & 0.886 & 0.043 & -0.038 & 0.118 \\
+R0 & income & household with 65+ & 459 & 70 & False & 0.745 & 0.839 & -0.114 & -0.192 & -0.027 \\
+R0 & income & single parent & 41 & 9 & True &  &  &  &  &  \\
+R0 & income & household with children & 283 & 54 & False & 0.911 & 0.88 & 0.126 & 0.05 & 0.194 \\
+R0 & income & none of these types & 517 & 81 & False & 0.832 & 0.866 & 0.022 & -0.055 & 0.098 \\
+R0 & scheme rule & rural & 389 & 90 & False & 0.812 & 0.832 & 0.032 & -0.074 & 0.125 \\
+R0 & scheme rule & urban & 829 & 107 & False & 0.789 & 0.841 & -0.012 & -0.111 & 0.093 \\
+R0 & scheme rule & household with 65+ & 459 & 70 & False & 0.603 & 0.838 & -0.294 & -0.407 & -0.185 \\
+R0 & scheme rule & single parent & 41 & 9 & True &  &  &  &  &  \\
+R0 & scheme rule & household with children & 283 & 54 & False & 0.645 & 0.827 & -0.205 & -0.347 & -0.077 \\
+R0 & scheme rule & none of these types & 517 & 81 & False & 1 &  & 0.347 & 0.275 & 0.422 \\
+R0 & tree (depth 3) & rural & 389 & 90 & False & 0.506 & 0.78 & -0.436 & -0.508 & -0.359 \\
+R0 & tree (depth 3) & urban & 829 & 107 & False & 0.944 & 0.853 & 0.431 & 0.356 & 0.502 \\
+R0 & tree (depth 3) & household with 65+ & 459 & 70 & False & 0.764 & 0.814 & 0.03 & -0.072 & 0.126 \\
+R0 & tree (depth 3) & single parent & 41 & 9 & True &  &  &  &  &  \\
+R0 & tree (depth 3) & household with children & 283 & 54 & False & 0.708 & 0.762 & -0.05 & -0.158 & 0.055 \\
+R0 & tree (depth 3) & none of these types & 517 & 81 & False & 0.751 & 0.792 & 0.01 & -0.08 & 0.098 \\
+R0 & full model & rural & 389 & 90 & False & 0.37 & 0.516 & -0.247 & -0.362 & -0.129 \\
+R0 & full model & urban & 829 & 107 & False & 0.623 & 0.676 & 0.253 & 0.134 & 0.369 \\
+R0 & full model & household with 65+ & 459 & 70 & False & 0.648 & 0.644 & 0.219 & 0.101 & 0.337 \\
+R0 & full model & single parent & 41 & 9 & True &  &  &  &  &  \\
+R0 & full model & household with children & 283 & 54 & False & 0.389 & 0.589 & -0.161 & -0.289 & -0.026 \\
+R0 & full model & none of these types & 517 & 81 & False & 0.473 & 0.576 & -0.055 & -0.182 & 0.066 \\
+R2 & income & rural & 389 & 75 & False & 0.788 & 0.827 & -0.052 & -0.124 & 0.021 \\
+R2 & income & urban & 829 & 142 & False & 0.846 & 0.855 & 0.069 & -0.005 & 0.142 \\
+R2 & income & household with 65+ & 459 & 85 & False & 0.771 & 0.824 & -0.083 & -0.158 & -0.01 \\
+R2 & income & single parent & 41 & 10 & True &  &  &  &  &  \\
+R2 & income & household with children & 283 & 42 & False & 0.94 & 0.937 & 0.146 & 0.081 & 0.204 \\
+R2 & income & none of these types & 517 & 98 & False & 0.822 & 0.828 & -0 & -0.072 & 0.069 \\
+R2 & scheme rule & rural & 389 & 75 & False & 0.808 & 0.857 & -0.008 & -0.108 & 0.082 \\
+R2 & scheme rule & urban & 829 & 142 & False & 0.823 & 0.823 & 0.028 & -0.062 & 0.125 \\
+R2 & scheme rule & household with 65+ & 459 & 85 & False & 0.648 & 0.825 & -0.27 & -0.36 & -0.174 \\
+R2 & scheme rule & single parent & 41 & 10 & True &  &  &  &  &  \\
+R2 & scheme rule & household with children & 283 & 42 & False & 0.595 & 0.846 & -0.27 & -0.419 & -0.122 \\
+R2 & scheme rule & none of these types & 517 & 98 & False & 1 &  & 0.338 & 0.271 & 0.408 \\
+R2 & tree (depth 3) & rural & 389 & 75 & False & 0.784 & 0.843 & -0.056 & -0.127 & 0.01 \\
+R2 & tree (depth 3) & urban & 829 & 142 & False & 0.84 & 0.838 & 0.054 & -0.011 & 0.123 \\
+R2 & tree (depth 3) & household with 65+ & 459 & 85 & False & 0.83 & 0.839 & 0.015 & -0.048 & 0.076 \\
+R2 & tree (depth 3) & single parent & 41 & 10 & True &  &  &  &  &  \\
+R2 & tree (depth 3) & household with children & 283 & 42 & False & 0.806 & 0.871 & -0.018 & -0.099 & 0.06 \\
+R2 & tree (depth 3) & none of these types & 517 & 98 & False & 0.813 & 0.818 & -0.014 & -0.075 & 0.049 \\
+R2 & full model & rural & 389 & 75 & False & 0.64 & 0.66 & -0.087 & -0.197 & 0.021 \\
+R2 & full model & urban & 829 & 142 & False & 0.728 & 0.763 & 0.087 & -0.019 & 0.195 \\
+R2 & full model & household with 65+ & 459 & 85 & False & 0.694 & 0.725 & -0.005 & -0.109 & 0.097 \\
+R2 & full model & single parent & 41 & 10 & True &  &  &  &  &  \\
+R2 & full model & household with children & 283 & 42 & False & 0.698 & 0.738 & 0.002 & -0.118 & 0.119 \\
+R2 & full model & none of these types & 517 & 98 & False & 0.687 & 0.709 & -0.018 & -0.123 & 0.08 \\
+\bottomrule
+\end{longtable}
+}
+\clearpage

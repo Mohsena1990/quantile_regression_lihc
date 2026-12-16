@@ -201,7 +201,7 @@
   "what": "one evaluation of an earlier design (four countries, four-class models, different cost label); see AUDIT_AND_REPAIR_REPORT.md",
   "consequence": "the v13 evaluation is the SECOND look at these households, the first for this design and for Spain"
  },
- "test_unlock_authorized": false,
- "authorized_by": null,
+ "test_unlock_authorized": true,
+ "authorized_by": "Repository owner, written instruction: score the frozen v13 models and strategies once, labelled a second look",
  "test_accessed_at": null
 }

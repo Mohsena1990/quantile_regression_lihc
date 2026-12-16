@@ -1,0 +1,207 @@
+{
+ "frozen_at": "2026-12-16T17:43:46+00:00",
+ "git_commit_at_freeze": "d0baadb249d73e48fc91694ca644772e76392fad",
+ "seed": 20261216,
+ "design": {
+  "target": "A: high cost among low-income households (bracket <= 3)",
+  "thresholds": "R0-R3: tau 0.80, one factor per country to 20% high cost; R2_50 and R3_50: need line at tau 0.50 (Hills), not rescaled; thresholds and factors learned on development households only",
+  "features": "all six blocks",
+  "models": [
+   {
+    "threshold": "R0",
+    "model": "logit",
+    "config": {
+     "C": 0.03
+    },
+    "trees": 0
+   },
+   {
+    "threshold": "R0",
+    "model": "catboost",
+    "config": {
+     "depth": 4,
+     "l2_leaf_reg": 10
+    },
+    "trees": 360
+   },
+   {
+    "threshold": "R0",
+    "model": "xgboost",
+    "config": {
+     "max_depth": 3,
+     "min_child_weight": 10,
+     "reg_lambda": 10
+    },
+    "trees": 176
+   },
+   {
+    "threshold": "R1",
+    "model": "logit",
+    "config": {
+     "C": 0.03
+    },
+    "trees": 0
+   },
+   {
+    "threshold": "R1",
+    "model": "catboost",
+    "config": {
+     "depth": 4,
+     "l2_leaf_reg": 10
+    },
+    "trees": 230
+   },
+   {
+    "threshold": "R1",
+    "model": "xgboost",
+    "config": {
+     "max_depth": 3,
+     "min_child_weight": 10,
+     "reg_lambda": 10
+    },
+    "trees": 166
+   },
+   {
+    "threshold": "R2",
+    "model": "logit",
+    "config": {
+     "C": 0.03
+    },
+    "trees": 0
+   },
+   {
+    "threshold": "R2",
+    "model": "catboost",
+    "config": {
+     "depth": 4,
+     "l2_leaf_reg": 40
+    },
+    "trees": 349
+   },
+   {
+    "threshold": "R2",
+    "model": "xgboost",
+    "config": {
+     "max_depth": 3,
+     "min_child_weight": 10,
+     "reg_lambda": 10
+    },
+    "trees": 62
+   },
+   {
+    "threshold": "R3",
+    "model": "logit",
+    "config": {
+     "C": 0.03
+    },
+    "trees": 0
+   },
+   {
+    "threshold": "R3",
+    "model": "catboost",
+    "config": {
+     "depth": 4,
+     "l2_leaf_reg": 10
+    },
+    "trees": 248
+   },
+   {
+    "threshold": "R3",
+    "model": "xgboost",
+    "config": {
+     "max_depth": 3,
+     "min_child_weight": 10,
+     "reg_lambda": 10
+    },
+    "trees": 164
+   },
+   {
+    "threshold": "R2_50",
+    "model": "logit",
+    "config": {
+     "C": 0.3
+    },
+    "trees": 0
+   },
+   {
+    "threshold": "R2_50",
+    "model": "catboost",
+    "config": {
+     "depth": 4,
+     "l2_leaf_reg": 40
+    },
+    "trees": 211
+   },
+   {
+    "threshold": "R2_50",
+    "model": "xgboost",
+    "config": {
+     "max_depth": 2,
+     "min_child_weight": 10,
+     "reg_lambda": 10
+    },
+    "trees": 263
+   },
+   {
+    "threshold": "R3_50",
+    "model": "logit",
+    "config": {
+     "C": 0.03
+    },
+    "trees": 0
+   },
+   {
+    "threshold": "R3_50",
+    "model": "catboost",
+    "config": {
+     "depth": 4,
+     "l2_leaf_reg": 10
+    },
+    "trees": 229
+   },
+   {
+    "threshold": "R3_50",
+    "model": "xgboost",
+    "config": {
+     "max_depth": 2,
+     "min_child_weight": 10,
+     "reg_lambda": 10
+    },
+    "trees": 287
+   }
+  ],
+  "probabilities": "Platt, inner 3-fold",
+  "decision": "cut-off = development prevalence",
+  "targeting": "top 20% of low-income households within each country",
+  "strategies": [
+   "income",
+   "scheme rule",
+   "income+type*",
+   "income+fuel*",
+   "tree (depth 3)",
+   "points"
+  ],
+  "strategy_definitions": "scripts/v13/08_benchmarks.py",
+  "country_policy_rules": "none: config/strategies.json was not supplied",
+  "comparisons": "full CatBoost model minus each other model and strategy, paired bootstrap within country",
+  "primary_metric": "AUROC; recall and precision at the 20% budget",
+  "nothing_is_tuned_after": true
+ },
+ "sha256": {
+  "scripts/v13/common.py": "564be1b8128f0d060530366247d4ecd0b5999bc62a0214b8d523ea91fd8347b5",
+  "scripts/v13/models.py": "85541e3e90ea6cce67bd7519e3f6d1370f0521da2d990e631fa7ed3943dcef88",
+  "scripts/v13/05_main_prediction.py": "01a78a2397c8eb294bbf2bdce58b9e557951b704149083b24fa91fda3b556c74",
+  "scripts/v13/08_benchmarks.py": "b7500e45679299d3db3bacefd97b01c727e7e1e430619d4f29a043a7b759455d",
+  "scripts/v13/12_final_test.py": "dc127249222ab2f43ad3cc8a5ecbc84936d4a19d627993e1d3a834e2c44714f8",
+  "lib/identification/lines.py": "47b0a4c4235ff6101145c3bb6f49d64ca9c6cfab95e553117671f1777660627e",
+  "config/household_split_v1.csv": "3b79e881de30c5d6cf654ead805c78dc1b7a76613c870f4f23d1e5153bea1792"
+ },
+ "earlier_access_to_this_partition": {
+  "at": "2026-09-20T01:06:35+00:00",
+  "what": "one evaluation of an earlier design (four countries, four-class models, different cost label); see AUDIT_AND_REPAIR_REPORT.md",
+  "consequence": "the v13 evaluation is the SECOND look at these households, the first for this design and for Spain"
+ },
+ "test_unlock_authorized": false,
+ "authorized_by": null,
+ "test_accessed_at": null
+}

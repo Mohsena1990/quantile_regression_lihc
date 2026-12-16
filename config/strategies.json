@@ -1,0 +1,501 @@
+{
+ "note": "Coded from qual/excerpts.csv by coder 1 (16 Dec 2026). Income brackets are the survey's national deciles; monetary thresholds were mapped to brackets approximately (see each strategy's note). Rules that use energy cost or spending (Italy's PNIEC indicator, Poland's high-expenditure condition, Spain's 2M/M2 monitoring) are not coded because energy cost defines the label. Survey variables cannot represent disability, receipt of social assistance, ISEE assets, energy certificates or district-heating price bands.",
+ "strategies": {
+  "Current support schemes": {
+   "countries": [
+    "Bulgaria",
+    "Hungary",
+    "Italy",
+    "Poland",
+    "Spain"
+   ],
+   "source_doc_id": [
+    "BG04",
+    "HU03",
+    "HU04",
+    "HU05",
+    "IT01",
+    "PL03",
+    "PL04",
+    "ES04"
+   ],
+   "source_excerpt_id": [
+    "E06",
+    "E07",
+    "E11",
+    "E12",
+    "E13",
+    "E15",
+    "E21",
+    "E22",
+    "E25",
+    "E26"
+   ],
+   "conditions": [
+    {
+     "countries": [
+      "Bulgaria"
+     ],
+     "points": 2,
+     "variable": "income_bracket",
+     "op": "<=",
+     "value": 1
+    },
+    {
+     "countries": [
+      "Bulgaria"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 2
+      },
+      {
+       "variable": "household_size",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "variable": "elderly_count",
+       "op": ">=",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Bulgaria"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 2
+      },
+      {
+       "variable": "single_parent",
+       "op": "==",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Hungary"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "rural",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 3
+      },
+      {
+       "variable": "primary_heating_fuel",
+       "op": "in",
+       "value": [
+        "wood",
+        "coal_coke"
+       ]
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Hungary"
+     ],
+     "points": 1,
+     "all": [
+      {
+       "variable": "children_count",
+       "op": ">=",
+       "value": 3
+      },
+      {
+       "variable": "primary_heating_fuel",
+       "op": "==",
+       "value": "gas_lpg"
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Italy"
+     ],
+     "points": 2,
+     "variable": "income_bracket",
+     "op": "<=",
+     "value": 2
+    },
+    {
+     "countries": [
+      "Italy"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "children_count",
+       "op": ">=",
+       "value": 4
+      },
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Poland"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 3
+      },
+      {
+       "variable": "H3",
+       "op": "<=",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Poland"
+     ],
+     "points": 1,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 4
+      },
+      {
+       "variable": "primary_heating_fuel",
+       "op": "==",
+       "value": "district_heating"
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Spain"
+     ],
+     "points": 2,
+     "variable": "income_bracket",
+     "op": "<=",
+     "value": 3
+    },
+    {
+     "countries": [
+      "Spain"
+     ],
+     "points": 2,
+     "variable": "children_count",
+     "op": ">=",
+     "value": 3
+    },
+    {
+     "countries": [
+      "Spain"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "pensioner_hh",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "note": "Hungary's regulated price for average consumption applies to every household (E11) and cannot rank households; only its targeted parts are coded. Poland's housing allowance also caps floor area relative to a normative area (approximated by H3 <= 3, i.e. up to 90 m2) and requires housing costs; Bulgaria's heating aid includes disability groups and social-assistance recipients; Italy's bonus also goes to Assegno di inclusione recipients and uses ISEE (income + 20% of assets, own equivalence scale); Spain's bono also covers IMV recipients and victims of gender violence. None of these is in the survey."
+  },
+  "Statutory definitions and plans": {
+   "countries": [
+    "Bulgaria",
+    "Hungary",
+    "Italy",
+    "Poland",
+    "Spain"
+   ],
+   "source_doc_id": [
+    "BG03",
+    "BG05",
+    "PL01",
+    "PL02",
+    "PL05",
+    "HU03",
+    "HU04",
+    "HU05",
+    "IT01",
+    "ES04"
+   ],
+   "source_excerpt_id": [
+    "E02",
+    "E03",
+    "E04",
+    "E09",
+    "E10",
+    "E18",
+    "E19",
+    "E20",
+    "E24",
+    "E11",
+    "E12",
+    "E13",
+    "E15",
+    "E25",
+    "E26"
+   ],
+   "conditions": [
+    {
+     "countries": [
+      "Bulgaria"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 2
+      },
+      {
+       "variable": "primary_heating_fuel",
+       "op": "in",
+       "value": [
+        "coal_coke",
+        "gas_lpg",
+        "fuel_oil"
+       ]
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Bulgaria"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 2
+      },
+      {
+       "variable": "primary_heating_fuel",
+       "op": "==",
+       "value": "wood"
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Bulgaria"
+     ],
+     "points": 1,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 3
+      },
+      {
+       "variable": "elderly_count",
+       "op": ">=",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Bulgaria"
+     ],
+     "points": 1,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 3
+      },
+      {
+       "variable": "children_hh",
+       "op": "==",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Bulgaria"
+     ],
+     "points": 1,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 3
+      },
+      {
+       "variable": "insulation_count",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Poland"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 3
+      },
+      {
+       "variable": "insulation_count",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Poland"
+     ],
+     "points": 1,
+     "variable": "income_bracket",
+     "op": "<=",
+     "value": 2
+    },
+    {
+     "countries": [
+      "Hungary"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "rural",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 3
+      },
+      {
+       "variable": "primary_heating_fuel",
+       "op": "in",
+       "value": [
+        "wood",
+        "coal_coke"
+       ]
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Hungary"
+     ],
+     "points": 1,
+     "all": [
+      {
+       "variable": "children_count",
+       "op": ">=",
+       "value": 3
+      },
+      {
+       "variable": "primary_heating_fuel",
+       "op": "==",
+       "value": "gas_lpg"
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Italy"
+     ],
+     "points": 2,
+     "variable": "income_bracket",
+     "op": "<=",
+     "value": 2
+    },
+    {
+     "countries": [
+      "Italy"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "children_count",
+       "op": ">=",
+       "value": 4
+      },
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Spain"
+     ],
+     "points": 2,
+     "variable": "income_bracket",
+     "op": "<=",
+     "value": 3
+    },
+    {
+     "countries": [
+      "Spain"
+     ],
+     "points": 2,
+     "variable": "children_count",
+     "op": ">=",
+     "value": 3
+    },
+    {
+     "countries": [
+      "Spain"
+     ],
+     "points": 2,
+     "all": [
+      {
+       "variable": "pensioner_hh",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "variable": "income_bracket",
+       "op": "<=",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "note": "Only Bulgaria and Poland have statutory or planned identification rules that differ from their support schemes; for Hungary, Italy and Spain the scheme rules are repeated. Poland's low-efficiency criterion (43% worst buildings, E20) is approximated by 'no insulation'; Bulgaria's typical-cost criterion by the groups that carry the 1.3 vulnerability coefficient and by uninsulated dwellings."
+  }
+ }
+}

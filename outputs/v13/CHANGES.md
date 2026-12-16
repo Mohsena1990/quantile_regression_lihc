@@ -67,6 +67,33 @@ The submitted manuscript is not in the repository. These are compared with the v
 13. **Overfitting is smaller but not gone.** Training balanced accuracy is now about 0.6 to 0.84, against 0.52 to 0.73 in
     cross-validation (`overfitting.csv`).
 
+## 2b. Locked test partition: second-look results
+
+Frozen 2026-12-16 17:43 UTC, scored once at 17:50 UTC. 296 low-income households. 95% intervals from a household bootstrap within
+country. CatBoost, all six blocks; "CV" is the cross-validated value on development households. Source: `final_test.csv`.
+
+| Threshold | Positives | AUROC, test (95% CI) | AUROC, CV | Reached at 20% budget, test (95% CI) | Reached, CV |
+|---|---|---|---|---|---|
+| R0 fixed spending | 55 | 0.828 (0.762-0.884) | 0.799 | 55% (42-67) | 49% |
+| R1 energy burden | 79 | 0.783 (0.723-0.838) | 0.744 | 44% (33-56) | 41% |
+| R2 need line | 52 | 0.697 (0.610-0.782) | 0.624 | 40% (27-54) | 30% |
+| R3 need line + climate | 51 | 0.740 (0.660-0.808) | 0.640 | 45% (32-59) | 33% |
+| R2 at tau 0.50 | 138 | 0.694 (0.635-0.753) | 0.649 | 30% (23-38) | 27% |
+| R3 at tau 0.50 | 141 | 0.733 (0.677-0.786) | 0.623 | 33% (25-40) | 26% |
+
+* **No drop on the test households.** CatBoost scores are above the cross-validated ones under all six thresholds. For the two
+  lines with climate, the test interval lies wholly above the CV value.
+* **Do not read this as better performance.** It is one sample of 296 households, shared by all six rows. Two design differences may
+  also help, but were not tested: the final models train on more households than each CV fold, and need lines are cross-fitted in
+  development but fitted once for the test. The cross-validated results remain the main ones.
+* **The ranking holds:** R0 and R1 are easier to predict than the need lines at matched prevalence.
+* **The full model beats every simple rule on AUROC** (all intervals above zero). For households reached, the interval includes zero
+  against income + fuel under R2 and R3, and against the points score under R2 at tau 0.50. These intervals are not corrected for
+  multiple comparisons.
+* **CatBoost and XGBoost cannot be told apart** on the test households under any threshold (AUROC).
+* The test does not include the climate placebo, the validity checks or single blocks, so it neither confirms nor changes those results.
+  Country results are not reported.
+
 ## 3. Data corrections and clarifications
 
 * **Polish household composition.** In the raw file, Poland stores the six age-by-gender counts in another order than the codebook. Read

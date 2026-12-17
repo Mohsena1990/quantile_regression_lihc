@@ -1,0 +1,41 @@
+concept,item,criterion,kind,coded_1_if,country,asked,n_low_income,n_non_missing,events,share
+indoor temperature in winter,C1A,cold_home,direct,19 C or below (codes 4-5),Bulgaria,False,216.0,0.0,0.0,
+indoor temperature in winter,C1A,cold_home,direct,19 C or below (codes 4-5),Hungary,True,465.0,461.0,30.0,0.0650759219088937
+indoor temperature in winter,C1A,cold_home,direct,19 C or below (codes 4-5),Italy,False,159.0,0.0,0.0,
+indoor temperature in winter,C1A,cold_home,direct,19 C or below (codes 4-5),Poland,False,317.0,0.0,0.0,
+indoor temperature in winter,C1A,cold_home,direct,19 C or below (codes 4-5),Spain,True,64.0,51.0,23.0,0.45098039215686275
+paying the heating bill,C5B,bill_problem,direct,'paying the bill is not a problem for me': not at all / not really (codes 1-2),Bulgaria,False,216.0,0.0,0.0,
+paying the heating bill,C5B,bill_problem,direct,'paying the bill is not a problem for me': not at all / not really (codes 1-2),Hungary,True,465.0,464.0,145.0,0.3125
+paying the heating bill,C5B,bill_problem,direct,'paying the bill is not a problem for me': not at all / not really (codes 1-2),Italy,False,159.0,0.0,0.0,
+paying the heating bill,C5B,bill_problem,direct,'paying the bill is not a problem for me': not at all / not really (codes 1-2),Poland,False,317.0,0.0,0.0,
+paying the heating bill,C5B,bill_problem,direct,'paying the bill is not a problem for me': not at all / not really (codes 1-2),Spain,True,64.0,59.0,25.0,0.423728813559322
+cutting back on heating,C3,partial_heating,proxy,"heats only the rooms in use (code 2); can also be thrift, not hardship",Bulgaria,False,216.0,0.0,0.0,
+cutting back on heating,C3,partial_heating,proxy,"heats only the rooms in use (code 2); can also be thrift, not hardship",Hungary,True,465.0,465.0,165.0,0.3548387096774194
+cutting back on heating,C3,partial_heating,proxy,"heats only the rooms in use (code 2); can also be thrift, not hardship",Italy,False,159.0,0.0,0.0,
+cutting back on heating,C3,partial_heating,proxy,"heats only the rooms in use (code 2); can also be thrift, not hardship",Poland,False,317.0,0.0,0.0,
+cutting back on heating,C3,partial_heating,proxy,"heats only the rooms in use (code 2); can also be thrift, not hardship",Spain,True,64.0,64.0,37.0,0.578125
+high heating costs,C4E,high_heating_cost,proxy,"'dwelling too large, with high heating costs, but I don't want / can't afford to move': somewhat / very much (codes 4-5)",Bulgaria,False,216.0,0.0,0.0,
+high heating costs,C4E,high_heating_cost,proxy,"'dwelling too large, with high heating costs, but I don't want / can't afford to move': somewhat / very much (codes 4-5)",Hungary,True,465.0,450.0,103.0,0.2288888888888889
+high heating costs,C4E,high_heating_cost,proxy,"'dwelling too large, with high heating costs, but I don't want / can't afford to move': somewhat / very much (codes 4-5)",Italy,False,159.0,0.0,0.0,
+high heating costs,C4E,high_heating_cost,proxy,"'dwelling too large, with high heating costs, but I don't want / can't afford to move': somewhat / very much (codes 4-5)",Poland,False,317.0,0.0,0.0,
+high heating costs,C4E,high_heating_cost,proxy,"'dwelling too large, with high heating costs, but I don't want / can't afford to move': somewhat / very much (codes 4-5)",Spain,True,64.0,55.0,15.0,0.2727272727272727
+coping with bills,C5D,burns_garbage,proxy,'I use my garbage for heating so I've managed to reduce my bill': somewhat / very much (codes 4-5),Bulgaria,False,216.0,0.0,0.0,
+coping with bills,C5D,burns_garbage,proxy,'I use my garbage for heating so I've managed to reduce my bill': somewhat / very much (codes 4-5),Hungary,True,465.0,452.0,46.0,0.10176991150442478
+coping with bills,C5D,burns_garbage,proxy,'I use my garbage for heating so I've managed to reduce my bill': somewhat / very much (codes 4-5),Italy,False,159.0,0.0,0.0,
+coping with bills,C5D,burns_garbage,proxy,'I use my garbage for heating so I've managed to reduce my bill': somewhat / very much (codes 4-5),Poland,False,317.0,0.0,0.0,
+coping with bills,C5D,burns_garbage,proxy,'I use my garbage for heating so I've managed to reduce my bill': somewhat / very much (codes 4-5),Spain,True,64.0,36.0,1.0,0.027777777777777776
+public aid for energy bills,S7,aid,not used here,"asked in all five countries, but a policy outcome, not hardship; already in validity.csv",Bulgaria,True,216.0,216.0,13.0,0.06018518518518518
+public aid for energy bills,S7,aid,not used here,"asked in all five countries, but a policy outcome, not hardship; already in validity.csv",Hungary,True,465.0,465.0,24.0,0.05161290322580645
+public aid for energy bills,S7,aid,not used here,"asked in all five countries, but a policy outcome, not hardship; already in validity.csv",Italy,True,159.0,159.0,3.0,0.018867924528301886
+public aid for energy bills,S7,aid,not used here,"asked in all five countries, but a policy outcome, not hardship; already in validity.csv",Poland,True,317.0,307.0,4.0,0.013029315960912053
+public aid for energy bills,S7,aid,not used here,"asked in all five countries, but a policy outcome, not hardship; already in validity.csv",Spain,True,64.0,64.0,6.0,0.09375
+income hardship,S8,hardship,not used here,"asked in all five countries, but general income, not energy; already in validity.csv",Bulgaria,True,216.0,216.0,157.0,0.7268518518518519
+income hardship,S8,hardship,not used here,"asked in all five countries, but general income, not energy; already in validity.csv",Hungary,True,465.0,465.0,233.0,0.5010752688172043
+income hardship,S8,hardship,not used here,"asked in all five countries, but general income, not energy; already in validity.csv",Italy,True,159.0,159.0,88.0,0.5534591194968553
+income hardship,S8,hardship,not used here,"asked in all five countries, but general income, not energy; already in validity.csv",Poland,True,317.0,313.0,136.0,0.43450479233226835
+income hardship,S8,hardship,not used here,"asked in all five countries, but general income, not energy; already in validity.csv",Spain,True,64.0,61.0,39.0,0.639344262295082
+inability to keep the home adequately warm,,,absent,no such question,All five,False,,,,
+arrears on utility bills,,,absent,no such question,All five,False,,,,
+"damp, mould or leaks",,,absent,no such question,All five,False,,,,
+cutting back on other needs to pay energy bills,,,absent,no such question,All five,False,,,,
+disconnection for non-payment,,,absent,no such question,All five,False,,,,

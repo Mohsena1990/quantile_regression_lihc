@@ -19,4 +19,4 @@ energy bills, disconnection.
 in all five countries but do not measure energy hardship: S7 (public aid for energy bills, a policy outcome) and S8 (difficulty living on
 present income). Both are already in `validity.csv`.
 
-Spain alone has 5 to 15 high-cost households under R0-R3 (at most 26 under tau 0.50), so its rows are marked "too few cases".
+Spain alone has 4 to 15 high-cost households per item under R0-R3 (at most 27 at tau 0.50), so its rows are marked "too few cases".

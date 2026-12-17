@@ -177,3 +177,84 @@ cross-section of 1,221 low-income development households; last column: median ov
 * The robust decision scenarios are stylised and exploratory, not forecasts. The all-blocks logit has the lowest regret there, but it
   is retrained in every scenario while CatBoost and the tree stay fixed, so the comparison favours it.
 * Coder 2 has not coded the excerpts yet, so there is no kappa. If agreement leads to changes in the rules, rerun `make policy rdm lift`.
+
+## 6. v25 additions
+
+New files only; no earlier result changed and the locked test partition was not read. All numbers are cross-validated on the 1,221
+low-income development households (target A). Scripts stop if they do not reproduce the matching values in the earlier tables.
+
+### Results per country (`19_country_table.py`, `country_results.csv`)
+
+CatBoost, all six blocks, with 95% bootstrap intervals (1,000 replicates, within country and outcome class).
+
+| Threshold | Country | Low income | High cost | AUROC | PR-AUC | Prevalence | Lift at 20% |
+|---|---|---|---|---|---|---|---|
+| R0 | Bulgaria | 216 | 39 | 0.78 (0.71-0.86) | 0.47 (0.36-0.62) | 0.18 | 2.48 (1.88-3.08) |
+| R0 | Hungary | 465 | 79 | 0.77 (0.72-0.82) | 0.39 (0.32-0.50) | 0.17 | 2.32 (1.86-2.68) |
+| R0 | Poland | 317 | 54 | 0.89 (0.85-0.93) | 0.65 (0.55-0.76) | 0.17 | 3.24 (2.78-3.70) |
+| R1 | Bulgaria | 216 | 66 | 0.63 (0.55-0.70) | 0.44 (0.37-0.54) | 0.31 | 1.59 (1.21-1.94) |
+| R1 | Hungary | 465 | 113 | 0.72 (0.67-0.77) | 0.46 (0.39-0.53) | 0.24 | 1.99 (1.67-2.30) |
+| R1 | Italy | 159 | 37 | 0.58 (0.48-0.70) | 0.35 (0.27-0.50) | 0.23 | 1.71 (1.22-2.30) |
+| R1 | Poland | 317 | 66 | 0.89 (0.85-0.93) | 0.67 (0.58-0.76) | 0.21 | 2.95 (2.53-3.36) |
+| R2 | Bulgaria | 216 | 39 | 0.64 (0.56-0.72) | 0.26 (0.22-0.36) | 0.18 | 1.67 (1.11-2.14) |
+| R2 | Hungary | 465 | 88 | 0.55 (0.49-0.60) | 0.22 (0.19-0.26) | 0.19 | 1.04 (0.76-1.36) |
+| R2 | Poland | 317 | 61 | 0.71 (0.64-0.78) | 0.43 (0.34-0.54) | 0.19 | 2.21 (1.72-2.65) |
+| R3 | Bulgaria | 216 | 41 | 0.66 (0.57-0.75) | 0.31 (0.24-0.42) | 0.19 | 1.71 (1.18-2.20) |
+| R3 | Hungary | 465 | 89 | 0.60 (0.54-0.65) | 0.28 (0.23-0.35) | 0.19 | 1.44 (1.09-1.76) |
+| R3 | Poland | 317 | 60 | 0.75 (0.68-0.81) | 0.49 (0.39-0.61) | 0.19 | 2.47 (2.00-2.89) |
+
+* Suppressed (fewer than 30 high-cost households; counts only): Italy R0 (22 of 159), R2 (21 of 159), R3 (24 of 159); Spain R0 (5 of 64), R1 (15 of 64), R2 (10 of 64), R3 (8 of 64).
+* All blocks beat income only on AUROC in every reported cell except Italy under R1 (+0.03, -0.07 to 0.13). The intervals are not corrected for
+  multiple comparisons.
+* Weak cells: AUROC cannot be told apart from 0.5 in Hungary under R2 and in Italy under R1. In Hungary under R2 the lift is also not above a
+  lottery. Poland gives the best results under all four thresholds.
+
+### Headline metrics (`20_headline_metrics.py`, `headline_metrics.csv`)
+
+Five countries pooled. A lottery has PR-AUC equal to the prevalence (ratio 1) and lift 1. The file also has the logit and CatBoost models with
+income only and the 95% intervals of every lift.
+
+| Threshold | Model | AUROC | PR-AUC | Prevalence | PR-AUC / prevalence | Lift 10% | Lift 20% | Lift 30% |
+|---|---|---|---|---|---|---|---|---|
+| R0 | income only (rule) | 0.47 (0.43-0.52) | 0.16 (0.15-0.17) | 0.16 | 0.97 | 0.87 | 0.90 | 0.91 |
+| R0 | income + fuel (logit) | 0.61 (0.56-0.67) | 0.24 (0.20-0.27) | 0.16 | 1.44 | 1.21 | 1.23 | 1.28 |
+| R0 | all blocks (logit) | 0.74 (0.69-0.79) | 0.38 (0.31-0.45) | 0.16 | 2.34 | 2.53 | 2.23 | 1.86 |
+| R0 | all blocks (CatBoost) | 0.80 (0.76-0.83) | 0.48 (0.40-0.55) | 0.16 | 2.92 | 2.96 | 2.47 | 2.16 |
+| R1 | income only (rule) | 0.57 (0.54-0.59) | 0.28 (0.26-0.29) | 0.24 | 1.13 | 1.24 | 1.23 | 1.20 |
+| R1 | income + fuel (logit) | 0.64 (0.60-0.67) | 0.35 (0.31-0.39) | 0.24 | 1.44 | 1.62 | 1.46 | 1.39 |
+| R1 | all blocks (logit) | 0.70 (0.67-0.73) | 0.44 (0.40-0.48) | 0.24 | 1.81 | 2.12 | 1.82 | 1.65 |
+| R1 | all blocks (CatBoost) | 0.74 (0.71-0.78) | 0.50 (0.44-0.56) | 0.24 | 2.05 | 2.33 | 2.04 | 1.85 |
+| R2 | income only (rule) | 0.49 (0.43-0.54) | 0.18 (0.16-0.19) | 0.18 | 0.99 | 0.81 | 0.89 | 0.93 |
+| R2 | income + fuel (logit) | 0.53 (0.48-0.58) | 0.22 (0.18-0.27) | 0.18 | 1.24 | 1.27 | 1.22 | 1.11 |
+| R2 | all blocks (logit) | 0.54 (0.48-0.60) | 0.25 (0.20-0.31) | 0.18 | 1.42 | 1.45 | 1.23 | 1.14 |
+| R2 | all blocks (CatBoost) | 0.62 (0.58-0.67) | 0.31 (0.24-0.37) | 0.18 | 1.72 | 1.64 | 1.51 | 1.45 |
+| R3 | income only (rule) | 0.48 (0.43-0.52) | 0.18 (0.16-0.19) | 0.18 | 0.97 | 0.80 | 0.89 | 0.93 |
+| R3 | income + fuel (logit) | 0.55 (0.49-0.61) | 0.24 (0.20-0.28) | 0.18 | 1.31 | 1.41 | 1.25 | 1.12 |
+| R3 | all blocks (logit) | 0.55 (0.52-0.59) | 0.25 (0.20-0.31) | 0.18 | 1.40 | 1.31 | 1.23 | 1.21 |
+| R3 | all blocks (CatBoost) | 0.64 (0.59-0.69) | 0.35 (0.28-0.42) | 0.18 | 1.91 | 1.92 | 1.66 | 1.56 |
+| R2 at tau 0.50 | income only (rule) | 0.49 (0.46-0.53) | 0.45 (0.43-0.46) | 0.45 | 0.99 | 0.91 | 0.92 | 0.94 |
+| R2 at tau 0.50 | income + fuel (logit) | 0.57 (0.54-0.60) | 0.50 (0.48-0.53) | 0.45 | 1.12 | 1.01 | 1.05 | 1.07 |
+| R2 at tau 0.50 | all blocks (logit) | 0.59 (0.55-0.64) | 0.54 (0.50-0.58) | 0.45 | 1.19 | 1.22 | 1.20 | 1.19 |
+| R2 at tau 0.50 | all blocks (CatBoost) | 0.65 (0.62-0.68) | 0.58 (0.54-0.62) | 0.45 | 1.30 | 1.38 | 1.33 | 1.30 |
+
+* "Income only (rule)" helps the lowest income bracket first, as in `benchmarks.csv`. The CatBoost model trained on income only is a different
+  comparison (lift at 20%: 1.19 under R0, 0.87 to 1.17 elsewhere). State in the text which one is meant.
+* All-blocks CatBoost has the highest AUROC, PR-AUC and lift under every threshold. Its PR-AUC is 2.9 (R0), 2.1 (R1), 1.7 (R2), 1.9 (R3) and 1.3
+  (R2 at tau 0.50) times the prevalence. The last ratio cannot exceed 2.2.
+
+### Energy-specific validity (`21_validity_energy.py`; `validity_energy.csv`, `validity_energy_paired.csv`, `validity_energy_items.csv`, `validity_energy_size_check.csv`, `validity_energy_note.md`)
+
+* **Items.** ENABLE.EU has no question on inability to keep the home warm, arrears, or damp. Five energy items exist, all asked only in
+  Hungary and Spain: winter temperature (C1A), paying the bill is a problem (C5B), heating only some rooms (C3), high heating costs in a too
+  large dwelling (C4E) and burning garbage (C5D). Energy-specific validity cannot be tested for Bulgaria, Italy or Poland.
+* **The two direct items show no link with high cost** under any threshold (Hungary + Spain, unweighted, all Holm p = 1.00): cold home OR 0.56 to
+  1.11 (n = 512, 53 events), bill problem OR 0.91 to 1.22 (n = 523, 170 events). None passes the 5-point equivalence test, so the wording is
+  "cannot tell apart". One weighted result differs: bill problem under R0, OR 1.94 (Holm p = 0.038; 0.19 when corrected across all five items).
+  Adjusted gaps of about 7 to 9 points (cold home) and 11 to 16 points (bill problem) could be detected.
+* **High heating costs (C4E) are linked to the need lines:** OR 1.96 (1.19-3.22, Holm p = 0.034) under R2, 2.38 (1.44-3.93, p = 0.004) under R3 and 1.83
+  (1.20-2.79, p = 0.027) under R3 at tau 0.50; not significant under R0 (1.81, p = 0.073) or R1 (1.55, p = 0.073). With floor area and household
+  size added, the need-line results hold and R0 falls to 1.42.
+* **Read this with care.** C4E is a statement about high heating costs, so it is close to the definition of high cost and is not independent
+  evidence of hardship. Corrected across all five items, only R3 remains (p = 0.020). With survey weights none is significant after Holm.
+* **No threshold is shown to be more valid than another:** 0 of 40 paired differences in Hungary + Spain are significant after Holm, and 0 of
+  40 are equivalent within 5 points.

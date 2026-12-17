@@ -1,7 +1,7 @@
 # v13 (reviewer round 1). `make v13` rebuilds every table and figure of the revision except the locked-test evaluation.
 PY ?= python3 -W ignore
 V  := scripts/v13
-.PHONY: v13 tests audit thresholds validity main report shap income benchmarks generalisation bill rdm freeze dry-run final-test qual composition lift check-strategies policy
+.PHONY: v13 tests audit thresholds validity main report shap income benchmarks generalisation bill rdm freeze dry-run final-test qual composition lift check-strategies policy v25
 
 v13: tests audit thresholds validity main report shap income benchmarks generalisation bill rdm composition policy lift
 tests: ; $(PY) -m pytest -q tests/test_v13_labels.py tests/test_v13_qual_and_models.py tests/test_v13_strategies.py
@@ -26,3 +26,5 @@ freeze: ; $(PY) $(V)/11_freeze.py
 dry-run: ; $(PY) $(V)/12_final_test.py --dry-run
 # one use only, after the freeze and a manual authorisation in config/final_selection_v13.json
 final-test: ; $(PY) $(V)/12_final_test.py
+# v25 additions: country table, headline metrics, energy-specific validity (new files only)
+v25: ; $(PY) $(V)/19_country_table.py && $(PY) $(V)/20_headline_metrics.py && $(PY) $(V)/21_validity_energy.py

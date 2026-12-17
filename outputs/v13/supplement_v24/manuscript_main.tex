@@ -1,0 +1,759 @@
+%% =====================================================================
+%% Manuscript for the Journal of Environmental Management (v24)
+%% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% =====================================================================
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\usepackage{adjustbox}
+\usepackage{pifont}
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\linespread{1.0}\selectfont}
+\AtBeginEnvironment{figure}{\linespread{1.0}\selectfont}
+\AtBeginEnvironment{algorithm}{\linespread{1.0}\selectfont}
+\linenumbers
+\emergencystretch=2em
+\graphicspath{{figures/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\cmark}{\ding{51}}
+\SetKwInput{KwIn}{Input}\SetKwInput{KwOut}{Output}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Who counts as energy poor under carbon pricing? Threshold bias, machine learning and robust targeting of Social Climate Fund}
+
+\author[swansea,zi]{Mohsen Asghari Ilani\corref{cor1}}
+\ead{2238065@swansea.ac.uk}
+\author[swansea,zi]{Frederic Boy}
+\author[oklahoma]{Yaser Mike Banad}
+\author[swansea]{Hamidreza Eskandari}
+\cortext[cor1]{Corresponding author.}
+\affiliation[swansea]{organization={School of Management, Swansea University}, city={Swansea}, postcode={SA1 8EN}, country={United Kingdom}}
+\affiliation[zi]{organization={Zienkiewicz Institute for Modelling, Data and AI, Swansea University}, city={Swansea}, postcode={SA1 8EN}, country={United Kingdom}}
+\affiliation[oklahoma]{organization={School of Electrical and Computer Engineering, University of Oklahoma}, city={Norman, OK 73019},
+            country={USA}}
+
+\begin{abstract}
+From 2028 the EU carbon price will extend to heating fuels, and the Social Climate Fund requires each Member State to identify the
+households it will hurt most. Yet there is no agreed rule for when a household's energy costs are ``high''. We show that this choice
+biases both who counts as energy poor and what appears to predict it, and we ask which targeting rule remains effective whichever
+definition is used. Using survey data on 4,807 households in Bulgaria, Hungary, Italy, Poland and Spain, we label high costs among
+low-income households with four cost thresholds, all set to the same 20\% prevalence. Only one low-income household in ten is high-cost
+under all four, and hardship measures cannot tell the thresholds apart. Machine-learning models identify high costs better than income
+alone, but part of their success is built into the thresholds, and regional information does not carry over to unseen regions. Coding
+the eligibility rules of national support schemes and energy-poverty definitions from 19 policy documents, we find that among
+low-income households these rules find high-cost households no better than a lottery (lift 0.77--1.16). Across 2,000 futures combining
+definitions, fuel and carbon prices and budgets, a model using all available information is the most robust rule (median lift 1.47,
+better than a lottery in 98\% of futures), and income plus heating fuel is a simple second best (1.22; 88\%). Support schemes should
+keep income as the entry condition, rank applicants by heating fuel and dwelling, and calibrate their rules nationally.
+\end{abstract}
+
+\begin{keyword}
+Energy poverty \sep Low income high cost (LIHC) \sep Social Climate Fund \sep Targeting \sep Machine learning \sep Robust decision
+making \sep Mixed methods
+\end{keyword}
+
+\end{frontmatter}
+
+%% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+%% =====================================================================
+
+From 2028, after a one-year postponement, emissions trading will put a carbon price on the fuels households burn for heating
+\citep{eu2023ets}. The Social Climate Fund, running from 2026 to 2032 and co-financed by the Member States, is meant to support the
+households this price will hurt most \citep{eu2023scf}. To receive this money, each Member State must estimate how many
+vulnerable households it has and say how it will find them. The Regulation defines these households as those in energy poverty or on
+low and lower-middle incomes who are significantly affected by the carbon price and lack the means to renovate \citep{eu2023scf}. It
+leaves the operational choices to the Member States. Two of them decide who is reached: how high a household's energy costs must be
+before they count as a problem, and which information an agency uses to find such households among the many it cannot observe
+directly. Environmental policy that raises the price of fossil heating can deepen energy poverty when these choices are poor
+\citep{ullah2024}, and energy poverty in turn harms health and slows the uptake of efficient energy use
+\citep{zhang2024,mctague2025,wang2025}.
+
+The low-income high-cost (LIHC) indicator gives the first choice a clear structure. A household is energy poor when its income is
+low and its energy costs are high \citep{hills2012}. The income side can be read from tax and benefit records. The cost side cannot,
+and it rests on a threshold that the indicator does not fix. Hills compared each household's modelled required costs with a national
+reference. Most studies outside the United Kingdom lack modelled costs and use observed spending against a fixed national percentile
+or a share of income instead \citep{thomson2013,tirado2017,kashour2024}. These choices are not neutral. A spending percentile treats
+a large, well-heated house in the same way as a small, cold flat with the same bill. Changing the cost metric alone can move many
+households in or out of energy poverty \citep{burlinson2018,semple2024}. After four decades of research the field still has no
+agreed definition \citep{guevara2025}.
+
+Machine learning is increasingly proposed for the second choice: predicting which households are energy poor from information that
+agencies hold \citep{dallalonga2021,vanhove2022,spandagos2023,alkez2024}. These studies predict a label defined by one cost threshold
+and rank the information that predicts it. They have not asked how far those rankings depend on the threshold itself. If the
+threshold ignores dwelling size, floor area will predict ``energy poverty'' because it predicts spending; if the threshold is built
+from the dwelling, the dwelling will appear to matter not at all. Nor have these studies compared their models with the rules that
+support schemes actually use, or asked whether a targeting rule chosen under one definition keeps working when the definition,
+energy prices or the budget change \citep{tovar2025}.
+
+This paper addresses both choices together. We ask three linked questions. How much does the cost threshold change who is counted
+as energy poor? Which information identifies high-cost households among the low-income ones once the effects of the threshold are
+separated out? Which targeting rule, including the rules countries use today, performs well across plausible definitions, prices and
+budgets? We answer them with survey data on 4,807 households in Bulgaria, Hungary, Italy, Poland and Spain, five countries whose
+climates, heating fuels and support schemes differ widely. A quantitative strand compares four cost thresholds and six blocks of
+information with machine-learning models. A qualitative strand analyses the national documents that define energy poverty and set
+eligibility for support. A robust decision analysis then tests every targeting rule, including the national rules coded from the
+documents, across 2,000 futures.
+
+The study makes three contributions. First, it shows that what machine-learning models ``find'' about energy poverty is partly a
+property of the cost threshold used to label it, and it separates these built-in results from the empirical ones. Second, it
+replaces the search for one correct threshold with a test of robustness. When the available evidence cannot tell definitions apart,
+the useful question is which targeting rule holds up across all of them. Third, it brings the countries' actual eligibility rules into
+the same test, so the comparison speaks directly to the authorities preparing their Social Climate Plans. Section~\ref{sec:background}
+reviews the measurement and targeting literature. Section~\ref{sec:methods} describes the design, data and methods.
+Section~\ref{sec:results} reports the results, Section~\ref{sec:integration} integrates the two strands and discusses them, and
+Section~\ref{sec:policy} draws out the implications for policy.
+
+%% =====================================================================
+\section{Background}
+\label{sec:background}
+%% =====================================================================
+
+\subsection{The cost side of energy poverty}
+
+Energy poverty was first framed as the inability to afford adequate warmth \citep{boardman1991}. The concept has since widened to
+cover the full set of energy services a household needs \citep{bouzarovski2015}. Measurement has followed three routes: expenditure
+indicators that compare spending with income or with a national reference, consensual indicators based on self-reported hardship,
+and composite indices \citep{thomson2013,tirado2017,kashour2024}. Hills' LIHC indicator belongs to the first route but corrects its
+main weakness. It judges costs against need rather than against what households happen to spend, and it equivalises both income and
+costs \citep{hills2012}.
+
+Outside the United Kingdom, modelled required costs are rare. Studies in Greece, Portugal and the Basque Country show that modelled
+costs change who is counted \citep{antepara2020}. In Spain, households that spend little because they under-heat are missed by
+spending-based indicators altogether \citep{barrella2022}. Italy's official measure combines a high energy share with low residual
+spending, and adds households with no heating spending \citep{faiella2021}. The common thread is that the cost threshold carries a
+normative judgement about what a household should need, and different judgements identify different households
+\citep{burlinson2018,semple2024}.
+
+\subsection{Machine learning for identification}
+
+Machine-learning studies of energy poverty typically predict a binary or categorical label from survey or administrative variables
+and interpret the most important predictors. Income is always among them, and dwelling, household and regional variables follow
+\citep{dallalonga2021,vanhove2022,alkez2024}. \citet{spandagos2023} showed for EU countries that targeting on income or social-welfare
+criteria alone misses many energy-poor households. \citet{tovar2025} compared targeting efficacy across Europe. Two gaps remain. The
+label is taken as given, so it is unknown whether predictor rankings describe energy poverty or the threshold that defines it. And
+models are compared with each other rather than with the rules agencies use, which is the comparison a policy maker needs.
+
+\subsection{Identification as a decision under deep uncertainty}
+
+When experts cannot agree on how a system works or how likely different futures are, a decision is made under deep uncertainty.
+Robust decision making then seeks strategies that perform acceptably across many plausible futures instead of optimally in one
+\citep{lempert2006,marchau2019book}. The approach is established in environmental management, notably for water resources
+\citep{huang2025}, but has not been applied to the targeting of energy-poverty support. It fits the problem closely. The definition of
+high cost is contested, fuel and carbon prices are uncertain, and budgets are set politically. A targeting rule is therefore a
+strategy to be stress-tested, not a model to be optimised for one label.
+
+%% =====================================================================
+\section{Data and methods}
+\label{sec:methods}
+%% =====================================================================
+
+\subsection{Design}
+
+The study follows a convergent mixed-methods design \citep{creswell2018,fetters2013}. Figure~\ref{fig:design} shows its structure.
+The quantitative and qualitative strands answer the same question independently. One asks which information identifies high-cost
+households in the survey; the other asks which information national rules use to find vulnerable households. A robust decision
+analysis then joins them by testing the national rules alongside data-driven rules, and the integration classifies each information
+block as convergent, divergent or expanding. Algorithm~\ref{alg:pipeline} sets out the full procedure.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=1cm, y=1cm,
+  stp/.style={draw, rounded corners=2pt, text width=2.75cm, minimum height=2.0cm, align=center, inner sep=3pt, anchor=north,
+              execute at begin node={\hyphenpenalty=10000\relax}},
+  num/.style={circle, fill=#1, text=white, font=\scriptsize\bfseries, inner sep=1.2pt, minimum size=0.42cm},
+  tag/.style={rounded corners=2pt, fill=#1, text=white, font=\scriptsize\bfseries, inner sep=2.5pt},
+  link/.style={-{Stealth[length=2mm]}, thick, black!60}]
+\colorlet{qn}{blue!55!black}\colorlet{ql}{orange!75!black}\colorlet{ig}{green!45!black}
+\node[tag=qn, anchor=west] at (-1.55,0.42) {Quantitative strand --- \textit{which information identifies high costs?}};
+\node[stp, draw=qn, fill=blue!4] (s1) at (0,0) {\textbf{Measure}\\[3pt]4 cost thresholds (R0--R3) at 20\% prevalence; overlap and validity};
+\node[stp, draw=qn, fill=blue!4] (s2) at (3.35,0) {\textbf{Identify}\\[3pt]6 information blocks, logistic regression and CatBoost; built-in vs empirical gains};
+\node[stp, draw=qn, fill=blue!4] (s3) at (6.7,0) {\textbf{Transfer}\\[3pt]regions and countries not seen in training};
+\node[stp, draw=ig, fill=green!5] (s4) at (10.05,0) {\textbf{Decide}\\[3pt]all targeting rules across 2,000 futures: regret, lift, failure conditions};
+\node[stp, draw=ql, fill=orange!6, minimum height=2.0cm] (q1) at (3.35,-2.6) {\textbf{Documents}\\[3pt]19 national documents: definitions, eligibility, plans};
+\node[stp, draw=ql, fill=orange!6, minimum height=2.0cm] (q2) at (6.7,-2.6) {\textbf{Code}\\[3pt]28 excerpts, 10 codes; eligibility rules turned into household scores};
+\node[stp, draw=ig, fill=green!5, minimum height=2.0cm] (q3) at (10.05,-2.6) {\textbf{Integrate}\\[3pt]joint display by block: convergent, divergent, expanding};
+\node[tag=ql, anchor=west] at (1.6,-4.85) {Qualitative strand --- \textit{which information do national rules use?}};
+\draw[link] (s1) -- (s2); \draw[link] (s2) -- (s3); \draw[link] (s3) -- (s4);
+\draw[link] (q1) -- (q2); \draw[link] (q2.north) |- ($(s4.south)+(-0.6,-0.3)$) -- ($(s4.south)+(-0.6,0)$); \draw[link] (q2) -- (q3); \draw[link] ($(s4.south)+(0.4,0)$) -- ($(q3.north)+(0.4,0)$);
+\foreach \n/\c/\i in {s1/qn/1,s2/qn/2,s3/qn/3,s4/ig/4,q1/ql/a,q2/ql/b,q3/ig/5} \node[num=\c] at (\n.north west) {\i};
+\end{tikzpicture}
+\caption{Convergent mixed-methods design. Steps 1--3 and a--b run independently; the coded national rules enter the robust decision
+analysis (step 4) as strategies, and step 5 integrates both strands.}
+\label{fig:design}
+\end{figure}
+
+\subsection{Data}
+
+We use the ENABLE.EU household survey \citep{enable2019}, which recorded energy spending, income bracket, dwelling, heating system and
+household composition for about 1,000 households per country in 2016--2017. Of the 4,807 households in the five countries, 20\% were
+set aside before any analysis as a locked test partition; the remaining 3,845 form the development sample. Of these, 2,278 report both
+an income bracket and their energy spending, and 1,221 of them are on low incomes, defined as the lowest three of ten national income
+brackets. The brackets are not equal tenths of each national sample. The share of respondents in brackets 1--3 is 35\% in Bulgaria,
+40\% in Italy, 23\% in Spain, 73\% in Hungary and 82\% in Poland (weighted). We therefore repeat the main analyses with two other
+income definitions: the bottom 30\% of each country's weighted sample, and equivalised income below 60\% of the national median. In
+the Polish file the six age-by-gender household counts are stored in a different order from the questionnaire; we corrected this
+before deriving household variables. Regional climate is measured as heating and cooling degree days for 2016--2017 and a long-term
+normal at the level of the survey's climate regions \citep{hersbach2023,zippenfenig2023}. The sample flow and missing-data checks are in
+Supplementary Tables~S1--S3.
+
+\subsection{Cost thresholds}
+
+Let $e_i$ be the annual energy spending of household $i$ in country $c$, $y_i$ its income and $\mathbf{x}_i$ its characteristics.
+Household $i$ is low-income when $b_i \le 3$, where $b_i$ is its income bracket, and high-cost when its spending exceeds a threshold
+$t_i$:
+\begin{equation}
+\mathrm{LIHC}_i = \mathbf{1}[b_i \le 3]\cdot \mathbf{1}[e_i > t_i].
+\label{eq:lihc}
+\end{equation}
+We compare four ways of setting $t_i$ (Table~\ref{tab:thresholds}). R0 uses the 80th percentile of national spending, as earlier
+machine-learning studies did \citep{vanhove2022}. R1 uses the 80th percentile of the spending share of income, $t_i = Q_{0.80}(e/y
+\mid c)\,y_i$, so that high cost means a high energy burden. The survey records income only as a bracket, so $y_i$ is imputed: the bracket
+mid-point is mapped to the country's Eurostat equivalised income distribution for 2018 and scaled to household size. Within a country
+R1 is therefore a spending line that rises with the income bracket. R2 and R3 are need lines in the spirit of \citet{hills2012}. Each
+household is compared with households living in similar dwellings, through a linear quantile regression of spending on dwelling and
+household characteristics \citep{koenker1978}:
+\begin{equation}
+t_i^{(\tau)} = \mathbf{x}_i^{\top}\hat{\boldsymbol\beta}_c(\tau), \qquad
+\hat{\boldsymbol\beta}_c(\tau) = \argmin_{\boldsymbol\beta}\; \sum_{j \in c,\, j \notin \mathcal{F}(i)} \rho_\tau\!\left(e_j - \mathbf{x}_j^{\top}\boldsymbol\beta\right)
++ \alpha\lVert\boldsymbol\beta\rVert_1 ,
+\label{eq:needline}
+\end{equation}
+where $\rho_\tau(u) = u\,(\tau - \mathbf{1}[u<0])$ is the check loss, $\alpha = 0.001$ a small lasso penalty and $\mathcal{F}(i)$ the
+cross-validation fold containing $i$, so that no household's own spending sets its own threshold. R2 uses floor area, household size,
+dwelling type, construction period and insulation; R3 adds heating and cooling degree days. Coefficients by country are in
+Supplementary Table~S4.
+
+Thresholds that flag different shares of households cannot be compared fairly, because prevalence alone changes accuracy and validity
+statistics. We therefore rescale every threshold within each country so that exactly 20\% of households are high-cost:
+\begin{equation}
+\tilde t_i = k_c\, t_i, \qquad k_c \text{ such that } \tfrac{1}{n_c}\textstyle\sum_{j \in c}\mathbf{1}[e_j > k_c t_j] = 0.20 .
+\label{eq:match}
+\end{equation}
+The quantile level $\tau$ was fixed in advance rather than chosen on the results: $\tau = 0.80$ for the matched comparison, and
+$\tau = 0.50$ (Hills' median, unmatched) as a sensitivity check. The full curve from $\tau = 0.50$ to $0.90$ is reported in
+Supplementary Fig.~S1.
+
+\begin{table}[!htbp]
+\centering
+\caption{The four cost thresholds.}
+\label{tab:thresholds}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{1.9cm} L{4.0cm} Y@{}}
+\toprule
+Threshold & High cost means & Built-in link to the information blocks \\
+\midrule
+R0 fixed spending & spending above the national 80th percentile & larger homes spend more, so the dwelling predicts R0 by construction \\
+R1 energy burden & spending share of income above the national 80th percentile & the line is proportional to income, so income enters the cost side \\
+R2 need line & spending above the need line for similar dwellings and households (Eq.~\ref{eq:needline}) & dwelling and household are conditioned out, so their gain should be close to zero \\
+R3 need line + climate & as R2, with heating and cooling degree days in the need line & as R2, and climate is conditioned out \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize\raggedright All four are rescaled to 20\% high-cost households per country (Eq.~\ref{eq:match}).\par}
+\end{table}
+
+\subsection{Agreement and validity of the thresholds}
+
+We measure how far the thresholds agree on who is high-cost among the 1,221 low-income households with the Jaccard index $J(A,B) =
+|A\cap B|/|A\cup B|$, where $A$ and $B$ are the high-cost sets of two thresholds. We also count, for each household, how many of the four
+thresholds flag it. To test validity we relate high cost to the one hardship item asked in all five countries, finding it
+(very) difficult to live on present income. Among low-income households,
+\begin{equation}
+\operatorname{logit}\Pr(h_i = 1) = \alpha_c + \gamma_{b_i} + \theta\,\mathbf{1}[e_i > \tilde t_i],
+\label{eq:validity}
+\end{equation}
+with country fixed effects $\alpha_c$ and income-bracket fixed effects $\gamma_{b}$, so that a link between high cost and hardship
+cannot arise from income differences within the low-income band. We report the odds ratio $e^{\theta}$, the adjusted gap in hardship
+(average marginal effect) and Wald $\chi^2(1)$ tests. Differences between thresholds are estimated by a paired bootstrap that classifies
+the same resampled households under all four thresholds \citep{gelman2006}. Hungary and Spain also asked five questions about energy hardship: indoor temperature of 19\,$^\circ$C or below, difficulty paying
+the heating bill, heating only the rooms in use, burning waste to cut the bill, and high heating costs because the home is too large. For
+these two countries we repeat the analysis with each item. No item on arrears or on keeping the home warm was asked. A claim of
+``no difference'' requires an equivalence test
+\citep[two one-sided tests with a margin of 5 points;][]{lakens2017}, and $p$-values are corrected within each family of tests
+\citep{holm1979}.
+
+\subsection{Identification}
+
+\paragraph{Target and information} The main target is high cost among low-income households, a binary outcome. We do not predict the full
+four-group LIHC classification, because models would be rewarded for recovering income, which defines one of its two dimensions.
+Results for high cost among all households are in Supplementary Table~S7. The predictors form six non-overlapping blocks: income (bracket); household (size, age
+composition, employment, education); dwelling (floor area, type, construction period, insulation); heating system and fuel (main fuel,
+fuel shares, heating control, appliance ages); region (NUTS-2 region and settlement type); and climate (degree days, heat-wave and
+cold-spell indicators). Country enters every model.
+
+\paragraph{Models and evaluation} We use $L_1$-penalised logistic regression and CatBoost gradient-boosted trees
+\citep{prokhorenkova2018}, tuned by an inner three-fold search over a small documented grid and recalibrated with Platt scaling inside
+each training fold \citep{platt1999}. XGBoost results are in the Supplementary material. Performance is estimated by five-fold
+cross-validation repeated three times and stratified by country and outcome, and summarised by the area under the ROC curve (AUROC) and the area under the precision--recall curve (PR-AUC), reported relative to
+prevalence.
+Comparisons between information sets use the corrected resampled $t$-test with 14 degrees of freedom \citep{nadeau2003}. We report
+each block's gain over income alone, its loss when removed from the full model, and its Shapley share of the full model's gain
+\citep{shapley1953}. Table~\ref{tab:thresholds} states in advance which gains are built into a threshold; we report these as checks on
+the construction rather than as findings.
+
+\paragraph{Transfer} A block that helps only because the model recognises places it has seen will not help an agency working in new
+areas. We therefore repeat the region and climate comparisons with leave-region-out cross-validation over the 57 NUTS-2 regions, using a
+region-clustered bootstrap. We also train on four countries and test on the fifth. As a placebo, the climate values of the regions
+within each country are reassigned at random, so that ``climate'' keeps its ability to identify regions but loses its physical meaning.
+
+\subsection{Document analysis}
+
+The qualitative strand is a document analysis \citep{bowen2009} of the rules that define energy poverty and decide eligibility for
+energy support in the five countries. For each country we searched official journals, legal databases, ministry and regulator
+websites and the Commission's Energy Poverty Advisory Hub for three kinds of document: the statutory definition or official indicator
+of energy poverty, the legal eligibility rule of each national energy-support scheme in force in 2025--2026, and the Social Climate Plan
+(final or latest public draft). We included a document if it stated who is energy poor or who may receive support. Where the primary text
+could not be retrieved, we used an official or academic description of it and recorded this. Of 26 documents found, 19 were read and
+coded (Supplementary Table~S14).
+
+The unit of coding is an excerpt stating one rule. Each excerpt was coded with ten deductive codes: the six information blocks, how
+high cost is defined, eligibility, monitoring and the size of support (codebook in the Supplementary material). The first author
+coded all 28 excerpts. A second author is coding them independently, blind to the first coding, and agreement will be reported as
+Cohen's $\kappa$ per code. Every excerpt coded as an eligibility rule was then translated into survey variables. A strategy $r$ is a
+set of conditions $C_r$ with points $p_k$, and household $i$ receives the score
+\begin{equation}
+s_r(i) = 100\sum_{k \in C_r} p_k\,\mathbf{1}[\mathbf{x}_i \text{ meets condition } k] - b_i ,
+\label{eq:rulescore}
+\end{equation}
+so that rule-based priority comes first and lower income breaks ties. We built two strategies. ``Current support schemes'' covers the
+eligibility rules of the main schemes. ``Statutory definitions and plans'' covers the legal definitions and draft Social Climate Plans,
+which differ from the schemes only in Bulgaria and Poland. Rules that use energy cost itself were not coded, because cost defines the
+outcome. Neither were rules on items the survey does not record, such as disability or receipt of social assistance.
+
+\subsection{Targeting and robust decision analysis}
+
+An agency with budget share $b$ helps the top $\lceil b\,n_c\rceil$ low-income households of each country, ranked by a strategy's score.
+Let $S_b$ be the set of households helped and $y_i = 1$ if household $i$ is high-cost. We measure the share of high-cost households
+reached and its ratio to a lottery,
+\begin{equation}
+\rho_b = \frac{\sum_{i \in S_b} y_i}{\sum_i y_i}, \qquad \mathrm{lift}_b = \frac{\rho_b}{b}, \qquad
+\mathrm{lift}^{\max}_b = \min\!\left(\frac{1}{b},\, \frac{n}{\sum_i y_i}\right),
+\label{eq:lift}
+\end{equation}
+so that a lottery has lift 1 and the upper bound depends on prevalence. We also report how many of every 1,000 households helped are
+high-cost. The strategies are: a lottery; income only; income and household type (the rule most schemes use: households with a member
+aged 65 or more, children or a single parent first); the two national strategies; logistic models on income and household type, on
+income and heating fuel, and on all six blocks, refitted in every future; and a depth-three decision tree and the full CatBoost model,
+both trained once and then held fixed.
+
+The robust decision analysis follows the XLRM structure \citep{lempert2006}, implemented with the Exploratory Modelling Workbench
+\citep{kwakkel2017}. The uncertainties $X$ are the threshold family, the quantile level $\tau \in [0.50, 0.90]$, the income definition,
+price multipliers $m_k \in [0.8, 2.0]$ for gas, electricity, solid fuels and district heating, a carbon price $P \in [0, 150]$ EUR per
+tonne of CO$_2$ on gas, coal and oil burned at home, and the budget $b \in [0.10, 0.30]$. In each of 2,000 futures $f$ drawn by Latin
+hypercube sampling, each household's bill is re-priced through its fuel mix,
+\begin{equation}
+e_i(f) = e_i^{\mathrm{el}}\, m_{\mathrm{el}} + e_i^{\mathrm{heat}} \sum_k w_{ik}\, m_k + P \sum_{k} w_{ik}\, q_i\, \varepsilon_k ,
+\label{eq:reprice}
+\end{equation}
+where $w_{ik}$ is the share of fuel $k$ in the household's heating, $q_i$ its modelled heat demand and $\varepsilon_k$ the IPCC emission
+factor of the fuel. Thresholds and labels are then recomputed. The regret of strategy $s$ in future $f$ is its shortfall against the best
+strategy in that future,
+\begin{equation}
+R_s(f) = \max_{s'} \rho_{s'}(f) - \rho_s(f) ,
+\label{eq:regret}
+\end{equation}
+and a strategy fails in a future when $R_s(f) > 0.10$. We summarise robustness by median and 90th-percentile regret and by the share of
+futures in which a strategy beats a lottery. Scenario discovery with the patient rule induction method \citep{friedman1999} describes the
+conditions under which each strategy fails. The price futures are stylised and exploratory: they assume no behavioural response and are
+not forecasts.
+
+\begin{algorithm}[!htbp]
+\caption{Measure, identify and decide: the study procedure}
+\label{alg:pipeline}
+\footnotesize
+\KwIn{households $\mathcal{D}=\{(\mathbf{x}_i, e_i, b_i, c_i)\}$; information blocks $\mathcal{B}$; coded national rules $\mathcal{R}$;
+budgets, price and carbon ranges}
+\KwOut{threshold overlap and validity; block gains; transfer results; regret and lift of every strategy}
+\BlankLine
+\tcp{Measure: four thresholds at matched prevalence}
+\ForEach{threshold $r \in \{\mathrm{R0},\mathrm{R1},\mathrm{R2},\mathrm{R3}\}$}{
+  \ForEach{country $c$}{
+    compute $t_i$ for $i \in c$ (R2, R3 out-of-fold by Eq.~\ref{eq:needline})\;
+    find $k_c$ so that 20\% of households in $c$ have $e_i > k_c t_i$ (Eq.~\ref{eq:match})\;
+  }
+  $y_i^{(r)} \leftarrow \mathbf{1}[e_i > k_c t_i]$ for low-income households ($b_i \le 3$)\;
+  estimate the validity model (Eq.~\ref{eq:validity})\;
+}
+compute Jaccard indices and the number of thresholds flagging each household\;
+\BlankLine
+\tcp{Identify: information blocks, separating built-in from empirical gains}
+\ForEach{threshold $r$, model $m \in \{\text{logit}, \text{CatBoost}\}$, information set $\mathcal{S} \subseteq \mathcal{B}$}{
+  \ForEach{repeat $q = 1,2,3$ and fold $f = 1,\dots,5$}{
+    tune $m$ by inner 3-fold search on the training part; fit; Platt-calibrate; score the held-out part\;
+  }
+  AUROC of $\mathcal{S}$; corrected $t$-test against income alone; flag gains built into $r$ (Table~\ref{tab:thresholds})\;
+}
+repeat the region and climate comparisons leaving whole regions out, and leaving one country out\;
+\BlankLine
+\tcp{Decide: robust targeting across futures}
+code each eligibility excerpt as conditions with points; score households by Eq.~\ref{eq:rulescore}\;
+draw $F = 2{,}000$ futures over threshold, $\tau$, income definition, prices, carbon price and budget\;
+\ForEach{future $f$}{
+  re-price bills (Eq.~\ref{eq:reprice}); recompute thresholds and labels\;
+  refit the logistic strategies out of fold; apply fixed screeners and national rules\;
+  \ForEach{strategy $s$}{help the top $\lceil b\,n_c \rceil$ low-income households per country; record $\rho_s(f)$ and $\mathrm{lift}_s(f)$}
+  $R_s(f) \leftarrow \max_{s'}\rho_{s'}(f) - \rho_s(f)$ for every $s$\;
+}
+summarise regret and lift; find failure conditions ($R_s > 0.10$) by PRIM\;
+\end{algorithm}
+
+%% =====================================================================
+\section{Results}
+\label{sec:results}
+%% =====================================================================
+
+\subsection{The threshold decides who is energy poor}
+
+Even when all four thresholds flag exactly one household in five as high-cost, they disagree on which households these are
+(Fig.~\ref{fig:overlap}). Among low-income households, 69\% are high-cost under none of the four thresholds and 10\% under all four. The
+remaining fifth are energy poor under some definitions and not others. The two need lines largely agree (Jaccard index 0.73), but each
+shares only about half of its high-cost households with the fixed spending line (0.50--0.51) and with the burden line (0.46--0.48). The
+same pattern holds in every country.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_overlap}
+\caption{Agreement of the four cost thresholds among the 1,221 low-income households, all thresholds at 20\% high-cost prevalence.}
+\label{fig:overlap}
+\end{figure}
+
+The available evidence cannot say which threshold is right. In the validity model (Eq.~\ref{eq:validity}), high cost under each
+threshold is associated with a 4 to 9 point higher probability of finding it difficult to live on present income: 4.2 points under
+R0, 4.5 under R1, 8.5 under R2 and 5.9 under R3. Only the R2 association excludes zero before correction (odds ratio 1.51, 95\% CI
+1.09--2.08; Wald $\chi^2(1) = 6.24$, $p = 0.012$), and none survives correction for multiple tests (R2: Holm $p = 0.075$). The paired
+differences between thresholds are small and uncertain; for example, R2 minus R0 is 4.4 points (95\% CI $-2.3$ to 11.0). They are not
+small enough to call the thresholds equivalent either: with 1,221 low-income households the study can detect gaps of about 7--10
+points but cannot show that two gaps differ by less than 5. The energy-specific items in Hungary and Spain tell the same story. Neither a cold home nor difficulty paying the heating bill is
+linked to high cost under any threshold, and none of the 40 paired differences between thresholds is significant after correction. The
+one exception is the item on high heating costs in a home too large for the family, which is linked to R3 (odds ratio 2.38, 95\% CI
+1.44--3.93; Holm $p = 0.020$ across all items); this item is close to the definition of high cost itself (Supplementary Table~S22).
+Changing the quantile level of R2 from 0.50 to 0.90 moves the hardship gap only
+between 2.6 and 7.1 points and leaves accuracy almost unchanged (Supplementary Fig.~S1). The thresholds are therefore not
+interchangeable in whom they flag, yet no single one can be defended as more valid with the data available. This is the situation in
+which the robustness of targeting rules matters more than the choice of a definition.
+
+\subsection{Which information identifies high costs among low-income households}
+
+High costs are much easier to identify under the fixed thresholds than under the need lines. The full CatBoost model reaches an AUROC
+of 0.80 under R0 and 0.74 under R1, but 0.62 under R2 and 0.64 under R3 (0.65 for the unmatched need line at $\tau = 0.50$). Relative to prevalence, its PR-AUC is 2.9 times a random ranking under R0, 2.0 under R1, 1.7 under R2 and 1.9 under R3. The
+logistic model carries little signal for the need lines (AUROC 0.54--0.55). Figure~\ref{fig:blocks}a shows where the information comes from, as the gain of each block over a model trained on income alone.
+Under R0 the dwelling adds most (AUROC $+0.19$ over income alone), but this is built in: a fixed spending line flags large homes. Under
+the need lines the dwelling and household add nothing significant, again as built into their construction.
+
+The empirical findings are those not built into any threshold. Household characteristics never add a significant gain over income,
+under any threshold or model (0 of 12 tests). Heating system and fuel add $+0.13$ under R0 and $+0.10$ under R1, and $+0.06$ under the
+unmatched need line, though not significantly under the matched need lines R2 and R3 ($+0.04$ to $+0.05$). Location adds the most under
+the need lines: region $+0.07$ to $+0.11$ and climate $+0.10$ to $+0.16$. Together, region and climate account for 70--82\% of the full
+model's gain under the need lines. Location therefore explains much of the difference in costs that dwelling and household do not.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_blocks}
+\caption{(a) AUROC gain when each block is added to income alone (CatBoost; * Holm $p<0.05$; dashed cells: gain built into the
+threshold, Table~\ref{tab:thresholds}). (b) Gain from region identity and from climate in the full model, when the test regions were or
+were not seen in training (difference against the model without region and climate; 95\% CI from a region-clustered bootstrap).}
+\label{fig:blocks}
+\end{figure}
+
+This location signal does not travel (Fig.~\ref{fig:blocks}b). When whole regions are held out of training, neither region identity nor
+climate improves on a model without them; the differences lie between $-0.02$ and $+0.01$ AUROC under every threshold. Real climate is
+also never better than placebo climate. Climate matters for the size of the bill: in a multilevel model of 2,904 heating bills in 130
+regions, a region with 10\% more heating degree days has bills about 12.5--13\% higher (elasticity 1.24--1.30, $t \approx 3.8$--$4.1$ on
+about 124 degrees of freedom, $p < 0.001$). This holds with controls for income, household, dwelling and fuel, and climate explains
+16--18\% of the variance between regions (Supplementary Table~S11). But for deciding \emph{which} households are high-cost, a region's
+climate adds nothing once the region is known, and neither adds anything in regions the model has not seen. Models also transfer poorly
+between countries. Trained on four countries and tested on the fifth, the need-line AUROC falls to 0.47--0.58, close to chance, while
+pooled and country-specific training do not differ significantly.
+
+The pattern holds within countries wherever there are enough high-cost households to estimate it. In Bulgaria, Hungary and Poland
+the full model improves on income alone under every threshold (AUROC gains 0.09--0.37). The weakest case is Hungary under R2, where
+its lift does not exceed a lottery (1.04, 95\% CI 0.76--1.36); Italy is reportable only under R1 and Spain under none (Supplementary
+Table~S21). Two robustness checks support these results. On the 296 low-income households of the locked test partition, the full model reaches an
+AUROC of 0.83 (95\% CI 0.76--0.88) under R0 and 0.70 (0.61--0.78) under R2, with lift above 1 under every threshold. This partition had
+been used once before for an earlier four-country design, and we report it as a second look rather than as untouched evidence. Under
+the two alternative income definitions the share of LIHC households falls from 9--13\% to 4--9\%, but the full model still beats income
+alone (Holm $p \le 0.031$).
+
+\subsection{How the national rules identify households}
+
+The documents show that eligibility is decided almost entirely by income and household type (Table~\ref{tab:documents}). Of the 17
+excerpts coded as eligibility rules, 12 use income and 8 household type; 7 mention heating system or fuel, 3 the dwelling, 2 the place
+and 1 climate. Italy and Spain select by a means test with more generous limits for large families, pensioners or recipients of
+minimum-income benefits. Bulgaria's heating allowance sets income limits by age, household type and health. Hungary regulates the
+price of average consumption for every household, adds gas for families with three or more children, and gives firewood or coal in
+kind to needy households in settlements of up to 5,000 inhabitants.
+
+\begin{table}[!htbp]
+\centering
+\caption{How the five countries define energy poverty and select households for energy support (document analysis).}
+\label{tab:documents}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{1.25cm} Y Y c c c c c c@{}}
+\toprule
+ & & & \multicolumn{6}{c}{Information used for eligibility} \\
+\cmidrule(l){4-9}
+Country & Definition or indicator of energy poverty & Main eligibility rules & Inc. & Hh. & Dw. & Heat & Reg. & Clim. \\
+\midrule
+Bulgaria & Income after typical energy cost at or below the poverty line; typical cost from household size and the dwelling's energy class (2023 decree) & Heating aid below age- and household-specific income limits; draft Social Climate Plan adds use of coal, gas or oil, and support for wood users & \cmark & \cmark & \cmark & \cmark & & \\
+Hungary & Concept only (2024 national plan): about 3\% may be energy poor & Regulated price up to average consumption for all; extra gas for families with 3+ children; social fuel in small settlements & \cmark & \cmark & & \cmark & \cmark & \\
+Italy & Low-income high-cost measure (2020 plan); since 2023 monitored by inability to keep the home warm & Social bonus for a means-tested income (ISEE) up to EUR 9,796, or EUR 20,000 with 4+ children & \cmark & \cmark & & & & \\
+Poland & Low income, high energy spending and a low-efficiency dwelling (Energy Law); draft plan: low income and high required spending & Energy allowance for housing-allowance recipients; heating voucher for low-income households on district heating above PLN 170/GJ & \cmark & \cmark & \cmark & \cmark & & \\
+Spain & Monitoring by several indicators (national strategy) & Social bonus for income up to 1.5 times the public income index (raised per member), large families, minimum pensioners; thermal bonus sized by climate zone; draft plan targets vulnerable neighbourhoods & \cmark & \cmark & \cmark & & \cmark & \cmark \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\scriptsize\raggedright Inc.\ income; Hh.\ household type; Dw.\ dwelling; Heat heating system or fuel; Reg.\ place or
+region; Clim.\ climate. A tick means at least one coded eligibility or definition excerpt of the country uses the block. Sources and
+excerpts: Supplementary Tables~S14--S15.\par}
+\end{table}
+
+Heating fuel enters only in the two countries where solid fuels and district heating are common, and in narrow ways. Bulgaria's draft
+Social Climate Plan adds the use of fuels covered by emissions trading. Poland's heating voucher is limited to low-income households
+on district heating whose heat price exceeds PLN 170 per GJ. The dwelling enters the legal definitions of Bulgaria and Poland, through
+the energy class of the dwelling and, since 2026 in Poland, the 43\% of buildings with the worst energy performance. Climate appears
+only in the size of support: Spain's thermal bonus depends on the climate zone. Three countries define high cost against need rather
+than against spending: Bulgaria through a typical cost, Poland's draft plan through a hypothetical cost, and Italy's earlier measure
+through a low residual budget. None of these definitions is used to select households; selection relies on income and household type.
+
+\subsection{Which targeting rule holds up}
+
+Among low-income households, income and household type do no better than chance at finding the high-cost ones
+(Fig.~\ref{fig:targeting}, Table~\ref{tab:targeting}). When an agency helps 20\% of them, ranking from the lowest income bracket upwards reaches 18--25\% of the
+high-cost households, against 20\% for a lottery. Adding household type, as most schemes do, gives 19--25\%. The national rules coded
+from the documents perform no better: lift 0.77--1.09 for the current schemes and 0.82--1.16 for the statutory definitions and plans,
+with no difference from a lottery after correction. Moving every income limit in the coded rules one bracket up or down changes their
+lift by at most 0.07, and dropping Poland's floor-area condition changes it by 0.01. The result does not depend on how the rules were
+coded.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_targeting}
+\caption{Lift over a lottery when helping 20\% of low-income households in each country (Eq.~\ref{eq:lift}; 95\% CI from a
+country-stratified bootstrap). Orange: national rules coded from the policy documents.}
+\label{fig:targeting}
+\end{figure}
+
+Information on heating fuel and the full set of blocks changes this. Income plus heating fuel reaches 24--29\% (lift 1.22--1.46), and
+the full model 30--49\% (lift 1.51--2.47). In concrete terms, for every 1,000 low-income households an agency helps under the R2 need
+line, ranking by income reaches 160 high-cost households, the national rules 146--152, income plus fuel 219 and the full
+model 272; a lottery would reach 179. The full model beats every simple rule after correction except income plus fuel under R2 (5.8
+points; Holm $p = 0.07$). It also does not serve all groups equally: under R0 it reaches 63\% of high-cost rural households and 38\% of
+urban ones.
+
+\begin{table}[!htbp]
+\centering
+\caption{Targeting results when helping 20\% of low-income households: lift over a lottery, high-cost households reached per
+1,000 helped, and robustness across 2,000 futures.}
+\label{tab:targeting}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}l cccc c cc@{}}
+\toprule
+ & \multicolumn{4}{c}{Lift at a 20\% budget} & Per 1,000 & \multicolumn{2}{c}{2,000 futures} \\
+\cmidrule(lr){2-5}\cmidrule(lr){7-8}
+Strategy & R0 & R1 & R2 & R3 & helped (R2) & Median lift & Beats lottery \\
+\midrule
+Lottery & 1.00 & 1.00 & 1.00 & 1.00 & 179 & 1.00 & -- \\
+Income only & 0.90 & 1.23 & 0.89 & 0.89 & 160 & 0.92 & 28\% \\
+Income + household type & 1.03 & 1.26 & 0.93 & 0.93 & 168 & 0.93 & 26\% \\
+National rules: current schemes & 0.77 & 1.09 & 0.85 & 0.81 & 152 & 0.81 & 9\% \\
+National rules: definitions and plans & 0.95 & 1.16 & 0.82 & 0.87 & 146 & 0.81 & 16\% \\
+Income + heating fuel & 1.23 & 1.46 & 1.22 & 1.25 & 219 & 1.22 & 88\% \\
+All six blocks, CatBoost & \textbf{2.47} & \textbf{2.04} & \textbf{1.51} & \textbf{1.66} & \textbf{272} & 1.26 & 98\% \\
+All six blocks, logistic (refitted) & -- & -- & -- & -- & -- & \textbf{1.47} & \textbf{98\%} \\
+\midrule
+Highest possible & 5.00 & 4.11 & 5.00 & 5.00 & 1,000 & 3.25 & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip{\scriptsize\raggedright Bold: best value in each column. Confidence intervals are shown in Fig.~\ref{fig:targeting}. Per 1,000: high-cost households among every 1,000 helped under R2,
+cross-validated. Futures vary the
+threshold, quantile level, income definition, fuel and carbon prices and the budget (10--30\%). The logistic model is refitted in each
+future and the CatBoost model is trained once, which favours the former.\par}
+\end{table}
+
+These rankings survive the futures (Fig.~\ref{fig:rdm}). The logistic model with all six blocks is the best strategy in 74\% of the
+2,000 futures and beats a lottery in 98\%, with a median regret close to zero. Income plus heating fuel beats a lottery in 88\% of futures
+and has a median regret of about 6 points. Income only, income plus household type and both national rules beat a lottery in only
+9--28\% of futures, and the two national strategies have the highest median regret of all ten strategies (13.4 and 13.5 points).
+They fail in 69\% of futures. Scenario discovery finds half of these failures in futures where high cost is defined by a spending,
+burden or need line without climate, at quantile levels above about 0.52, with the bracket or bottom-30\% income definition and
+budgets above 11--12\%; nine in ten futures with these conditions are failures (PRIM coverage 0.51--0.52, density 0.88--0.90). Income plus fuel
+fails in 22\% of futures, mainly under the fixed spending and burden lines at quantile levels above about 0.63.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_rdm}
+\caption{Robustness of the targeting strategies across 2,000 futures. (a) Regret: shortfall against the best strategy in each future
+(Eq.~\ref{eq:regret}); median (bar), interquartile range (box) and 10th--90th percentiles (line). (b) Median lift with 10th--90th
+percentiles, and share of futures in which the strategy beats a lottery.}
+\label{fig:rdm}
+\end{figure}
+
+Finally, we asked how each strategy finds the households that are high-cost under at least three of the four thresholds: the 14\% of
+low-income households who are energy poor whichever definition is chosen. Here too the full logistic model does best (lift 1.38, 95\%
+CI 1.06--1.73, at a 20\% budget), while income (1.00), income plus household type (1.08) and the national rules (0.87--0.99) do no
+better than a lottery.
+
+%% =====================================================================
+\section{Integration and discussion}
+\label{sec:integration}
+%% =====================================================================
+
+\subsection{What the two strands show together}
+
+Table~\ref{tab:joint} sets the two strands side by side for each block of information. Each row states one meta-inference: the strands
+converge, diverge, or one expands on the other \citep{fetters2013}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Joint display: quantitative and qualitative findings by information block, with the resulting meta-inference.}
+\label{tab:joint}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{1.45cm} Y Y L{1.55cm} Y@{}}
+\toprule
+Block & Survey (which information identifies high cost) & Documents (which information rules use) & Meta-inference & Implication \\
+\midrule
+Income & Defines who is low-income; within that group, ranks high-cost households no better than chance (lift 0.89--1.23) & Used by every country and in 12 of 17 eligibility rules & Converge on necessity, diverge on sufficiency & Use income as the entry condition, not as the ranking \\
+Household & No significant gain in 12 of 12 tests; income + type is no better than a lottery & Second criterion everywhere (8 of 17 rules) & Diverge & Household type expresses social priorities; it does not reveal high costs \\
+Dwelling & Large gain under the fixed spending line, built in; none under the need lines, also built in & In the legal definitions of Bulgaria and Poland, through energy performance & Expand & The dwelling belongs in the definition of need, as in these statutes \\
+Heating fuel & Gain under spending and burden lines; income + fuel is the robust simple rule (88\% of futures) & Only in Bulgaria's draft plan, Poland's district-heating voucher and Hungary's social fuel & Partly converge (Bulgaria, Poland), diverge elsewhere & Add the main heating fuel to ranking, above all for carbon-priced fuels \\
+Region & Large gain in regions seen in training, none in unseen regions or countries & Place-based eligibility in Hungary (small settlements) and Spain (vulnerable neighbourhoods) & Expand & Location matters through local prices and fuels; calibrate rules nationally and regionally \\
+Climate & Drives heating bills (12.5--13\% per 10\% colder) but adds nothing to identification beyond region & Used to size support (Spain's thermal bonus) & Converge & Use climate to set amounts, not to decide eligibility \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The strands disagree in two places, and the disagreement is informative. First, the information schemes rely on beyond income,
+household type, carries no signal about costs, while heating fuel, which does, is used only in narrow, fuel-specific schemes.
+Second, three countries already define energy poverty against need in law or in their plans, as our need lines do, but none uses that
+definition to select households. Their identification and their definitions have drifted apart.
+
+Not every pattern has an explanation, and we report three discordant cases rather than explaining them away. Bulgaria, which has one of
+the highest rates of energy poverty in the EU, shows no positive link between high cost and hardship under any threshold (adjusted gaps
+between $-2.8$ and $+0.7$ points). This is consistent with under-heating, which no spending-based threshold can see \citep{barrella2022}. In Hungary and
+Spain, the two countries where indoor temperature was asked, 11\% of low-income, low-cost households report a winter temperature of
+19\,$^\circ$C or below under R0 (Supplementary Table~S13). Poland's current schemes rank households worse than a lottery under the fixed lines,
+because the voucher favours district-heated flats and the housing allowance favours small homes, and both had low bills in 2016--2017.
+The voucher responds to price rises after 2025 that the data cannot capture, so this says nothing about its effect today. And in Italy and
+Spain the national rules reduce to income ranking, because almost no low-income household in the sample has four or more children
+(Italy) or three or more (Spain).
+
+\subsection{Comparison with earlier studies}
+
+Our models reach accuracy similar to earlier machine-learning studies under a fixed spending line
+\citep{vanhove2022,dallalonga2021}, and like them we find income, dwelling and location among the strongest predictors. The thresholds
+explain why those rankings take the form they do: under a fixed line the dwelling leads because the line ignores it, and under a need
+line it vanishes because the line contains it. Our evidence that rules based on income and household type miss many energy-poor
+households agrees with \citet{spandagos2023}. We add that the same holds for the rules countries actually apply, and that it holds
+across definitions, prices and budgets. The finding that location information does not transfer qualifies the common recommendation
+to target by area. Area matters, but its value lies in local prices, fuels and housing, which a model must learn in each region rather
+than carry from elsewhere.
+
+\subsection{Limitations}
+
+The survey dates from 2016--2017, before the energy-price crisis and the current support schemes. Our recommendations concern which
+information identifies high-cost households, not how many households are energy poor today; the price futures test robustness
+but are not forecasts, and the analysis should be repeated on recent EU-SILC or household budget microdata. Income is a self-reported
+bracket whose bands are not equal national tenths, and energy costs are self-reported. Validity rests mainly on one income-related
+hardship item, and the study is too small to show that thresholds are equivalent. The coded national rules approximate monetary
+limits by income brackets and omit criteria the survey does not record. Several documents could be read only through official or
+academic descriptions, and the agreement between coders is still to be reported. The results are associations, not causal effects.
+
+%% =====================================================================
+\section{Implications for policy}
+\label{sec:policy}
+%% =====================================================================
+
+The results translate into four recommendations for the authorities preparing and implementing Social Climate Plans.
+
+\textit{Keep income as the entry condition, not as the ranking.} Income identifies who may be energy poor, but among low-income
+households it does not identify who has high costs. Ranking eligible applicants by income or household type reaches high-cost
+households no better than a lottery.
+
+\textit{Rank by heating fuel and dwelling.} Information on the main heating fuel is the simplest addition that works across
+definitions, prices and budgets, and it is the information most directly tied to exposure to the carbon price. Energy performance
+certificates, which record a dwelling's energy class and heating system, and national building registers are the natural sources.
+
+\textit{Write the definition of need into the selection rule.} Bulgaria and Poland define energy poverty against typical or required
+costs in law. Using the same definition to rank applicants would align identification with what the law intends. Climate belongs in
+the amount of support, as in Spain, rather than in eligibility.
+
+\textit{Calibrate nationally and check robustness, not one definition.} Models and regional effects do not transfer between countries
+or to unseen regions. Each authority should calibrate its rule on its own data and test it against several definitions of high cost
+and several price paths before adopting it. A rule that only works for one definition is fragile.
+
+%% =====================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%% =====================================================================
+
+Who counts as energy poor depends on how high cost is defined. Four reasonable thresholds, set to the same prevalence, agree on only one
+low-income household in ten, and the available hardship measures cannot say which is right. What machine-learning models appear to
+learn about energy poverty is partly a property of the threshold: the dwelling's importance under a fixed spending line and its absence
+under a need line are both built in. Beyond these construction effects, heating fuel and location identify high costs, but location
+helps only where the model has seen the region. The rules countries use to select households rely on income and household type and,
+among low-income households, find high-cost households no better than chance. Rules that add heating fuel, or all available
+information, remain better than a lottery across nearly all plausible definitions, prices and budgets.
+
+For the Social Climate Fund, this means that the choice of information matters more than the choice of a single definition. Future
+work should replicate the analysis on recent microdata with modelled required costs, report coder agreement for an extended document
+corpus including the final Social Climate Plans, and add interviews with the officials who run support schemes.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Mohsen Asghari Ilani}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation,
+Writing -- original draft, Writing -- review \& editing, Visualization.
+\textbf{Frederic Boy}: Supervision, Methodology, Writing -- review \& editing.
+\textbf{Yaser Mike Banad}: Methodology, Validation, Writing -- review \& editing.
+\textbf{Hamidreza Eskandari}: Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to
+influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the authors used Claude (Anthropic) for language editing and for checking consistency between the
+text and the results tables. After using this tool, the authors reviewed and edited the content as needed and take full responsibility
+for the content of the published article.
+
+\section*{Supplementary material}
+Supplementary Tables S1--S22 and Figures S1--S2 are provided in a separate file.
+
+\section*{Data availability}
+The ENABLE.EU household survey is available from Zenodo \citep{enable2019}; the microdata are not redistributed with this paper.
+Climate data are from the Copernicus Climate Data Store and the Open-Meteo archive \citep{hersbach2023,zippenfenig2023}. The code,
+the frozen household split, the document corpus, the coding sheets and the scripts that produce every table and figure are available
+at \url{https://github.com/Mohsena1990/quantile_regression_lihc}.
+
+\section*{Funding}
+This research was supported by the Wales Graduate School for the Social Sciences through a PhD studentship. More information about
+the fellowship and project is available at \url{https://wgsss.ac.uk/profile/mohsen-asghari-ilani/}.
+
+\clearpage
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

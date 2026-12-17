@@ -118,4 +118,21 @@ T.append(table(co.round(3), "Consensus target: households high-cost under at lea
 fa = pd.read_csv(O / "fairness.csv"); fa = fa[fa.line.isin(["R0", "R2"])][["line", "strategy", "group", "n", "energy_poor", "suppressed", "missed_rate_fnr", "leakage", "fnr_minus_everyone_else", "lo", "hi"]]
 fa.columns = ["Threshold", "Strategy", "Group", "n", "High cost", "Suppressed", "Missed rate", "Leakage", "Missed minus rest", "lo", "hi"]
 T.append(table(fa.round(3), "Error rates by group at a 20\\% budget (R0 and R2).", "tab:s14", size="\\tiny", long=True))
+
+# S20 headline metrics
+h = pd.read_csv(O / "headline_metrics.csv")
+h["Threshold"] = h.threshold + np.where(h.tau.round(2) == 0.5, " (tau 0.50)", "")
+h = h[["Threshold", "model", "n_high_cost", "auroc", "auroc_lo", "auroc_hi", "pr_auc", "pr_auc_lo", "pr_auc_hi", "prevalence", "pr_auc_ratio", "lift_10", "lift_20", "lift_30"]]
+h.columns = ["Threshold", "Model", "High cost", "AUROC", "lo", "hi", "PR-AUC", "lo", "hi", "Prevalence", "PR-AUC / prev.", "Lift 10%", "Lift 20%", "Lift 30%"]
+T.append(table(h.round(3), "Headline metrics, five countries pooled, low-income households. ``Income only (rule)'' ranks from the lowest income bracket upwards.", "tab:s20", size="\\tiny"))
+# S21 country results
+cr = pd.read_csv(O / "country_results.csv")
+cr = cr[["threshold", "country", "model", "n_low_income", "n_high_cost", "status", "auroc", "auroc_lo", "auroc_hi", "pr_auc", "prevalence", "lift_20", "lift_20_lo", "lift_20_hi", "gain_auroc", "gain_auroc_lo", "gain_auroc_hi"]]
+cr.columns = ["Threshold", "Country", "Model", "Low income", "High cost", "Status", "AUROC", "lo", "hi", "PR-AUC", "Prev.", "Lift 20%", "lo", "hi", "Gain over income", "lo", "hi"]
+T.append(table(cr.round(3), "Results by country (CatBoost, out-of-fold; 95\\% CI from 1,000 stratified bootstrap replicates). Cells with fewer than 30 high-cost households are suppressed.", "tab:s21", size="\\tiny", long=True))
+# S22 energy-specific validity (Hungary + Spain)
+ve = pd.read_csv(O / "validity_energy.csv"); ve = ve[(ve.weighted == False) & (ve.country == "HU + ES")]
+ve = ve[["criterion", "threshold", "n", "events", "or", "or_lo", "or_hi", "p", "p_holm", "p_holm_all_items", "gap_adj", "detectable_gap_80pct_power", "verdict"]]
+ve.columns = ["Item", "Threshold", "n", "Events", "OR", "lo", "hi", "p", "p (Holm, item)", "p (Holm, all items)", "Adj. gap", "Detectable gap", "Verdict"]
+T.append(table(ve.round(3), "Energy-specific validity in Hungary and Spain (low-income households; model of Eq.~4). Items: winter indoor temperature 19\\,$^\\circ$C or below; paying the heating bill is a problem; heats only rooms in use; burns waste to reduce the bill; dwelling too large with high heating costs.", "tab:s22", size="\\tiny", long=True))
 (D / "tables.tex").write_text("\n".join(T)); print(len(T), "tables")

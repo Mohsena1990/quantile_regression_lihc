@@ -765,3 +765,150 @@ R2 & full model & none of these types & 517 & 98 & False & 0.687 & 0.709 & -0.01
 \end{longtable}
 }
 \clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{Headline metrics, five countries pooled, low-income households. ``Income only (rule)'' ranks from the lowest income bracket upwards.}\label{tab:s20}
+\tiny
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllllllllllll}
+\toprule
+Threshold & Model & High cost & AUROC & lo & hi & PR-AUC & lo & hi & Prevalence & PR-AUC / prev. & Lift 10\% & Lift 20\% & Lift 30\% \\
+\midrule
+R0 & income only (rule) & 199 & 0.473 & 0.43 & 0.516 & 0.158 & 0.146 & 0.17 & 0.163 & 0.969 & 0.871 & 0.904 & 0.91 \\
+R0 & income only (logit) & 199 & 0.563 & 0.523 & 0.602 & 0.204 & 0.177 & 0.231 & 0.163 & 1.25 & 1.093 & 1.21 & 1.133 \\
+R0 & income only (CatBoost) & 199 & 0.555 & 0.51 & 0.601 & 0.19 & 0.17 & 0.21 & 0.163 & 1.167 & 1.052 & 1.186 & 1.129 \\
+R0 & income + fuel (logit) & 199 & 0.612 & 0.558 & 0.665 & 0.235 & 0.199 & 0.271 & 0.163 & 1.442 & 1.213 & 1.225 & 1.276 \\
+R0 & all blocks (logit) & 199 & 0.741 & 0.693 & 0.788 & 0.381 & 0.31 & 0.451 & 0.163 & 2.336 & 2.529 & 2.228 & 1.859 \\
+R0 & all blocks (CatBoost) & 199 & 0.799 & 0.765 & 0.834 & 0.475 & 0.4 & 0.551 & 0.163 & 2.917 & 2.965 & 2.471 & 2.155 \\
+R1 & income only (rule) & 297 & 0.567 & 0.542 & 0.591 & 0.276 & 0.26 & 0.291 & 0.243 & 1.133 & 1.239 & 1.228 & 1.196 \\
+R1 & income only (logit) & 297 & 0.579 & 0.553 & 0.605 & 0.288 & 0.274 & 0.303 & 0.243 & 1.185 & 1.174 & 1.185 & 1.157 \\
+R1 & income only (CatBoost) & 297 & 0.574 & 0.542 & 0.606 & 0.282 & 0.259 & 0.304 & 0.243 & 1.158 & 1.146 & 1.169 & 1.141 \\
+R1 & income + fuel (logit) & 297 & 0.639 & 0.603 & 0.675 & 0.349 & 0.306 & 0.392 & 0.243 & 1.436 & 1.615 & 1.463 & 1.389 \\
+R1 & all blocks (logit) & 297 & 0.697 & 0.667 & 0.728 & 0.441 & 0.399 & 0.482 & 0.243 & 1.811 & 2.121 & 1.824 & 1.65 \\
+R1 & all blocks (CatBoost) & 297 & 0.744 & 0.706 & 0.782 & 0.499 & 0.443 & 0.556 & 0.243 & 2.052 & 2.334 & 2.043 & 1.852 \\
+R2 & income only (rule) & 219 & 0.485 & 0.433 & 0.538 & 0.177 & 0.162 & 0.192 & 0.179 & 0.988 & 0.815 & 0.89 & 0.932 \\
+R2 & income only (logit) & 219 & 0.545 & 0.511 & 0.579 & 0.199 & 0.178 & 0.22 & 0.179 & 1.111 & 0.951 & 0.982 & 0.985 \\
+R2 & income only (CatBoost) & 219 & 0.483 & 0.437 & 0.529 & 0.176 & 0.16 & 0.191 & 0.179 & 0.981 & 0.935 & 0.868 & 0.898 \\
+R2 & income + fuel (logit) & 219 & 0.529 & 0.478 & 0.58 & 0.223 & 0.177 & 0.268 & 0.179 & 1.242 & 1.272 & 1.222 & 1.106 \\
+R2 & all blocks (logit) & 219 & 0.539 & 0.481 & 0.597 & 0.254 & 0.197 & 0.31 & 0.179 & 1.415 & 1.446 & 1.225 & 1.142 \\
+R2 & all blocks (CatBoost) & 219 & 0.624 & 0.582 & 0.667 & 0.309 & 0.245 & 0.373 & 0.179 & 1.723 & 1.644 & 1.514 & 1.451 \\
+R3 & income only (rule) & 222 & 0.476 & 0.434 & 0.518 & 0.177 & 0.164 & 0.189 & 0.182 & 0.971 & 0.8 & 0.888 & 0.93 \\
+R3 & income only (logit) & 222 & 0.553 & 0.508 & 0.599 & 0.22 & 0.192 & 0.248 & 0.182 & 1.211 & 1.085 & 1.172 & 1.078 \\
+R3 & income only (CatBoost) & 222 & 0.53 & 0.498 & 0.563 & 0.207 & 0.177 & 0.236 & 0.182 & 1.137 & 1.1 & 1.128 & 1.087 \\
+R3 & income + fuel (logit) & 222 & 0.551 & 0.492 & 0.609 & 0.238 & 0.196 & 0.279 & 0.182 & 1.307 & 1.409 & 1.251 & 1.123 \\
+R3 & all blocks (logit) & 222 & 0.553 & 0.517 & 0.59 & 0.254 & 0.202 & 0.306 & 0.182 & 1.396 & 1.306 & 1.231 & 1.206 \\
+R3 & all blocks (CatBoost) & 222 & 0.64 & 0.592 & 0.688 & 0.348 & 0.277 & 0.419 & 0.182 & 1.913 & 1.922 & 1.659 & 1.557 \\
+R2\_50 (tau 0.50) & income only (rule) & 549 & 0.495 & 0.46 & 0.529 & 0.445 & 0.428 & 0.462 & 0.45 & 0.99 & 0.91 & 0.924 & 0.936 \\
+R2\_50 (tau 0.50) & income only (logit) & 549 & 0.553 & 0.534 & 0.571 & 0.495 & 0.473 & 0.517 & 0.45 & 1.101 & 0.941 & 1.024 & 1.032 \\
+R2\_50 (tau 0.50) & income only (CatBoost) & 549 & 0.545 & 0.53 & 0.559 & 0.485 & 0.471 & 0.499 & 0.45 & 1.079 & 0.929 & 0.969 & 0.977 \\
+R2\_50 (tau 0.50) & income + fuel (logit) & 549 & 0.571 & 0.542 & 0.601 & 0.503 & 0.477 & 0.529 & 0.45 & 1.119 & 1.012 & 1.055 & 1.072 \\
+R2\_50 (tau 0.50) & all blocks (logit) & 549 & 0.592 & 0.548 & 0.636 & 0.536 & 0.497 & 0.576 & 0.45 & 1.193 & 1.22 & 1.202 & 1.19 \\
+R2\_50 (tau 0.50) & all blocks (CatBoost) & 549 & 0.649 & 0.617 & 0.681 & 0.583 & 0.544 & 0.621 & 0.45 & 1.296 & 1.384 & 1.333 & 1.301 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllllllllllllllll}
+\caption{Results by country (CatBoost, out-of-fold; 95\% CI from 1,000 stratified bootstrap replicates). Cells with fewer than 30 high-cost households are suppressed.}\label{tab:s21}\\
+\toprule
+Threshold & Country & Model & Low income & High cost & Status & AUROC & lo & hi & PR-AUC & Prev. & Lift 20\% & lo & hi & Gain over income & lo & hi \\
+\midrule
+\endfirsthead
+\toprule
+Threshold & Country & Model & Low income & High cost & Status & AUROC & lo & hi & PR-AUC & Prev. & Lift 20\% & lo & hi & Gain over income & lo & hi \\
+\midrule
+\endhead
+R0 & Bulgaria & all blocks & 216 & 39 & reported & 0.782 & 0.708 & 0.856 & 0.471 & 0.181 & 2.479 & 1.88 & 3.077 & 0.23 & 0.116 & 0.351 \\
+R0 & Bulgaria & income only & 216 & 39 & reported & 0.552 & 0.46 & 0.644 & 0.221 & 0.181 & 1.623 & 0.978 & 2.19 &  &  &  \\
+R0 & Hungary & all blocks & 465 & 79 & reported & 0.775 & 0.719 & 0.822 & 0.393 & 0.17 & 2.321 & 1.857 & 2.68 & 0.274 & 0.198 & 0.35 \\
+R0 & Hungary & income only & 465 & 79 & reported & 0.501 & 0.435 & 0.565 & 0.175 & 0.17 & 1.168 & 0.743 & 1.578 &  &  &  \\
+R0 & Italy & all blocks & 159 & 22 & suppressed &  &  &  &  & 0.138 &  &  &  &  &  &  \\
+R0 & Italy & income only & 159 & 22 & suppressed &  &  &  &  & 0.138 &  &  &  &  &  &  \\
+R0 & Poland & all blocks & 317 & 54 & reported & 0.893 & 0.854 & 0.928 & 0.645 & 0.17 & 3.241 & 2.778 & 3.704 & 0.328 & 0.257 & 0.403 \\
+R0 & Poland & income only & 317 & 54 & reported & 0.565 & 0.489 & 0.641 & 0.195 & 0.17 & 1.118 & 0.824 & 1.444 &  &  &  \\
+R0 & Spain & all blocks & 64 & 5 & suppressed &  &  &  &  & 0.078 &  &  &  &  &  &  \\
+R0 & Spain & income only & 64 & 5 & suppressed &  &  &  &  & 0.078 &  &  &  &  &  &  \\
+R1 & Bulgaria & all blocks & 216 & 66 & reported & 0.628 & 0.553 & 0.701 & 0.442 & 0.306 & 1.591 & 1.212 & 1.944 & 0.172 & 0.071 & 0.268 \\
+R1 & Bulgaria & income only & 216 & 66 & reported & 0.456 & 0.381 & 0.53 & 0.284 & 0.306 & 0.84 & 0.575 & 1.106 &  &  &  \\
+R1 & Hungary & all blocks & 465 & 113 & reported & 0.723 & 0.667 & 0.772 & 0.456 & 0.243 & 1.991 & 1.667 & 2.301 & 0.125 & 0.053 & 0.188 \\
+R1 & Hungary & income only & 465 & 113 & reported & 0.597 & 0.542 & 0.655 & 0.292 & 0.243 & 1.251 & 0.986 & 1.511 &  &  &  \\
+R1 & Italy & all blocks & 159 & 37 & reported & 0.584 & 0.482 & 0.698 & 0.35 & 0.233 & 1.712 & 1.216 & 2.297 & 0.027 & -0.073 & 0.134 \\
+R1 & Italy & income only & 159 & 37 & reported & 0.557 & 0.47 & 0.645 & 0.275 & 0.233 & 1.394 & 0.853 & 1.976 &  &  &  \\
+R1 & Poland & all blocks & 317 & 66 & reported & 0.891 & 0.852 & 0.927 & 0.667 & 0.208 & 2.955 & 2.525 & 3.359 & 0.366 & 0.276 & 0.455 \\
+R1 & Poland & income only & 317 & 66 & reported & 0.525 & 0.452 & 0.6 & 0.222 & 0.208 & 1.099 & 0.742 & 1.475 &  &  &  \\
+R1 & Spain & all blocks & 64 & 15 & suppressed &  &  &  &  & 0.234 &  &  &  &  &  &  \\
+R1 & Spain & income only & 64 & 15 & suppressed &  &  &  &  & 0.234 &  &  &  &  &  &  \\
+R2 & Bulgaria & all blocks & 216 & 39 & reported & 0.642 & 0.56 & 0.721 & 0.263 & 0.181 & 1.667 & 1.111 & 2.137 & 0.17 & 0.072 & 0.275 \\
+R2 & Bulgaria & income only & 216 & 39 & reported & 0.471 & 0.41 & 0.535 & 0.173 & 0.181 & 0.872 & 0.547 & 1.265 &  &  &  \\
+R2 & Hungary & all blocks & 465 & 88 & reported & 0.546 & 0.491 & 0.601 & 0.217 & 0.189 & 1.042 & 0.758 & 1.364 & 0.09 & 0.023 & 0.154 \\
+R2 & Hungary & income only & 465 & 88 & reported & 0.456 & 0.413 & 0.501 & 0.178 & 0.189 & 0.876 & 0.637 & 1.118 &  &  &  \\
+R2 & Italy & all blocks & 159 & 21 & suppressed &  &  &  &  & 0.132 &  &  &  &  &  &  \\
+R2 & Italy & income only & 159 & 21 & suppressed &  &  &  &  & 0.132 &  &  &  &  &  &  \\
+R2 & Poland & all blocks & 317 & 61 & reported & 0.707 & 0.635 & 0.776 & 0.425 & 0.192 & 2.213 & 1.721 & 2.65 & 0.257 & 0.175 & 0.337 \\
+R2 & Poland & income only & 317 & 61 & reported & 0.45 & 0.397 & 0.507 & 0.177 & 0.192 & 0.779 & 0.575 & 1.034 &  &  &  \\
+R2 & Spain & all blocks & 64 & 10 & suppressed &  &  &  &  & 0.156 &  &  &  &  &  &  \\
+R2 & Spain & income only & 64 & 10 & suppressed &  &  &  &  & 0.156 &  &  &  &  &  &  \\
+R3 & Bulgaria & all blocks & 216 & 41 & reported & 0.66 & 0.568 & 0.745 & 0.308 & 0.19 & 1.707 & 1.179 & 2.195 & 0.112 & 0.018 & 0.218 \\
+R3 & Bulgaria & income only & 216 & 41 & reported & 0.548 & 0.456 & 0.637 & 0.233 & 0.19 & 1.422 & 0.832 & 1.951 &  &  &  \\
+R3 & Hungary & all blocks & 465 & 89 & reported & 0.598 & 0.537 & 0.651 & 0.282 & 0.191 & 1.442 & 1.086 & 1.761 & 0.101 & 0.026 & 0.179 \\
+R3 & Hungary & income only & 465 & 89 & reported & 0.497 & 0.442 & 0.557 & 0.201 & 0.191 & 1.197 & 0.875 & 1.546 &  &  &  \\
+R3 & Italy & all blocks & 159 & 24 & suppressed &  &  &  &  & 0.151 &  &  &  &  &  &  \\
+R3 & Italy & income only & 159 & 24 & suppressed &  &  &  &  & 0.151 &  &  &  &  &  &  \\
+R3 & Poland & all blocks & 317 & 60 & reported & 0.749 & 0.677 & 0.813 & 0.49 & 0.189 & 2.472 & 2 & 2.89 & 0.229 & 0.132 & 0.318 \\
+R3 & Poland & income only & 317 & 60 & reported & 0.52 & 0.445 & 0.59 & 0.195 & 0.189 & 0.994 & 0.7 & 1.28 &  &  &  \\
+R3 & Spain & all blocks & 64 & 8 & suppressed &  &  &  &  & 0.125 &  &  &  &  &  &  \\
+R3 & Spain & income only & 64 & 8 & suppressed &  &  &  &  & 0.125 &  &  &  &  &  &  \\
+\bottomrule
+\end{longtable}
+}
+\clearpage
+
+{\tiny\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllllllllllll}
+\caption{Energy-specific validity in Hungary and Spain (low-income households; model of Eq.~4). Items: winter indoor temperature 19\,$^\circ$C or below; paying the heating bill is a problem; heats only rooms in use; burns waste to reduce the bill; dwelling too large with high heating costs.}\label{tab:s22}\\
+\toprule
+Item & Threshold & n & Events & OR & lo & hi & p & p (Holm, item) & p (Holm, all items) & Adj. gap & Detectable gap & Verdict \\
+\midrule
+\endfirsthead
+\toprule
+Item & Threshold & n & Events & OR & lo & hi & p & p (Holm, item) & p (Holm, all items) & Adj. gap & Detectable gap & Verdict \\
+\midrule
+\endhead
+cold\_home & R0 & 512 & 53 & 0.558 & 0.198 & 1.571 & 0.269 & 1 & 1 & -0.036 & 0.081 & cannot tell apart \\
+bill\_problem & R0 & 523 & 170 & 1.083 & 0.656 & 1.79 & 0.754 & 1 & 1 & 0.017 & 0.157 & cannot tell apart \\
+partial\_heating & R0 & 529 & 202 & 0.622 & 0.353 & 1.094 & 0.099 & 0.567 & 1 & -0.098 & 0.158 & cannot tell apart \\
+high\_heating\_cost & R0 & 505 & 118 & 1.811 & 1.081 & 3.036 & 0.024 & 0.073 & 0.653 & 0.112 & 0.15 & cannot tell apart \\
+burns\_garbage & R0 & 488 & 47 & 0.569 & 0.215 & 1.504 & 0.255 & 1 & 1 & -0.042 & 0.087 & cannot tell apart \\
+cold\_home & R1 & 512 & 53 & 1.105 & 0.542 & 2.252 & 0.783 & 1 & 1 & 0.011 & 0.087 & cannot tell apart \\
+bill\_problem & R1 & 523 & 170 & 0.908 & 0.583 & 1.414 & 0.669 & 1 & 1 & -0.021 & 0.137 & cannot tell apart \\
+partial\_heating & R1 & 529 & 202 & 0.677 & 0.424 & 1.08 & 0.101 & 0.567 & 1 & -0.085 & 0.143 & cannot tell apart \\
+high\_heating\_cost & R1 & 505 & 118 & 1.553 & 0.972 & 2.481 & 0.065 & 0.073 & 1 & 0.083 & 0.132 & cannot tell apart \\
+burns\_garbage & R1 & 488 & 47 & 0.628 & 0.287 & 1.376 & 0.245 & 1 & 1 & -0.039 & 0.085 & cannot tell apart \\
+cold\_home & R2 & 512 & 53 & 0.595 & 0.23 & 1.539 & 0.284 & 1 & 1 & -0.035 & 0.084 & cannot tell apart \\
+bill\_problem & R2 & 523 & 170 & 0.962 & 0.596 & 1.554 & 0.875 & 1 & 1 & -0.008 & 0.147 & cannot tell apart \\
+partial\_heating & R2 & 529 & 202 & 0.802 & 0.486 & 1.323 & 0.388 & 0.776 & 1 & -0.047 & 0.15 & cannot tell apart \\
+high\_heating\_cost & R2 & 505 & 118 & 1.956 & 1.187 & 3.223 & 0.009 & 0.034 & 0.238 & 0.127 & 0.146 & difference \\
+burns\_garbage & R2 & 488 & 47 & 1.083 & 0.5 & 2.345 & 0.84 & 1 & 1 & 0.007 & 0.099 & cannot tell apart \\
+cold\_home & R3 & 512 & 53 & 0.741 & 0.285 & 1.931 & 0.54 & 1 & 1 & -0.018 & 0.086 & cannot tell apart \\
+bill\_problem & R3 & 523 & 170 & 1.13 & 0.698 & 1.828 & 0.62 & 1 & 1 & 0.027 & 0.152 & cannot tell apart \\
+partial\_heating & R3 & 529 & 202 & 1.095 & 0.667 & 1.798 & 0.72 & 0.776 & 1 & 0.02 & 0.154 & cannot tell apart \\
+high\_heating\_cost & R3 & 505 & 118 & 2.381 & 1.444 & 3.926 & 0.001 & 0.004 & 0.02 & 0.166 & 0.149 & difference \\
+burns\_garbage & R3 & 488 & 47 & 1.105 & 0.516 & 2.367 & 0.797 & 1 & 1 & 0.009 & 0.098 & cannot tell apart \\
+cold\_home & R2\_50 & 512 & 53 & 0.851 & 0.444 & 1.63 & 0.627 & 1 & 1 & -0.009 & 0.07 & cannot tell apart \\
+bill\_problem & R2\_50 & 523 & 170 & 1.08 & 0.747 & 1.562 & 0.683 & 1 & 1 & 0.017 & 0.114 & cannot tell apart \\
+partial\_heating & R2\_50 & 529 & 202 & 0.784 & 0.542 & 1.133 & 0.195 & 0.585 & 1 & -0.052 & 0.115 & cannot tell apart \\
+high\_heating\_cost & R2\_50 & 505 & 118 & 1.584 & 1.037 & 2.42 & 0.033 & 0.073 & 0.865 & 0.079 & 0.104 & cannot tell apart \\
+burns\_garbage & R2\_50 & 488 & 47 & 1.112 & 0.61 & 2.026 & 0.729 & 1 & 1 & 0.009 & 0.074 & cannot tell apart \\
+cold\_home & R3\_50 & 512 & 53 & 0.848 & 0.447 & 1.611 & 0.615 & 1 & 1 & -0.011 & 0.069 & cannot tell apart \\
+bill\_problem & R3\_50 & 523 & 170 & 1.224 & 0.847 & 1.77 & 0.282 & 1 & 1 & 0.044 & 0.114 & cannot tell apart \\
+partial\_heating & R3\_50 & 529 & 202 & 0.73 & 0.504 & 1.056 & 0.094 & 0.567 & 1 & -0.068 & 0.114 & cannot tell apart \\
+high\_heating\_cost & R3\_50 & 505 & 118 & 1.825 & 1.195 & 2.788 & 0.005 & 0.027 & 0.156 & 0.104 & 0.104 & difference \\
+burns\_garbage & R3\_50 & 488 & 47 & 1.178 & 0.647 & 2.146 & 0.593 & 1 & 1 & 0.014 & 0.074 & cannot tell apart \\
+\bottomrule
+\end{longtable}
+}
+\clearpage

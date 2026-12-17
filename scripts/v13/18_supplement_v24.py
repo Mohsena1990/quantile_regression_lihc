@@ -77,12 +77,15 @@ T.append(table(lc.round(3), "Leave-one-country-out evaluation (CatBoost, low-inc
 # S7 bill model
 bm = pd.read_csv(O / "bill_model.csv"); bm = bm[bm.outcome == "heating bill"][["model", "households", "regions", "fixed_effects_k", "icc_without_climate", "icc_with_climate", "marginal_r2", "conditional_r2", "prv_climate", "hdd_coef", "hdd_se", "hdd_df", "hdd_p", "hdd_pct_per_10pct_colder", "perm_p_hdd"]]
 bm.columns = ["Model", "Households", "Regions", "k", "ICC (no climate)", "ICC (climate)", "Marginal R2", "Conditional R2", "Region variance explained", "HDD elasticity", "SE", "df", "p", "% per 10% colder", "Permutation p"]
-T.append(table(bm.round(3), "Multilevel model of the log heating bill: random intercepts for regions, country fixed effects; climate slope with Satterthwaite degrees of freedom.", "tab:s7", size="\\tiny",
-               note="Region variance explained: proportional reduction in the region-level variance when climate is added. Permutation p: (k+1)/(B+1) with B = 1,999."))
+names = list(bm.Model); bm["Model"] = [f"M{k+1}" for k in range(len(bm))]
+model_note = "; ".join(f"M{k+1}: {esc(n)}" for k, n in enumerate(names))
+bm = bm.round(3).set_index("Model").T.reset_index().rename(columns={"index": "Statistic"})
+T.append(table(bm, "Multilevel model of the log heating bill: random intercepts for regions, country fixed effects; climate slope with Satterthwaite degrees of freedom.", "tab:s7", size="\\tiny",
+               note=model_note + ". Region variance explained: proportional reduction in the region-level variance when climate is added. Permutation p: (k+1)/(B+1) with B = 1,999."))
 # S8 locked test
 ft = pd.read_csv(O / "final_test.csv"); ft = ft[ft.model.isin(["catboost", "logit"])][["threshold", "model", "n_test_low_income", "positives", "auroc", "auroc_lo", "auroc_hi", "cv_auroc", "lift_20", "lift_20_lo", "lift_20_hi", "cv_lift_20"]]
 ft.columns = ["Threshold", "Model", "n", "High cost", "AUROC test", "lo", "hi", "AUROC CV", "Lift test", "lo", "hi", "Lift CV"]
-T.append(table(ft.round(3), "Second look at the locked test partition (296 low-income households), frozen models.", "tab:s8",
+T.append(table(ft.round(3), "Second look at the held-out test partition (296 low-income households), frozen models.", "tab:s8",
                note="The partition was scored once before (20 September 2026) for an earlier four-country design; this is its second and final use."))
 # S9 hidden energy poverty
 he = pd.read_csv(O / "supplementary/hidden_ep.csv").dropna(subset=["hidden_ep_share"])
@@ -90,16 +93,16 @@ he = he[["threshold", "country", "n_low_income", "n_low_income_low_cost", "cold_
 he.columns = ["Threshold", "Country", "Low income", "Low income, low cost", "Cold homes", "Share cold", "lo", "hi", "Cold homes missed"]
 T.append(table(he.round(3), "Hidden energy poverty: low-income, low-cost households reporting a winter indoor temperature of 19\\,$^\\circ$C or below (asked in Hungary and Spain only).", "tab:s9"))
 # S10 corpus
-c = pd.read_csv(ROOT / "qual/corpus.csv")[["doc_id", "country", "document", "date", "source_level", "status"]]
+c = pd.read_csv(ROOT / "qual/corpus.csv"); c = c[~c.status.str.startswith("candidate")][["doc_id", "country", "document", "date", "source_level", "status"]]
 c.columns = ["ID", "Country", "Document", "Date", "Source", "Status"]
-T.append(table(c, "Document corpus: search covered official journals, legal databases, ministry and regulator websites and the Energy Poverty Advisory Hub (accessed 16 December 2026).", "tab:s10",
+T.append(table(c, "Coded document corpus (19 documents; seven further documents identified but not coded are listed in Section 3.6). Search covered official journals, legal databases, ministry and regulator websites and the Energy Poverty Advisory Hub (accessed 16 December 2026).", "tab:s10",
                "lll L{6.3cm} l L{2.5cm} L{2.2cm}".replace("lll L", "ll L").replace(" l L{2.5cm}", " l L{2.5cm}"), size="\\tiny", long=True))
 # S11 excerpts
 ex = pd.read_csv(ROOT / "qual/excerpts.csv"); sh = pd.read_excel(ROOT / "qual/coding_sheet.xlsx", sheet_name="coding")
-codes = sh[sh.coder_1 == 1].groupby("excerpt_id").code.apply(lambda s: ", ".join(s)).rename("Codes (coder 1)")
-ex = ex.merge(codes, left_on="excerpt_id", right_index=True, how="left")[["excerpt_id", "doc_id", "page", "excerpt", "Codes (coder 1)"]]
-ex.columns = ["ID", "Doc.", "Provision", "Excerpt (English)", "Codes (coder 1)"]
-T.append(table(ex, "Coded excerpts. Coder 2 is coding the same excerpts independently; Cohen's $\\kappa$ per code will be reported.", "tab:s11", "lll L{8.2cm} L{3.2cm}", size="\\tiny", long=True))
+codes = sh[sh.coder_1 == 1].groupby("excerpt_id").code.apply(lambda s: ", ".join(s)).rename("Codes")
+ex = ex.merge(codes, left_on="excerpt_id", right_index=True, how="left")[["excerpt_id", "doc_id", "page", "excerpt", "Codes"]]
+ex.columns = ["ID", "Doc.", "Provision", "Excerpt (English)", "Codes"]
+T.append(table(ex, "Coded excerpts with their codes (first author, with language-model assistance, checked against the source text).", "tab:s11", "lll L{8.2cm} L{3.2cm}", size="\\tiny", long=True))
 # S12 strategies
 st = json.loads((ROOT / "config/strategies.json").read_text())["strategies"]; rows = []
 for name, sp in st.items():

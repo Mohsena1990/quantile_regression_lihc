@@ -438,25 +438,33 @@ R3 & Spain & full & 64 & 8 & True &  &  &  &  \\
 \tiny
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lllllllllllllll}
+\begin{tabular}{lllllll}
 \toprule
-Model & Households & Regions & k & ICC (no climate) & ICC (climate) & Marginal R2 & Conditional R2 & Region variance explained & HDD elasticity & SE & df & p & \% per 10\% colder & Permutation p \\
+Statistic & M1 & M2 & M3 & M4 & M5 & M6 \\
 \midrule
-A country + climate & 2904 & 130 & 7 & 0.289 & 0.254 & 0.198 & 0.402 & 0.165 & 1.236 & 0.326 & 124.959 & 0 & 12.498 & 0.002 \\
-B + household and income & 2904 & 130 & 10 & 0.299 & 0.261 & 0.221 & 0.424 & 0.171 & 1.293 & 0.325 & 125.734 & 0 & 13.119 & 0.002 \\
-C + dwelling & 2904 & 130 & 29 & 0.305 & 0.264 & 0.273 & 0.465 & 0.182 & 1.296 & 0.316 & 123.754 & 0 & 13.151 & 0.002 \\
-D + heating system group (v12 specification) & 2904 & 130 & 34 & 0.297 & 0.26 & 0.281 & 0.467 & 0.17 & 1.256 & 0.313 & 123.662 & 0 & 12.719 & 0.002 \\
-E + detailed fuel, area type & 2904 & 130 & 44 & 0.296 & 0.256 & 0.287 & 0.47 & 0.178 & 1.283 & 0.31 & 123.725 & 0 & 13.004 & 0.002 \\
-check: statsmodels MixedLM REML, specification D & 2904 &  &  &  &  &  &  &  & 1.256 & 0.313 &  &  &  &  \\
+Households & 2,904 & 2,904 & 2,904 & 2,904 & 2,904 & 2,904 \\
+Regions & 130 & 130 & 130 & 130 & 130 &  \\
+k & 7 & 10 & 29 & 34 & 44 &  \\
+ICC (no climate) & 0.289 & 0.299 & 0.305 & 0.297 & 0.296 &  \\
+ICC (climate) & 0.254 & 0.261 & 0.264 & 0.26 & 0.256 &  \\
+Marginal R2 & 0.198 & 0.221 & 0.273 & 0.281 & 0.287 &  \\
+Conditional R2 & 0.402 & 0.424 & 0.465 & 0.467 & 0.47 &  \\
+Region variance explained & 0.165 & 0.171 & 0.182 & 0.17 & 0.178 &  \\
+HDD elasticity & 1.236 & 1.293 & 1.296 & 1.256 & 1.283 & 1.256 \\
+SE & 0.326 & 0.325 & 0.316 & 0.313 & 0.31 & 0.313 \\
+df & 124.959 & 125.734 & 123.754 & 123.662 & 123.725 &  \\
+p & 0 & 0 & 0 & 0 & 0 &  \\
+\% per 10\% colder & 12.498 & 13.119 & 13.151 & 12.719 & 13.004 &  \\
+Permutation p & 0.002 & 0.002 & 0.002 & 0.002 & 0.002 &  \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\smallskip{\footnotesize\raggedright Region variance explained: proportional reduction in the region-level variance when climate is added. Permutation p: (k+1)/(B+1) with B = 1,999.\par}
+\par\smallskip{\footnotesize\raggedright M1: A country + climate; M2: B + household and income; M3: C + dwelling; M4: D + heating system group (v12 specification); M5: E + detailed fuel, area type; M6: check: statsmodels MixedLM REML, specification D. Region variance explained: proportional reduction in the region-level variance when climate is added. Permutation p: (k+1)/(B+1) with B = 1,999.\par}
 \end{table}
 
 \begin{table}[!htbp]
 \centering
-\caption{Second look at the locked test partition (296 low-income households), frozen models.}\label{tab:s8}
+\caption{Second look at the held-out test partition (296 low-income households), frozen models.}\label{tab:s8}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\textwidth}
@@ -517,7 +525,7 @@ R3\_50 & Spain & 51 & 32 & 15 & 0.469 & 0.309 & 0.636 & 0.652 \\
 
 {\tiny\setlength{\tabcolsep}{3pt}
 \begin{longtable}{ll L{6.3cm} l L{2.5cm} L{2.2cm}}
-\caption{Document corpus: search covered official journals, legal databases, ministry and regulator websites and the Energy Poverty Advisory Hub (accessed 16 December 2026).}\label{tab:s10}\\
+\caption{Coded document corpus (19 documents; seven further documents identified but not coded are listed in Section 3.6). Search covered official journals, legal databases, ministry and regulator websites and the Energy Poverty Advisory Hub (accessed 16 December 2026).}\label{tab:s10}\\
 \toprule
 ID & Country & Document & Date & Source & Status \\
 \midrule
@@ -526,26 +534,19 @@ ID & Country & Document & Date & Source & Status \\
 ID & Country & Document & Date & Source & Status \\
 \midrule
 \endhead
-BG01 & Bulgaria & Definition and criteria for energy poverty for households (Commission reform project page) &  & secondary & candidate - text not yet read \\
 BG02 & Bulgaria & EPAH country fiche Bulgaria (March 2026) & 2026-03 & secondary (Commission) & read; corroborates BG03 \\
 BG03 & Bulgaria & Ordinance on the criteria, conditions and procedure for determining the status of households in energy poverty and of vulnerable electricity customers (text submitted to the Council of Ministers, Oct 2023; adopted by Decree No 267/2023) & 2023-10 & primary (pre-adoption text) & read and coded \\
 BG04 & Bulgaria & Ordinance No RD-07-5 of 16.05.2008 on targeted heating aid, as described in Shopov (2016), Economic Thought 6 & 2016 & secondary (academic); consolidated primary text not retrievable & read and coded \\
 BG05 & Bulgaria & Draft Social Climate Plan of Bulgaria (public consultation, June 2025), as assessed by REScoop.eu & 2025-06 & secondary (NGO); primary on strategy.bg consultation 9209 & read and coded \\
-ES01 & Spain & Estrategia Nacional contra la Pobreza Energetica 2019-2024 & 2019-04-05 & primary & candidate - text not yet read \\
-ES02 & Spain & Indicadores de pobreza energetica 2022-2024; balance y cierre de la ENPE 2019-2024 &  & primary & candidate - text not yet read \\
-ES03 & Spain & Press release: Council of Ministers approves the new national strategy against energy poverty & 2026-02-17 & secondary & candidate - text not yet read \\
 ES04 & Spain & Real Decreto 897/2017 (consolidated), art. 3: definition of the vulnerable consumer; MITECO FAQ on the bono social & 2017-10-06 & primary (official ministry rendering; BOE-A-2017-11505) & read and coded \\
 ES05 & Spain & Real Decreto-ley 15/2018, arts. 5-9: bono social térmico & 2018-10-05 & primary (as recited in an official regional order) & read and coded \\
 ES06 & Spain & Proyecto de Plan Social para el Clima (public information, 25 May 2026) & 2026-05-25 & primary (official summary page) & read and coded \\
-EU01 & EU & Commission Recommendation (EU) 2023/2407 on energy poverty & 2023-10-20 & primary & candidate - text not yet read \\
 EU02 & EU & Regulation (EU) 2023/955 establishing a Social Climate Fund (consolidated 2024-06-30) & 2023-05-10 & primary & read and coded \\
-HU01 & Hungary & Updated final National Energy and Climate Plan 2021-2030 & 2024 & primary & candidate - text not yet read \\
 HU02 & Hungary & EPAH country fiche Hungary (March 2026) & 2026-03 & secondary (Commission) & read and coded \\
 HU03 & Hungary & Government Decree 259/2022 (VII.21.) on universal-service tariffs (regulated price up to average consumption) & 2022-07-21 & primary (+ official supplier notices for the volumes) & read and coded \\
 HU04 & Hungary & Government Decree 290/2022 (VIII.5.) on the gas price discount for large families & 2022-08-05 & primary (+ MVM Next information sheet for volumes) & read and coded \\
 HU05 & Hungary & Social fuel programme for municipalities (Ministry of Interior call; municipal decrees 2025); REKK policy brief 2026/02 & 2025-2026 & primary municipal decrees on njt.jog.gov.hu + secondary (REKK) & read and coded \\
 IT01 & Italy & ARERA press release: ISEE threshold for the social bonuses raised to EUR 9,796 (23 January 2026); Resolution 2/2026/R/com & 2026-01-23 & primary & read and coded \\
-IT02 & Italy & ARERA resolution 2/2026/R/com & 2026 & primary & candidate - text not yet read \\
 IT03 & Italy & PNIEC (2020 and 2023/2024 updates): energy-poverty definition, indicator and target, as documented by Istat and Banca d'Italia (QEF 1083, 2026); final PNIEC June 2024 at mase.gov.it (section 2.4.4) & 2024-06 & secondary (Banca d'Italia/Istat); PNIEC PDF https://mase.gov.it/sites/default/files/PNIEC\_2024\_revfin\_01072024 errata corrige pulito.pdf could not be retrieved & read and coded \\
 PL01 & Poland & Energy Law (Prawo energetyczne), art. 5gb: energy poverty (Dz.U. 2026 poz. 43, consolidated) & 2026 & primary text on a legal portal (cite ISAP) & read and coded \\
 PL02 & Poland & Ministry of Energy: stronger protection of energy consumers (act of 13 March 2026) & 2026-05-15 & primary (official) & read and coded \\
@@ -559,13 +560,13 @@ PL05 & Poland & Draft Social Climate Plan of Poland (version of 4 June 2025), as
 
 {\tiny\setlength{\tabcolsep}{3pt}
 \begin{longtable}{lll L{8.2cm} L{3.2cm}}
-\caption{Coded excerpts. Coder 2 is coding the same excerpts independently; Cohen's $\kappa$ per code will be reported.}\label{tab:s11}\\
+\caption{Coded excerpts with their codes (first author, with language-model assistance, checked against the source text).}\label{tab:s11}\\
 \toprule
-ID & Doc. & Provision & Excerpt (English) & Codes (coder 1) \\
+ID & Doc. & Provision & Excerpt (English) & Codes \\
 \midrule
 \endfirsthead
 \toprule
-ID & Doc. & Provision & Excerpt (English) & Codes (coder 1) \\
+ID & Doc. & Provision & Excerpt (English) & Codes \\
 \midrule
 \endhead
 E01 & EU02 & Art. 2(10) & Vulnerable households: households in energy poverty or households, including low-income and lower middle-income ones, that are significantly affected by the price impacts of emissions trading for buildings and lack the means to renovate the building they occupy. & B\_INCOME, B\_DWELLING, B\_HEATING, ELIGIBILITY \\
